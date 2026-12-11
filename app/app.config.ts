@@ -1,8 +1,14 @@
 export default defineAppConfig({
   ui: {
     colors: {
-      primary: 'green',
-      neutral: 'slate'
+      primary: 'teal',
+      neutral: 'abyss'
+    },
+    // Tailwind v4 leaves buttons with the default cursor
+    button: {
+      slots: {
+        base: 'cursor-pointer disabled:cursor-not-allowed'
+      }
     }
   }
 })

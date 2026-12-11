@@ -6,10 +6,25 @@ const { t } = useI18n()
   <div>
     <UHeader to="/">
       <template #title>
-        {{ t('site.name') }}
+        <img
+          src="/logo.svg"
+          :alt="t('site.logoAlt')"
+          class="size-9"
+        >
+        <span>{{ t('site.name') }}</span>
       </template>
 
       <template #right>
+        <UTooltip :text="t('community.telegram')">
+          <UButton
+            :to="COMMUNITY_LINKS.telegram"
+            target="_blank"
+            :icon="ICONS.telegram"
+            :aria-label="t('community.telegram')"
+            color="neutral"
+            variant="ghost"
+          />
+        </UTooltip>
         <UColorModeButton />
       </template>
     </UHeader>

@@ -14,5 +14,6 @@ export const ICONS = {
   menu: 'i-lucide-menu',
   search: 'i-lucide-search',
   home: 'i-lucide-house',
-  github: 'i-simple-icons-github'
+  github: 'i-simple-icons-github',
+  telegram: 'i-simple-icons-telegram'
 } as const

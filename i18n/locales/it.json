@@ -1,9 +1,14 @@
 {
   "site": {
-    "name": "XPUG Trento"
+    "name": "XPUG Trento",
+    "logoAlt": "Logo di XPUG Trento"
   },
   "meta": {
     "description": "eXtreme Programming User Group Trento: talk, confronti e coding dojo su sviluppo software, metodologie agili e pratiche tecniche."
+  },
+  "community": {
+    "telegram": "Gruppo Telegram",
+    "luma": "Calendario su Luma"
   },
   "home": {
     "title": "eXtreme Programming User Group Trento",
