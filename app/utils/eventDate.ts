@@ -33,8 +33,3 @@ export function formatEventDay(timestamp: string): string {
 export function formatEventTime(timestamp: string): string {
   return format(parseEventTimestamp(timestamp), 'HH:mm', { in: TRENTO })
 }
-
-/** The cover's view transition name, shared by the card and the detail page */
-export function eventCoverTransitionName(path: string): string {
-  return `event-cover-${path.split('/').pop()}`
-}
