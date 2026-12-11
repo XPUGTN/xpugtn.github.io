@@ -7,11 +7,8 @@
 export const ICONS = {
   arrowLeft: 'i-lucide-arrow-left',
   arrowRight: 'i-lucide-arrow-right',
-  externalLink: 'i-lucide-arrow-up-right',
-  chevronDown: 'i-lucide-chevron-down',
   check: 'i-lucide-check',
   close: 'i-lucide-x',
-  menu: 'i-lucide-menu',
   search: 'i-lucide-search',
   filterOff: 'i-lucide-funnel-x',
   home: 'i-lucide-house',
@@ -32,7 +29,6 @@ export const ICONS = {
   },
   github: 'i-simple-icons-github',
   googleCalendar: 'i-simple-icons-googlecalendar',
-  googleMaps: 'i-simple-icons-googlemaps',
   linkedin: 'i-simple-icons-linkedin',
   telegram: 'i-simple-icons-telegram',
   /** Luma's star, from the footer of its event pages: app/assets/icons/luma.svg */
