@@ -1,6 +1,6 @@
 # Nuxt Template
 
-A starting point for static, bilingual Nuxt sites, with the tooling already wired up. Every page is prerendered with `nuxt generate`, and the output is served by an **assets-only Cloudflare Worker**: no server code, no Pages.
+A starting point for static, bilingual Nuxt sites, with the tooling already wired up. Every page is prerendered with `nuxt generate`, and the output is published on **GitHub Pages** from GitHub Actions: no server code.
 
 It collects the setup that kept being copied by hand between projects: lint rules, the commit hook, CI, i18n checks, dead-code detection and the docs layout. Every new project starts from the same settled version.
 
@@ -16,7 +16,7 @@ It collects the setup that kept being copied by hand between projects: lint rule
 | Utilities | [VueUse](https://vueuse.org) |
 | Quality | ESLint (`@nuxt/eslint` plus `eslint-plugin-better-tailwindcss`), `vue-tsc`, [Fallow](https://fallow.tools) |
 | Tests | [Vitest](https://vitest.dev) with v8 coverage |
-| Deploy | [Wrangler](https://developers.cloudflare.com/workers/wrangler/) to an assets-only Worker, from GitHub Actions |
+| Deploy | [GitHub Pages](https://docs.github.com/pages), from GitHub Actions |
 
 Requirements: Node 26 (pinned to 26.13.0 through `volta`) and pnpm 12.
 
@@ -31,11 +31,11 @@ pnpm dev
 
 Then make it yours:
 
-1. Replace `nuxt-template` with the project name in `package.json`, in `name` of `wrangler.jsonc` and in `WORKER_NAME` of `.github/workflows/ci.yml`.
+1. Replace `nuxt-template` with the project name in `package.json`.
 2. Set `site.url` and `site.name` in `nuxt.config.ts`, and `site.name` in `i18n/locales/*.json`.
 3. Pick the theme colors in `app/app.config.ts` and the tokens in `app/assets/css/main.css`.
 4. Replace the `YYYY-MM-DD` date in `docs/PROGRESS.md`.
-5. For deploys, add the repository secrets described in [Deploy](#deploy).
+5. For deploys, turn on GitHub Pages as described in [Deploy](#deploy).
 
 ## Project structure
 
@@ -65,7 +65,6 @@ docs/                    project documentation (see below)
 | `pnpm dev:clean` | Clears the Nuxt caches (`nuxt cleanup`), then starts the dev server |
 | `pnpm generate` | Prerenders the site into `.output/public` |
 | `pnpm preview` | Serves the generated output locally |
-| `pnpm deploy` | Generates and deploys with Wrangler from your machine |
 | `pnpm lint` / `pnpm lint:fix` | ESLint, with a content-based cache |
 | `pnpm typecheck` | `nuxt typecheck` (vue-tsc) |
 | `pnpm test` / `pnpm test:watch` | Vitest, once or in watch mode |
@@ -131,26 +130,14 @@ Component tests (`@nuxt/test-utils`) and Playwright are left out on purpose. Add
 | Job | When | What it does |
 |---|---|---|
 | `ci` | every push | Translation keys, dead code, lint (with a cached result), typecheck, tests |
-| `cloudflare-access` | pushes to `main`, manual runs | Checks in seconds that the Cloudflare token is valid, belongs to the account, can manage Workers and, if set, that the custom domain is attached |
-| `build` | pushes to `main`, manual runs, alongside the two above | `pnpm run generate`, uploaded as an artifact |
-| `deploy` | after all three pass | `wrangler deploy` of the artifact, with the lockfile's wrangler version run through a cached `npx` |
+| `build` | pushes to `main`, manual runs, alongside `ci` | `pnpm run generate`, uploaded as a Pages artifact |
+| `deploy` | after both pass | Publishes the artifact with `actions/deploy-pages` |
 
 A newer push cancels a superseded run on other branches, but never a run on `main`, which may be deploying. Node comes from `volta.node` in `package.json`, so CI and local work run the same version; it is restored from the Actions cache instead of downloaded in every job.
 
 ### Deploy
 
-Add two repository secrets (*Settings → Secrets and variables → Actions*):
-
-- `CLOUDFLARE_ACCOUNT_ID`
-- `CLOUDFLARE_API_TOKEN`: an **Account API token** with *Workers Scripts: Edit*. User API tokens are rejected by the access check.
-
-`wrangler.jsonc` describes an assets-only Worker, with no `main` script:
-
-- 404s are answered by `404.html`.
-- URLs drop the trailing slash.
-- The first deploy creates the Worker on `<name>.<account>.workers.dev`.
-
-For a custom domain, uncomment the `routes`, `workers_dev` and `preview_urls` lines in `wrangler.jsonc`, and set `WORKER_HOSTNAME` in the workflow.
+A repository admin sets *Settings → Pages → Build and deployment → Source* to **GitHub Actions** once. No secrets are needed: the `deploy` job gets its token from the `pages: write` and `id-token: write` permissions. The site goes to `https://<owner>.github.io` for a repository named `<owner>.github.io`, and to `https://<owner>.github.io/<repository>` otherwise.
 
 ## Documentation layout
 
@@ -194,7 +181,7 @@ App code shared the same way carries a machine-readable first line (after a proj
 ## Known limitations
 
 - **Generated OG images are off** (`ogImage: false`). Nuxt OG Image needs `@nuxt/fonts` 1.0, while Nuxt UI 4.12 still brings 0.14. Pages can set `og:image` by hand until then.
-- **Static only.** For server routes, switch the Nitro preset to `cloudflare_module`, give `wrangler.jsonc` a `main` and the bindings, and deploy with `nuxt build`.
+- **Static only.** GitHub Pages serves files: server routes need another host.
 
 ## License
 
