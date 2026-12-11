@@ -1,6 +1,6 @@
 # Content
 
-The four Nuxt Content collections, their fields, and the rules around dates, covers and speaker slugs. Defined in `content.config.ts`.
+The three Nuxt Content collections, their fields, and the rules around dates, covers and speaker slugs. Defined in `content.config.ts`.
 
 ## Collections
 
@@ -9,7 +9,6 @@ The four Nuxt Content collections, their fields, and the rules around dates, cov
 | `events` | page | `content/events/*.md` | `/eventi/<file name>` (source prefix `/eventi`) |
 | `speakers` | data | `content/speakers/*.yml` | none: shown on `/speaker` |
 | `hosts` | data | `content/hosts/*.yml` | none: logos shown in `LandingHosts` |
-| `organizers` | data | `content/organizers/*.yml` | none: shown in `LandingOrganizers`, inside the community section |
 
 ## Event fields
 
@@ -29,10 +28,6 @@ The four Nuxt Content collections, their fields, and the rules around dates, cov
 ## Speaker fields
 
 `name` (required), `role`, `bio`, `photo` (path under `public/images/speakers/`), `links` (URL by network). Only `linkedin`, `github` and `website` have an icon in `SpeakerCard.vue`. Without `photo`, `UAvatar` shows the initials.
-
-## Organizer fields
-
-`name` (required), `speaker` (speaker file name without extension, when the organizer also spoke: the name then links to `/speaker#<slug>`), `photo` (path under `public/`). Ordered by surname in `LandingOrganizers` (`sortOrganizersBySurname`), each a vertical `UUser` with a 96px avatar. Without `photo`, the avatar shows the initials.
 
 ## Host fields
 
