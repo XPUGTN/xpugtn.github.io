@@ -71,6 +71,30 @@ function escapeCalendarText(text: string): string {
     .replace(/\n/g, '\\n')
 }
 
+const MAXIMUM_LINE_OCTETS = 75
+
+/** Folds a content line at 75 octets (RFC 5545, section 3.1) without splitting a UTF-8 character */
+function foldCalendarLine(line: string): string {
+  const encoder = new TextEncoder()
+  const chunks: string[] = []
+  let chunk = ''
+  let chunkOctets = 0
+  for (const character of line) {
+    const characterOctets = encoder.encode(character).length
+    // Continuation lines start with a space, which counts toward the limit
+    const limit = chunks.length ? MAXIMUM_LINE_OCTETS - 1 : MAXIMUM_LINE_OCTETS
+    if (chunkOctets + characterOctets > limit) {
+      chunks.push(chunk)
+      chunk = ''
+      chunkOctets = 0
+    }
+    chunk += character
+    chunkOctets += characterOctets
+  }
+  chunks.push(chunk)
+  return chunks.join('\r\n ')
+}
+
 /** A one-event iCalendar file (RFC 5545), for Apple Calendar, Outlook and the others */
 export function eventIcsContent(event: CalendarEvent, now: Date): string {
   const interval = eventInterval(event)
@@ -91,7 +115,7 @@ export function eventIcsContent(event: CalendarEvent, now: Date): string {
     'END:VEVENT',
     'END:VCALENDAR'
   ]
-  return `${lines.join('\r\n')}\r\n`
+  return `${lines.map(foldCalendarLine).join('\r\n')}\r\n`
 }
 
 /** A Google Maps search for the venue, through the documented Maps URLs api */
