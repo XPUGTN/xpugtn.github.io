@@ -15,7 +15,12 @@
     "description": "Un appuntamento fisso dedicato allo sviluppo software, alle metodologie agili e alle pratiche tecniche di eXtreme Programming: testing, code review, TDD, clean code e molto altro, attraverso talk, confronti e coding dojo.",
     "latestEvents": "Ultimi eventi",
     "latestEventsDescription": "Che tu sviluppi software da anni o abbia appena iniziato, questo gruppo è per te.",
-    "allEvents": "Tutti gli eventi"
+    "allEvents": "Tutti gli eventi",
+    "hosts": {
+      "title": "Chi ci ospita",
+      "description": "Aziende e spazi che hanno aperto le loro porte agli eventi di XPUG Trento.",
+      "eventCount": "{count} evento | {count} eventi"
+    }
   },
   "events": {
     "title": "Tutti gli eventi",
