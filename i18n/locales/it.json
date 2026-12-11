@@ -1,13 +1,13 @@
 {
   "site": {
-    "name": "Nuxt Template"
+    "name": "XPUG Trento"
   },
   "meta": {
-    "description": "Il punto di partenza dei progetti Nuxt."
+    "description": "eXtreme Programming User Group Trento: talk, confronti e coding dojo su sviluppo software, metodologie agili e pratiche tecniche."
   },
   "home": {
-    "title": "Nuxt Template",
-    "description": "Nuxt, Nuxt UI, i18n e SEO già configurati: si parte da qui."
+    "title": "eXtreme Programming User Group Trento",
+    "description": "Un appuntamento fisso dedicato allo sviluppo software, alle metodologie agili e alle pratiche tecniche di eXtreme Programming: testing, code review, TDD, clean code e molto altro, attraverso talk, confronti e coding dojo."
   },
   "error": {
     "notFoundTitle": "Pagina non trovata",

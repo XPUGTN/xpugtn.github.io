@@ -1,9 +1,7 @@
 <script setup lang="ts">
-import { en, it } from '@nuxt/ui/locale'
+import { it } from '@nuxt/ui/locale'
 
-const { t, locale } = useI18n()
-
-const uiLocale = computed(() => ({ it, en })[locale.value])
+const { t } = useI18n()
 
 // @nuxtjs/i18n only computes the lang attribute: useHead writes it on <html>
 const i18nHead = useLocaleHead()
@@ -13,7 +11,7 @@ useSeoMeta({ description: () => t('meta.description') })
 </script>
 
 <template>
-  <UApp :locale="uiLocale">
+  <UApp :locale="it">
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
