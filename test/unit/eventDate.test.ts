@@ -4,7 +4,8 @@ import {
   formatEventTime,
   formatEventTimestamp,
   formatEventYear,
-  groupEventsByYear
+  groupEventsByYear,
+  isUpcomingEvent
 } from '~/utils/eventDate'
 
 describe('formatEventDay', () => {
@@ -34,6 +35,18 @@ describe('formatEventTime', () => {
 describe('formatEventTimestamp', () => {
   it('turns the zoneless date-time Nuxt Content stores into UTC ISO', () => {
     expect(formatEventTimestamp('2026-12-10 17:45:00')).toBe('2026-12-10T17:45:00.000Z')
+  })
+})
+
+describe('isUpcomingEvent', () => {
+  const now = new Date('2026-12-10T17:00:00.000Z')
+
+  it('is upcoming when it starts later', () => {
+    expect(isUpcomingEvent('2026-12-10 17:45:00', now)).toBe(true)
+  })
+
+  it('is past once it has started', () => {
+    expect(isUpcomingEvent('2026-12-10 16:45:00', now)).toBe(false)
   })
 })
 
