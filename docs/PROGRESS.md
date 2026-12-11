@@ -34,6 +34,11 @@ Lint, commit hook, CI, i18n check and docs layout come from the template. Biling
 - **Why:** the organization lives on GitHub; the repository is `xpugtn.github.io`, so the site is served at the root of the domain.
 - **Rejected:** the template's Cloudflare Worker (a second account and secrets to manage for no gain).
 
+### Work on `main` only (2026-12-11)
+
+- **Decision:** no feature branches or pull requests. The checks and the deploy run on pushes to `main`; a push that only changes docs runs nothing.
+- **Why:** one maintainer and the agents work on `main`, so `nuxt generate` is exercised by the same push that deploys, and a branch-only check would guard a flow the project does not use.
+
 ### Italian only, all copy through `t()`
 
 - **Decision:** one locale, `it`, no URL prefix, no language switch. Every UI string stays in `i18n/locales/it.json` and goes through `t()`.

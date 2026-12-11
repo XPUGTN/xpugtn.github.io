@@ -4,7 +4,7 @@ How the site is checked, built and published. The workflow is `.github/workflows
 
 ## Triggers
 
-Every push and manual runs (`workflow_dispatch`). A push that only changes `docs/**` or root `*.md` files runs nothing. Concurrency is per ref; a newer push cancels a superseded run on a branch, never on `main`.
+Every push and manual runs (`workflow_dispatch`). A push that only changes `docs/**` or root `*.md` files runs nothing. Concurrency is per ref; a newer push cancels a superseded run on a branch, never on `main`. The repository works on `main` only: no branch or pull-request runs, so `generate` is exercised by the same `main` push that deploys.
 
 ## Jobs
 

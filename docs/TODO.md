@@ -28,5 +28,5 @@ Low severity:
 - `app/utils/eventCalendar.ts:73-93` claims RFC 5545 but does not fold lines at 75 octets: add folding and test escaping and omitted fields.
 - `app/utils/updated-label.ts` is the only kebab-case util file: rename it to camelCase with its test.
 - `app/utils/cssColor.ts:22,29` needs `as unknown as` to build the tuple: return a real tuple.
-- A feature branch can pass CI and still fail `nuxt generate`, which runs only on `main` (deliberate, `.github/workflows/ci.yml:73-75`): decide whether to validate generate on branches. `vitest.config.ts:18-25` also lists the nonexistent `server/` in coverage.
+- `vitest.config.ts:18-25` lists the nonexistent `server/` in coverage: drop it.
 - `eslint.config.mjs` drifts from the `personal/nuxt-template` copy (trailing comma, position of the project block): align it at the next sync.
