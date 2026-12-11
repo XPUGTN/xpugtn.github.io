@@ -1,5 +1,30 @@
 <script setup lang="ts">
+import type { NavigationMenuItem } from '@nuxt/ui'
+
 const { t } = useI18n()
+const route = useRoute()
+
+const navigationItems = computed<NavigationMenuItem[]>(() => [
+  {
+    label: t('navigation.events'),
+    to: '/eventi',
+    icon: ICONS.calendar,
+    // The event pages count as the archive too
+    active: route.path.startsWith('/eventi')
+  },
+  {
+    label: t('navigation.speakers'),
+    to: '/speaker',
+    icon: ICONS.speakers
+  },
+  {
+    // The section sits above the footer of every page: stay on the page
+    label: t('navigation.proposeTalk'),
+    to: { hash: '#proponi-un-talk' },
+    icon: ICONS.send,
+    active: false
+  }
+])
 </script>
 
 <template>
@@ -14,6 +39,8 @@ const { t } = useI18n()
         <span>{{ t('site.name') }}</span>
       </template>
 
+      <UNavigationMenu :items="navigationItems" />
+
       <template #right>
         <UTooltip :text="t('community.telegram')">
           <UButton
@@ -26,6 +53,14 @@ const { t } = useI18n()
           />
         </UTooltip>
         <ColorModeSwitch />
+      </template>
+
+      <template #body>
+        <UNavigationMenu
+          :items="navigationItems"
+          orientation="vertical"
+          class="-mx-2.5"
+        />
       </template>
     </UHeader>
 
