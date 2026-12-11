@@ -44,7 +44,7 @@ const currentYear = new Date().getFullYear()
               </li>
               <li>
                 <FooterEntry
-                  :icon="ICONS.calendar"
+                  :icon="ICONS.luma"
                   :to="COMMUNITY_LINKS.luma"
                   target="_blank"
                 >
