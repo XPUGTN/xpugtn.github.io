@@ -72,7 +72,7 @@ const { data: events } = await useAsyncData('latest-events', () => {
         :trailing-icon="ICONS.arrowRight"
         color="neutral"
         variant="subtle"
-        class="self-center"
+        class="self-center justify-self-center"
       />
     </UPageSection>
   </div>

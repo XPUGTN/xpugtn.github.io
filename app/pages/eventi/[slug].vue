@@ -56,13 +56,14 @@ useSeoMeta({
             </li>
             <li
               v-if="event.location"
-              class="flex items-center gap-2"
+              class="flex items-start gap-2"
             >
               <UIcon
                 :name="ICONS.location"
+                class="mt-1.5 shrink-0"
                 aria-hidden="true"
               />
-              <span>
+              <span class="flex flex-wrap gap-x-1.5">
                 <strong v-if="event.location.name">{{ event.location.name }}</strong>
                 <template v-if="event.location.address">{{ event.location.address }}</template>
               </span>
@@ -86,9 +87,11 @@ useSeoMeta({
 
       <UPageBody>
         <div class="grid gap-10 lg:grid-cols-[2fr_1fr]">
-          <div>
-            <ContentRenderer :value="event" />
-          </div>
+          <!-- The prose margin of the first paragraph would push the text below the cover -->
+          <ContentRenderer
+            :value="event"
+            class="*:first:mt-0"
+          />
 
           <aside class="flex flex-col gap-6">
             <img
@@ -96,7 +99,8 @@ useSeoMeta({
               :alt="event.title"
               :style="{ viewTransitionName: eventCoverTransitionName(event.path) }"
               :class="[
-                'aspect-square w-full rounded-lg object-cover [view-transition-class:event-cover]',
+                'aspect-square w-full max-w-sm rounded-lg lg:max-w-none object-cover',
+                '[view-transition-class:event-cover]',
                 hasFallbackCover(event.cover) && FALLBACK_COVER_CLASS
               ]"
             >
