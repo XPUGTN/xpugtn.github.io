@@ -82,6 +82,16 @@ export default withNuxt(
         ]
       }
     }
-  }
+  },
   // Project-specific blocks go below this line
+  {
+    rules: {
+      'better-tailwindcss/no-unknown-classes': ['error', {
+        ignore: [
+          // Nuxt UI's color mode class, set on the hero to keep it dark in light mode
+          '^dark$'
+        ]
+      }]
+    }
+  }
 )

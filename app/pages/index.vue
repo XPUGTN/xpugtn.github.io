@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const { t } = useI18n()
 
+const logo = useTemplateRef<HTMLElement>('logo')
+
 useSeoMeta({ title: () => t('site.name') })
 
 const { data: events } = await useAsyncData('latest-events', () => {
@@ -13,7 +15,13 @@ const { data: events } = await useAsyncData('latest-events', () => {
 
 <template>
   <div>
+    <!-- Always dark: the mountains need a dark ground, in light mode too -->
     <UPageHero
+      class="dark bg-default text-default"
+      :ui="{
+        // text-muted on the dark ground stays under the 4.5:1 AA contrast
+        description: 'text-toned'
+      }"
       :title="t('home.title')"
       :description="t('home.description')"
       :links="[
@@ -33,11 +41,16 @@ const { data: events } = await useAsyncData('latest-events', () => {
         }
       ]"
     >
+      <template #top>
+        <LandingMountainsBackground :logo />
+      </template>
+
       <template #headline>
         <img
+          ref="logo"
           src="/logo.svg"
           :alt="t('site.logoAlt')"
-          class="mx-auto size-32"
+          class="mx-auto size-32 cursor-pointer"
         >
       </template>
     </UPageHero>
