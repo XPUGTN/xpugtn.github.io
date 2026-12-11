@@ -13,8 +13,8 @@ const logo = useTemplateRef<HTMLElement>('logo')
     :ui="{
       // The shadow keeps the text readable over the particles
       title: 'text-shadow-lg text-shadow-hero',
-      // text-muted on the dark ground stays under the 4.5:1 AA contrast
-      description: 'text-toned text-shadow-lg text-shadow-hero'
+      // The main text colour: toned grey drowned among the bright particles
+      description: 'font-medium text-default text-shadow-lg text-shadow-hero'
     }"
     :title="t('home.title')"
     :description="t('home.description')"
@@ -37,6 +37,11 @@ const logo = useTemplateRef<HTMLElement>('logo')
   >
     <template #top>
       <LandingMountainsBackground :logo />
+      <!-- A soft dark halo behind the text: the particles dim there instead of being cut away -->
+      <div
+        aria-hidden="true"
+        class="hero-halo pointer-events-none absolute inset-0 -z-10"
+      />
     </template>
 
     <template #headline>
@@ -49,3 +54,13 @@ const logo = useTemplateRef<HTMLElement>('logo')
     </template>
   </UPageHero>
 </template>
+
+<style scoped>
+.hero-halo {
+  background: radial-gradient(
+    ellipse 42% 26% at 50% 58%,
+    color-mix(in srgb, var(--color-hero) 85%, transparent) 30%,
+    transparent
+  );
+}
+</style>
