@@ -26,21 +26,19 @@ const { data: speakers } = await useAsyncData(`${event.path}-speakers`, () => {
     <div
       v-for="speaker in speakers"
       :key="speaker.stem"
-      class="flex flex-col gap-1"
+      class="flex flex-col gap-2"
     >
-      <UButton
+      <UUser
+        :name="speaker.name"
+        :description="speaker.role ?? undefined"
+        :avatar="{
+          src: speaker.photo ?? undefined,
+          alt: speaker.name
+        }"
         :to="`/speaker#${speakerSlug(speaker.stem)}`"
-        :label="speaker.name"
-        color="neutral"
-        variant="link"
-        class="self-start px-0 font-medium"
+        size="xl"
+        class="self-start"
       />
-      <p
-        v-if="speaker.role"
-        class="text-sm text-muted"
-      >
-        {{ speaker.role }}
-      </p>
       <p
         v-if="speaker.bio"
         class="text-sm text-toned"
