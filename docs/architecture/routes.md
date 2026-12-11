@@ -37,3 +37,5 @@ While the theme switch runs, `<html data-theme-transition>` is set. `main.css` t
 ## SEO
 
 `site.url` is `https://xpugtn.github.io`, used by the sitemap, robots and canonical links. Generated OG images are off (`ogImage: false`): the link preview is `public/images/og-default.png` (1200x630), and an event's cover on its page (`shareImageUrl`).
+
+An event page with a venue also declares a schema.org `Event` (`eventStructuredData`), for search results with date and place.

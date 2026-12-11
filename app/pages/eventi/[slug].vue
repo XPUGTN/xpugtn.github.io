@@ -19,6 +19,11 @@ useSeoMeta({
   description: () => event.value?.description,
   ogImage: () => shareImageUrl(event.value?.cover, site.url)
 })
+
+const structuredData = eventStructuredData(event.value, site.url)
+if (structuredData) {
+  useSchemaOrg([defineEvent(structuredData)])
+}
 </script>
 
 <template>
