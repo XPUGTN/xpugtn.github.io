@@ -31,6 +31,11 @@ export default defineAppConfig({
     },
     // The event cards: teal on the white page, darker than the dark one, a tighter body for four per row
     blogPost: {
+      slots: {
+        // The cover keeps its rounded corners, as in the card-to-page transition; on the frame,
+        // so they survive the hover zoom
+        header: 'rounded-lg'
+      },
       variants: {
         orientation: {
           vertical: {
