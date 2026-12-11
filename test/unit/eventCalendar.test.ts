@@ -64,6 +64,48 @@ describe('eventIcsContent', () => {
   })
 })
 
+describe('eventIcsContent line folding', () => {
+  const now = new Date('2026-12-01T10:00:00.000Z')
+  const octets = (line: string) => new TextEncoder().encode(line).length
+
+  function unfold(content: string): string {
+    return content.replace(/\r\n /g, '')
+  }
+
+  it('folds long ASCII lines at 75 octets', () => {
+    const title = 'a'.repeat(200)
+    const content = eventIcsContent({
+      ...event,
+      title
+    }, now)
+    const lines = content.split('\r\n')
+    expect(lines.every(line => octets(line) <= 75)).toBe(true)
+    expect(lines.some(line => line.startsWith(' '))).toBe(true)
+    expect(unfold(content)).toContain(`SUMMARY:${title}`)
+  })
+
+  it('never splits a multi-byte character', () => {
+    const title = 'è'.repeat(100) + '€'.repeat(50)
+    const content = eventIcsContent({
+      ...event,
+      title
+    }, now)
+    const lines = content.split('\r\n')
+    expect(lines.every(line => octets(line) <= 75)).toBe(true)
+    expect(unfold(content)).toContain(`SUMMARY:${title}`)
+    expect(content).not.toContain('\uFFFD')
+  })
+
+  it('keeps a line of exactly 75 octets whole', () => {
+    const title = 'b'.repeat(75 - 'SUMMARY:'.length)
+    const content = eventIcsContent({
+      ...event,
+      title
+    }, now)
+    expect(content).toContain(`SUMMARY:${title}\r\n`)
+  })
+})
+
 describe('eventIcsContent escaping and optional fields', () => {
   const now = new Date('2026-12-01T10:00:00.000Z')
 
