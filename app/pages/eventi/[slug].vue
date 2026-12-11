@@ -20,6 +20,17 @@ const { data: speakers } = await useAsyncData(`${route.path}-speakers`, () => {
     : Promise.resolve([])
 })
 
+const site = useSiteConfig()
+const calendarEvent = computed(() => event.value && {
+  title: event.value.title,
+  description: event.value.description,
+  date: event.value.date,
+  endDate: event.value.endDate,
+  location: event.value.location,
+  url: new URL(event.value.path, site.url).href
+})
+const mapsUrl = computed(() => googleMapsUrl(event.value?.location))
+
 useSeoMeta({
   title: () => event.value?.title,
   description: () => event.value?.description
@@ -47,26 +58,26 @@ useSeoMeta({
             class="mb-3"
           />
           <ul class="flex flex-col gap-2 text-muted">
-            <li class="flex items-center gap-2">
-              <UIcon
-                :name="ICONS.calendar"
-                aria-hidden="true"
-              />
-              {{ formatEventDay(event.date) }}, {{ formatEventTime(event.date) }}
+            <li v-if="calendarEvent">
+              <EventCalendarDate :event="calendarEvent" />
             </li>
-            <li
-              v-if="event.location"
-              class="flex items-start gap-2"
-            >
-              <UIcon
-                :name="ICONS.location"
-                class="mt-1.5 shrink-0"
-                aria-hidden="true"
-              />
-              <span class="flex flex-wrap gap-x-1.5">
-                <strong v-if="event.location.name">{{ event.location.name }}</strong>
-                <template v-if="event.location.address">{{ event.location.address }}</template>
-              </span>
+            <li v-if="event.location && mapsUrl">
+              <UTooltip :text="t('event.openInMaps')">
+                <UButton
+                  :to="mapsUrl"
+                  target="_blank"
+                  :icon="ICONS.location"
+                  color="neutral"
+                  variant="link"
+                  class="items-start px-0 text-left text-muted"
+                  :ui="{ leadingIcon: 'mt-0.5' }"
+                >
+                  <span class="flex flex-wrap gap-x-1.5">
+                    <strong v-if="event.location.name">{{ event.location.name }}</strong>
+                    <template v-if="event.location.address">{{ event.location.address }}</template>
+                  </span>
+                </UButton>
+              </UTooltip>
             </li>
           </ul>
         </template>
