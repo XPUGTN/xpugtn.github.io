@@ -53,6 +53,7 @@ const formatItems = computed<TabsItem[]>(() => [
       v-model="format"
       :items="formatItems"
       :content="false"
+      :aria-label="t('events.formatFilter')"
       size="sm"
     />
   </div>

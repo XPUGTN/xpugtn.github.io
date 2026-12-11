@@ -22,6 +22,7 @@
     "description": "Talk e coding dojo organizzati da XPUG Trento dal 2024 a oggi.",
     "search": "Cerca per titolo, argomento o speaker",
     "clearSearch": "Cancella la ricerca",
+    "formatFilter": "Filtra per formato",
     "allFormats": "Tutti",
     "empty": "Nessun evento trovato",
     "emptyDescription": "Prova a cambiare i filtri o la ricerca.",
