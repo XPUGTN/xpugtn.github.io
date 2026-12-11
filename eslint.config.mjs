@@ -91,7 +91,9 @@ export default withNuxt(
           // Nuxt UI's color mode class, set on the hero to keep it dark in light mode
           '^dark$',
           // EventCard's scoped style (lean and shine)
-          '^event-card$'
+          '^event-card$',
+          // LandingHero's scoped halo behind the text
+          '^hero-halo$'
         ]
       }]
     }
