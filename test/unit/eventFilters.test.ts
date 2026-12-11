@@ -58,3 +58,20 @@ describe('filterEvents', () => {
     }, speakerNames)).toHaveLength(0)
   })
 })
+
+describe('filterEvents with null fields', () => {
+  it('handles a null description', () => {
+    const found = filterEvents([
+      {
+        title: 'Dojo',
+        description: null,
+        format: 'coding-dojo',
+        speakers: []
+      }
+    ], {
+      search: 'dojo',
+      format: 'all'
+    }, new Map())
+    expect(found).toHaveLength(1)
+  })
+})

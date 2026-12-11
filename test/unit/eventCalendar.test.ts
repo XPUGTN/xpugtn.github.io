@@ -64,6 +64,39 @@ describe('eventIcsContent', () => {
   })
 })
 
+describe('eventIcsContent escaping and optional fields', () => {
+  const now = new Date('2026-12-01T10:00:00.000Z')
+
+  it('escapes backslashes, semicolons, commas and newlines', () => {
+    const content = eventIcsContent({
+      ...event,
+      title: 'a\\b;c,d\ne'
+    }, now)
+    expect(content).toContain('SUMMARY:a\\\\b\\;c\\,d\\ne\r\n')
+  })
+
+  it('omits the location and the description text when they are null', () => {
+    const content = eventIcsContent({
+      ...event,
+      description: null,
+      endDate: null,
+      location: null
+    }, now)
+    expect(content).not.toContain('LOCATION:')
+    expect(content).toContain('DTEND:20261210T194500Z')
+    expect(content).toContain('DESCRIPTION:https://')
+  })
+
+  it('treats null location parts as missing', () => {
+    expect(formatEventLocation({
+      name: null,
+      address: 'Via Torre Verde'
+    })).toBe('Via Torre Verde')
+    expect(formatEventLocation(null)).toBeUndefined()
+    expect(googleMapsUrl(null)).toBeUndefined()
+  })
+})
+
 describe('googleMapsUrl', () => {
   it('searches the venue', () => {
     expect(googleMapsUrl(event.location)).toBe(

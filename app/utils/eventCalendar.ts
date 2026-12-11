@@ -6,14 +6,15 @@ const DEFAULT_DURATION_HOURS = 2
 
 export interface CalendarEvent {
   title: string
-  description?: string
+  /** Nuxt Content stores a missing optional field as null */
+  description?: string | null
   /** Zoneless UTC timestamps, as Nuxt Content stores them */
   date: string
-  endDate?: string
+  endDate?: string | null
   location?: {
-    name?: string
-    address?: string
-  }
+    name?: string | null
+    address?: string | null
+  } | null
   /** The absolute url of the event page */
   url: string
 }
