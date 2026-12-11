@@ -1,6 +1,26 @@
 # Testing
 
-- Unit tests with Vitest in `test/unit/*.test.ts`, on pure modules: no Nuxt runtime and no auto-imports, so tested files import what they use (`import { ICONS } from './icons'` in utilities).
+How unit tests run here and what they cover.
+
+- Unit tests with Vitest in `test/unit/*.test.ts`, on pure modules: no Nuxt runtime and no auto-imports, so tested files import what they use (`import { ICONS } from '~/utils/icons'` in utilities).
 - The Nuxt aliases `~`, `~~` and `#shared` resolve through `vitest.config.ts`.
-- `pnpm test:coverage` measures every `.ts` file under `app/`, `server/` and `shared/`.
-- Component tests (`@nuxt/test-utils`) and Playwright are added per project when a real mount or a browser flow is needed.
+- `pnpm test:coverage` measures every `.ts` file under `app/`, `server/` and `shared/`. `.vue` files are not measured.
+- Component tests (`@nuxt/test-utils`) and Playwright are not set up. Add them when a real mount or a browser flow is needed.
+
+## Tests
+
+| File | Covers |
+|---|---|
+| `cssColor.test.ts` | `parseCssColor`: hex and `rgb()` forms into 0..1 channels |
+| `eventCalendar.test.ts` | Google Calendar link, `.ics` content, Maps link, location text |
+| `eventCover.test.ts` | Cover fallback to the logo, `null` handling, transition name |
+| `eventDate.test.ts` | UTC parsing, Rome formatting, year grouping, upcoming check |
+| `eventFilters.test.ts` | Search (accents, speakers) and format filter |
+| `icons.test.ts` | Every `ICONS` name uses the dash form |
+| `pointerLean.test.ts` | Card lean angles |
+| `speakers.test.ts` | Speaker slug and events grouped by speaker |
+| `talkProposal.test.ts` | Schema validation and the `mailto:` message |
+| `updated-label.test.ts` | Relative time label of the version badge |
+| `shared/timeSince.test.ts` | The shared `timeSince` helper |
+
+Not covered: the Vue components, the mountains renderer (WebGL) and the content schemas, which Nuxt Content checks at build time.
