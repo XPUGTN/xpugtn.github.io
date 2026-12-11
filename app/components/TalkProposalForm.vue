@@ -15,7 +15,10 @@ const { t } = useI18n()
 const schema = createTalkProposalSchema({
   required: t('talkProposal.validation.required'),
   email: t('talkProposal.validation.email'),
-  abstractTooShort: t('talkProposal.validation.abstractTooShort')
+  abstractTooShort: t(
+    'talkProposal.validation.abstractTooShort',
+    { count: ABSTRACT_MINIMUM_LENGTH }
+  )
 })
 
 const state = reactive({
