@@ -37,6 +37,5 @@ const links = computed(() => [
         variant="subtle"
       />
     </UPageGrid>
-    <LandingOrganizers class="mt-12" />
   </UPageSection>
 </template>

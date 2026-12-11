@@ -7,4 +7,3 @@ Loose observations and open questions.
 - Speaker photos: the organizers have them; add each as `public/images/speakers/<slug>.jpg` and set `photo` in the speaker's YAML.
 - 13 speakers have no bio.
 - The three events without a cover (Trunk Based Development, Artifacts evolution, From Code to Cloud) show the logo.
-- Organizer photos are still missing: the names are in `content/organizers/`; add each photo under `public/` and set `photo` in the YAML.

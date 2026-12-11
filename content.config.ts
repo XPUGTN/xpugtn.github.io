@@ -79,17 +79,6 @@ export default defineContentConfig({
         /** Caption under the logo when the name is too long; a line break splits it */
         label: optional(string())
       })
-    }),
-    organizers: defineCollection({
-      type: 'data',
-      source: 'organizers/*.yml',
-      schema: object({
-        name: string(),
-        /** File name of the speakers collection, when the organizer also spoke */
-        speaker: optional(string()),
-        /** Path under public/; absent when there is no photo */
-        photo: optional(string())
-      })
     })
   }
 })
