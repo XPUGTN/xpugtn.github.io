@@ -1,4 +1,6 @@
-export type EventFormatFilter = 'all' | 'talk' | 'coding-dojo'
+import type { EventFormat } from '#shared/constants/eventFormats'
+
+export type EventFormatFilter = 'all' | EventFormat
 
 export interface EventFilters {
   search: string
