@@ -1,7 +1,12 @@
 <script setup lang="ts">
 // Adapted from landing (app/components/AppFooter.vue); dark surface from RisuoLab (app/components/site/footer/RlSiteFooter.vue)
 const { t } = useI18n()
-const currentYear = new Date().getFullYear()
+// Build year first so SSR and hydration match, the visitor's year after mount
+const currentYear = ref(new Date().getFullYear())
+
+onMounted(() => {
+  currentYear.value = new Date().getFullYear()
+})
 </script>
 
 <template>
