@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Copied from landing (app/components/VersionBadge.vue)
+// Copied from landing (app/components/VersionBadge.vue); inherits the muted footer color like RisuoLab's RlVersionBadge.vue
 const { t, locale } = useI18n()
 
 const {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Copied from landing (app/components/FooterEntry.vue)
+// Copied from landing (app/components/FooterEntry.vue); colors from RisuoLab (RlFooterLine.vue)
 const { icon, to, target } = defineProps<{
   icon: string
   /** Without a destination the entry is plain text */
@@ -9,9 +9,9 @@ const { icon, to, target } = defineProps<{
 </script>
 
 <template>
-  <p class="flex items-start gap-3 text-sm">
-    <!-- Icon box as tall as a text-sm line: every row starts its text at the same x -->
-    <span class="flex size-5 shrink-0 items-center justify-center text-muted">
+  <p class="flex items-start gap-3 text-[15px] text-footer-heading">
+    <!-- Icon box as tall as a text line: every row starts its text at the same x -->
+    <span class="flex size-6 shrink-0 items-center justify-center text-footer-heading">
       <UIcon
         :name="icon"
         class="size-4.5"
@@ -23,7 +23,7 @@ const { icon, to, target } = defineProps<{
       :to="to"
       :target="target"
       :rel="target ? 'noopener' : undefined"
-      class="hover:underline"
+      class="hover:text-primary hover:underline"
     >
       <slot />
     </NuxtLink>

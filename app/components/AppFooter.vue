@@ -1,21 +1,21 @@
 <script setup lang="ts">
-// Adapted from landing (app/components/AppFooter.vue)
+// Adapted from landing (app/components/AppFooter.vue); dark surface from RisuoLab (app/components/site/footer/RlSiteFooter.vue)
 const { t } = useI18n()
 const currentYear = new Date().getFullYear()
 </script>
 
 <template>
   <UFooter
-    class="border-t border-t-default"
     :ui="{
+      root: 'bg-footer text-footer-text',
       // UFooter always renders an empty container that would add extra height
       container: 'hidden lg:hidden',
-      top: 'pt-7 pb-5 lg:pt-10 lg:pb-5'
+      top: 'px-5 pt-9 pb-6 lg:px-14 lg:pt-16 lg:pb-7'
     }"
   >
     <template #top>
-      <UContainer class="flex flex-col gap-6 lg:gap-8">
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
+      <div class="flex flex-col gap-6 lg:gap-12">
+        <div class="grid gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
           <div class="flex flex-col gap-3.5">
             <img
               src="/logo.svg"
@@ -24,9 +24,9 @@ const currentYear = new Date().getFullYear()
               height="267"
               loading="lazy"
               decoding="async"
-              class="size-12 self-start"
+              class="size-12 self-start lg:size-16"
             >
-            <p class="text-balance text-sm/relaxed text-muted">
+            <p class="text-balance text-[15px] leading-relaxed">
               {{ t('footer.tagline') }}
             </p>
           </div>
@@ -86,13 +86,13 @@ const currentYear = new Date().getFullYear()
         </div>
 
         <div
-          class="flex flex-col gap-2 border-t border-t-default pt-4 text-sm text-muted
+          class="flex flex-col gap-2 border-t border-footer-line pt-5 text-[13px] text-footer-muted
             lg:flex-row lg:justify-between"
         >
           <p>{{ t('footer.copyright', { year: currentYear }) }}</p>
           <VersionBadge />
         </div>
-      </UContainer>
+      </div>
     </template>
   </UFooter>
 </template>
