@@ -15,22 +15,26 @@ const sortedOrganizers = computed(() => sortOrganizersBySurname(organizers.value
     v-if="sortedOrganizers.length"
     class="flex flex-col items-center gap-4"
   >
-    <h3 class="text-sm font-medium text-muted">
+    <h3 class="text-lg font-semibold text-highlighted">
       {{ t('home.community.organizers') }}
     </h3>
-    <ul class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+    <ul class="flex flex-wrap justify-center gap-x-12 gap-y-8">
       <li
         v-for="organizer in sortedOrganizers"
         :key="organizer.id"
       >
+        <!-- 3xl is the largest UUser size (48px): the avatar class enlarges the photo -->
         <UUser
           :name="organizer.name"
           :avatar="{
             src: organizer.photo ?? undefined,
-            alt: organizer.name
+            alt: organizer.name,
+            class: 'size-24 text-3xl'
           }"
           :to="organizer.speaker ? `/speaker#${organizer.speaker}` : undefined"
-          size="xl"
+          :ui="{ name: 'text-highlighted' }"
+          orientation="vertical"
+          size="3xl"
         />
       </li>
     </ul>
