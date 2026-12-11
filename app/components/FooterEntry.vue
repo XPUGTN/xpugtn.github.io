@@ -18,15 +18,17 @@ const { icon, to, target } = defineProps<{
         aria-hidden="true"
       />
     </span>
-    <NuxtLink
+    <UButton
       v-if="to"
       :to="to"
       :target="target"
       :rel="target ? 'noopener' : undefined"
-      class="hover:text-primary hover:underline"
+      color="neutral"
+      variant="link"
+      class="h-auto p-0 text-[15px] font-normal text-footer-heading hover:text-primary hover:underline"
     >
       <slot />
-    </NuxtLink>
+    </UButton>
     <span v-else>
       <slot />
     </span>
