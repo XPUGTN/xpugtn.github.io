@@ -12,7 +12,6 @@ Loose observations and open questions.
 
 Medium severity:
 
-- `cursor-pointer` is set only for `UButton` (`app/app.config.ts:98-102`): add it to `tabs.trigger` and `dropdownMenu.item`, used in `event/EventFilters.vue:52`, `TalkProposalForm.vue:80` and `event/EventCalendarDate.vue:38`.
 - `VersionBadge.vue:28-32` and `app/utils/updated-label.ts:4-16` duplicate `formatElapsed`, `formatUpdatedAt` and `RELATIVE_UNITS` from `shared/utils/timeSince.ts`, whose exports stay unused.
 - The event format list is declared four times (`content.config.ts:30`, `app/utils/eventFilters.ts:1`, `app/utils/eventFormats.ts:7-15`, `shared/schemas/talkProposal.ts:3`): import the shared constant and test that the copies stay in sync.
 
