@@ -15,9 +15,11 @@ const points = computed(() => [
   >
     <UContainer>
       <!-- A panel of its own, like the cards, so the fields read on the dark page -->
-      <div
-        class="grid gap-8 rounded-xl bg-teal-100 p-6 ring ring-teal-200 lg:grid-cols-[2fr_3fr]
-          lg:gap-12 lg:p-10 dark:bg-abyss-950 dark:ring-abyss-800"
+      <UPageCard
+        :ui="{
+          root: 'rounded-xl',
+          container: 'gap-8 p-6 sm:p-6 lg:grid-cols-[2fr_3fr] lg:gap-12 lg:p-10'
+        }"
       >
         <div class="flex flex-col gap-4">
           <h2 class="text-3xl font-bold text-highlighted">
@@ -56,7 +58,7 @@ const points = computed(() => [
         </div>
 
         <TalkProposalForm />
-      </div>
+      </UPageCard>
     </UContainer>
   </section>
 </template>
