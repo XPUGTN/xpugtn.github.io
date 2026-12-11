@@ -65,6 +65,19 @@ export default defineContentConfig({
         links: optional(record(string(), pipe(string(), url())))
       })
     }),
+    hosts: defineCollection({
+      type: 'data',
+      source: 'hosts/*.yml',
+      schema: object({
+        /** Same text as the events' `location.name`, which joins the two */
+        name: string(),
+        /** Path under public/; absent when there is no logo */
+        logo: optional(string()),
+        url: optional(pipe(string(), url())),
+        /** Caption under the logo when the name is too long; a line break splits it */
+        label: optional(string())
+      })
+    }),
     organizers: defineCollection({
       type: 'data',
       source: 'organizers/*.yml',

@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { groupEventHosts } from '~/utils/eventHosts'
+import {
+  groupEventHosts,
+  joinHostDetails
+} from '~/utils/eventHosts'
 
 const { t } = useI18n()
 
@@ -9,7 +12,16 @@ const { data: events } = await useAsyncData('event-hosts', () => {
     .all()
 })
 
-const hosts = computed(() => groupEventHosts(events.value ?? []))
+const { data: hostDetails } = await useAsyncData('host-details', () => {
+  return queryCollection('hosts').all()
+})
+
+const hosts = computed(() => {
+  return joinHostDetails(
+    groupEventHosts(events.value ?? []),
+    hostDetails.value ?? []
+  )
+})
 </script>
 
 <template>
@@ -18,15 +30,32 @@ const hosts = computed(() => groupEventHosts(events.value ?? []))
     :title="t('home.hosts.title')"
     :description="t('home.hosts.description')"
   >
-    <UPageGrid class="lg:grid-cols-4">
-      <UPageCard
+    <UPageLogos :ui="{ logos: 'flex-wrap items-start justify-center gap-x-12 gap-y-8' }">
+      <ULink
         v-for="host in hosts"
         :key="host.name"
-        :title="host.name"
-        :description="t('home.hosts.eventCount', host.eventCount)"
-        :icon="ICONS.location"
-        variant="subtle"
-      />
-    </UPageGrid>
+        :to="host.url"
+        :external="Boolean(host.url)"
+        :target="host.url ? '_blank' : undefined"
+        class="flex flex-col items-center gap-2"
+      >
+        <!-- The caption below names the host, so the logo is decorative -->
+        <img
+          v-if="host.logo"
+          :src="host.logo"
+          alt=""
+          class="h-12 w-auto object-contain"
+        >
+        <UIcon
+          v-else
+          :name="ICONS.location"
+          class="size-12 text-muted"
+          aria-hidden="true"
+        />
+        <span class="text-center text-sm whitespace-pre-line text-muted">
+          {{ host.label }}
+        </span>
+      </ULink>
+    </UPageLogos>
   </UPageSection>
 </template>

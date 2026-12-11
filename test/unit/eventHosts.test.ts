@@ -3,7 +3,10 @@ import {
   expect,
   it
 } from 'vitest'
-import { groupEventHosts } from '~/utils/eventHosts'
+import {
+  groupEventHosts,
+  joinHostDetails
+} from '~/utils/eventHosts'
 
 describe('groupEventHosts', () => {
   it('counts events per host and keeps the latest date', () => {
@@ -41,5 +44,26 @@ describe('groupEventHosts', () => {
     ])
 
     expect(hosts.map(host => host.name)).toEqual(['Frequent', 'Recent', 'Old'])
+  })
+})
+
+describe('joinHostDetails', () => {
+  const hosts = [
+    { name: 'Zupit', eventCount: 2, latestDate: '2025-03-10 17:45:00' },
+    { name: 'NoYaml', eventCount: 1, latestDate: '2025-02-10 17:45:00' },
+    { name: 'NoLogo', eventCount: 1, latestDate: '2025-01-10 17:45:00' }
+  ]
+
+  it('adds logo and url by name and keeps the order', () => {
+    const joined = joinHostDetails(hosts, [
+      { name: 'NoLogo', logo: null, url: null },
+      { name: 'Zupit', logo: '/images/hosts/zupit.svg', url: 'https://zupit.it', label: 'Zupit\nTrento' }
+    ])
+
+    expect(joined).toEqual([
+      { name: 'Zupit', label: 'Zupit\nTrento', logo: '/images/hosts/zupit.svg', url: 'https://zupit.it' },
+      { name: 'NoYaml', label: 'NoYaml', logo: undefined, url: undefined },
+      { name: 'NoLogo', label: 'NoLogo', logo: undefined, url: undefined }
+    ])
   })
 })

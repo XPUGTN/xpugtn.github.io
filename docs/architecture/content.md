@@ -1,6 +1,6 @@
 # Content
 
-The three Nuxt Content collections, their fields, and the rules around dates, covers and speaker slugs. Defined in `content.config.ts`.
+The four Nuxt Content collections, their fields, and the rules around dates, covers and speaker slugs. Defined in `content.config.ts`.
 
 ## Collections
 
@@ -8,6 +8,7 @@ The three Nuxt Content collections, their fields, and the rules around dates, co
 |---|---|---|---|
 | `events` | page | `content/events/*.md` | `/eventi/<file name>` (source prefix `/eventi`) |
 | `speakers` | data | `content/speakers/*.yml` | none: shown on `/speaker` |
+| `hosts` | data | `content/hosts/*.yml` | none: logos shown in `LandingHosts` |
 | `organizers` | data | `content/organizers/*.yml` | none: shown in `LandingOrganizers`, inside the community section |
 
 ## Event fields
@@ -32,6 +33,10 @@ The three Nuxt Content collections, their fields, and the rules around dates, co
 ## Organizer fields
 
 `name` (required), `speaker` (speaker file name without extension, when the organizer also spoke: the name then links to `/speaker#<slug>`), `photo` (path under `public/`). Ordered by surname in `LandingOrganizers` (`sortOrganizersBySurname`). Without `photo`, `UUser` shows the initials.
+
+## Host fields
+
+`name` (required, same text as the events' `location.name`: it is the join key), `logo` (path under `public/`), `url` (the logo links to it), `label` (the caption under the logo when the name is too long, with a line break where it splits; default the name). The host list and its order come from the events (`groupEventHosts`: most events first, then most recent); `joinHostDetails` adds the YAML data. `LandingHosts` shows logos only, no cards. Each logo has the host's label as a caption below it. A host without a YAML file or without `logo` shows the location icon in its place, with the same caption.
 
 ## Speaker slug
 
