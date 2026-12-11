@@ -54,6 +54,7 @@ const formatItems = computed<TabsItem[]>(() => [
       :items="formatItems"
       :content="false"
       :aria-label="t('events.formatFilter')"
+      role="group"
       size="sm"
     />
   </div>
