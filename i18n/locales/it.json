@@ -31,6 +31,12 @@
   "event": {
     "back": "Tutti gli eventi",
     "register": "Iscriviti su Luma",
+    "materials": {
+      "title": "Materiali",
+      "slides": "Slide",
+      "recording": "Registrazione",
+      "photos": "Foto"
+    },
     "speakers": "Speaker",
     "addToCalendar": "Aggiungi al calendario",
     "googleCalendar": "Google Calendar",

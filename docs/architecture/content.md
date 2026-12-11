@@ -19,6 +19,7 @@ The two Nuxt Content collections, their fields, and the rules around dates, cove
 | `speakers` | string[] | Speaker file names without extension. Required, may be empty |
 | `location.name`, `location.address` | string | Optional. Absent when no source names the venue |
 | `luma.url`, `luma.eventId` | url, string | Optional. Absent before autumn 2025 |
+| `recap.slides`, `recap.recording`, `recap.photos` | url | Optional post-event materials. `EventMaterials` lists the ones present (`eventMaterials`, fixed order), nothing if none |
 | `cover` | string | Optional path under `public/` |
 
 `title`, `description` and the body come from the Markdown file. Valibot validates the frontmatter at build time.
