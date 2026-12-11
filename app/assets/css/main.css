@@ -64,10 +64,11 @@
 }
 
 /* Contrast of 4.5:1 for the muted text and the colored text and buttons: Nuxt UI's defaults
-  (neutral 500 in light, 400 in dark, primary and secondary 500 in light) fall short on this palette */
+  (neutral 500 in light, 400 in dark, primary, secondary and error 500 in light) fall short on this palette */
 :root:not(.dark) {
   --ui-primary: var(--ui-color-primary-700);
   --ui-secondary: var(--ui-color-secondary-800);
+  --ui-error: var(--ui-color-error-700);
   --ui-text-muted: color-mix(in srgb, var(--color-abyss-500), var(--color-abyss-600) 75%);
 }
 

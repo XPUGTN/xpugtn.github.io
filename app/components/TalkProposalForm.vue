@@ -47,8 +47,10 @@ function onSubmit(event: FormSubmitEvent<TalkProposal>) {
 }
 
 /** The first field to fix takes the focus, so the keyboard and screen readers land on it */
-function onError(event: FormErrorEvent) {
+async function onError(event: FormErrorEvent) {
   const firstId = event.errors[0]?.id
+  // The form is disabled while it submits, and a disabled field cannot take the focus
+  await nextTick()
   if (firstId) document.getElementById(firstId)?.focus()
 }
 </script>
