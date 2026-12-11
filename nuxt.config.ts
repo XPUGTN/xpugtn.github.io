@@ -3,6 +3,7 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
     '@nuxt/ui',
+    '@nuxt/content',
     '@nuxtjs/i18n',
     '@nuxtjs/seo',
     '@nuxt/a11y',
@@ -23,6 +24,18 @@ export default defineNuxtConfig({
 
   colorMode: {
     preference: 'dark'
+  },
+
+  content: {
+    experimental: {
+      // Node 22.5+ ships node:sqlite: no better-sqlite3 to compile
+      sqliteConnector: 'native'
+    }
+  },
+
+  // Event covers grow from their card into the detail page
+  experimental: {
+    viewTransition: true
   },
 
   compatibilityDate: '2026-11-01',

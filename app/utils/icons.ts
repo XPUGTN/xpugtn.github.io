@@ -14,6 +14,10 @@ export const ICONS = {
   menu: 'i-lucide-menu',
   search: 'i-lucide-search',
   home: 'i-lucide-house',
+  calendar: 'i-lucide-calendar',
+  location: 'i-lucide-map-pin',
+  ticket: 'i-lucide-ticket',
   github: 'i-simple-icons-github',
+  linkedin: 'i-simple-icons-linkedin',
   telegram: 'i-simple-icons-telegram'
 } as const

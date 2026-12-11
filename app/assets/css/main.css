@@ -37,3 +37,13 @@
   --color-peak-snow: #FFF8EB;
 }
 
+/* An event cover grows from its card into the detail page */
+html::view-transition-group(*.event-cover) {
+  animation-duration: 500ms;
+  animation-timing-function: cubic-bezier(.32, .72, 0, 1);
+}
+
+html::view-transition-image-pair(*.event-cover) {
+  overflow: clip;
+  border-radius: var(--radius-lg);
+}

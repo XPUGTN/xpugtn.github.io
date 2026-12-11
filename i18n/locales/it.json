@@ -12,7 +12,18 @@
   },
   "home": {
     "title": "eXtreme Programming User Group Trento",
-    "description": "Un appuntamento fisso dedicato allo sviluppo software, alle metodologie agili e alle pratiche tecniche di eXtreme Programming: testing, code review, TDD, clean code e molto altro, attraverso talk, confronti e coding dojo."
+    "description": "Un appuntamento fisso dedicato allo sviluppo software, alle metodologie agili e alle pratiche tecniche di eXtreme Programming: testing, code review, TDD, clean code e molto altro, attraverso talk, confronti e coding dojo.",
+    "latestEvents": "Ultimi eventi",
+    "latestEventsDescription": "Che tu sviluppi software da anni o abbia appena iniziato, questo gruppo è per te."
+  },
+  "event": {
+    "back": "Torna alla home",
+    "register": "Iscriviti su Luma",
+    "speakers": "Speaker",
+    "format": {
+      "talk": "Talk",
+      "coding-dojo": "Coding dojo"
+    }
   },
   "error": {
     "notFoundTitle": "Pagina non trovata",
