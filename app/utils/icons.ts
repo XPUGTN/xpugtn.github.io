@@ -17,12 +17,16 @@ export const ICONS = {
   calendar: 'i-lucide-calendar',
   location: 'i-lucide-map-pin',
   ticket: 'i-lucide-ticket',
+  calendarAdd: 'i-lucide-calendar-plus',
+  download: 'i-lucide-download',
   /** One per event format */
   formats: {
     talk: 'i-lucide-presentation',
     codingDojo: 'i-lucide-code-xml'
   },
   github: 'i-simple-icons-github',
+  googleCalendar: 'i-simple-icons-googlecalendar',
+  googleMaps: 'i-simple-icons-googlemaps',
   linkedin: 'i-simple-icons-linkedin',
   telegram: 'i-simple-icons-telegram',
   /** Luma's star, from the footer of its event pages: app/assets/icons/luma.svg */

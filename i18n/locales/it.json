@@ -25,6 +25,10 @@
     "back": "Tutti gli eventi",
     "register": "Iscriviti su Luma",
     "speakers": "Speaker",
+    "addToCalendar": "Aggiungi al calendario",
+    "googleCalendar": "Google Calendar",
+    "icsFile": "Apple, Outlook e altri (.ics)",
+    "openInMaps": "Apri in Google Maps",
     "format": {
       "talk": "Talk",
       "coding-dojo": "Coding dojo"
