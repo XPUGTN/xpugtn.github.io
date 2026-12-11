@@ -33,6 +33,8 @@ const { t } = useI18n()
       <slot />
     </UMain>
 
+    <TalkProposalSection />
+
     <AppFooter />
   </div>
 </template>

@@ -36,17 +36,6 @@ const eventsBySpeaker = computed(() => groupEventsBySpeaker(events.value ?? []))
             :events="eventsBySpeaker.get(speakerSlug(speaker.stem)) ?? []"
           />
         </div>
-
-        <UPageCTA
-          :title="t('speakers.callToAction.title')"
-          :description="t('speakers.callToAction.description')"
-          :links="[{
-            label: t('community.telegram'),
-            to: COMMUNITY_LINKS.telegram,
-            target: '_blank',
-            icon: ICONS.telegram
-          }]"
-        />
       </UPageBody>
     </UPage>
   </UContainer>

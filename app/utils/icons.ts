@@ -22,6 +22,7 @@ export const ICONS = {
   ticket: 'i-lucide-ticket',
   calendarAdd: 'i-lucide-calendar-plus',
   download: 'i-lucide-download',
+  send: 'i-lucide-send',
   /** One per event format */
   formats: {
     talk: 'i-lucide-presentation',
