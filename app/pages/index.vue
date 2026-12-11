@@ -33,7 +33,7 @@ const { data: events } = await useAsyncData('latest-events', () => {
           label: t('community.luma'),
           to: COMMUNITY_LINKS.luma,
           target: '_blank',
-          icon: ICONS.calendar
+          icon: ICONS.luma
         },
         {
           label: t('community.telegram'),
