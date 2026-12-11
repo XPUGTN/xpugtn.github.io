@@ -77,6 +77,17 @@ export default defineAppConfig({
         }
       }
     },
+    // The header links in the theme's text colour, not the muted grey, like the tabs
+    navigationMenu: {
+      variants: {
+        active: {
+          false: {
+            link: 'text-default',
+            linkLeadingIcon: 'text-toned'
+          }
+        }
+      }
+    },
     // The unselected tabs in the theme's text colour, not the muted grey
     tabs: {
       slots: {
