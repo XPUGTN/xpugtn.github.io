@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type {
+  FormErrorEvent,
   FormSubmitEvent,
   TabsItem
 } from '@nuxt/ui'
@@ -44,6 +45,12 @@ function onSubmit(event: FormSubmitEvent<TalkProposal>) {
   mailtoUrl.value = talkProposalMailtoUrl(event.data)
   window.location.href = mailtoUrl.value
 }
+
+/** The first field to fix takes the focus, so the keyboard and screen readers land on it */
+function onError(event: FormErrorEvent) {
+  const firstId = event.errors[0]?.id
+  if (firstId) document.getElementById(firstId)?.focus()
+}
 </script>
 
 <template>
@@ -73,8 +80,9 @@ function onSubmit(event: FormSubmitEvent<TalkProposal>) {
     v-else
     :schema
     :state
-    class="flex flex-col gap-4"
+    class="flex flex-col"
     @submit="onSubmit"
+    @error="onError"
   >
     <UFormField
       name="format"
@@ -90,7 +98,7 @@ function onSubmit(event: FormSubmitEvent<TalkProposal>) {
       />
     </UFormField>
 
-    <div class="grid gap-4 md:grid-cols-2">
+    <div class="grid gap-x-4 md:grid-cols-2">
       <UFormField
         name="name"
         :label="t('talkProposal.fields.name')"
@@ -141,7 +149,7 @@ function onSubmit(event: FormSubmitEvent<TalkProposal>) {
       />
     </UFormField>
 
-    <div class="grid gap-4 md:grid-cols-2">
+    <div class="grid gap-x-4 md:grid-cols-2">
       <UFormField
         name="bio"
         :label="t('talkProposal.fields.bio')"

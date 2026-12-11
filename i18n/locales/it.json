@@ -112,8 +112,8 @@
     },
     "validation": {
       "required": "Campo obbligatorio",
-      "email": "Inserisci un indirizzo email valido",
-      "abstractTooShort": "Racconta un po' di più: servono almeno {count} caratteri"
+      "email": "Controlla l'indirizzo email",
+      "abstractTooShort": "Servono almeno {count} caratteri"
     },
     "submit": "Scrivi l'email della proposta",
     "opened": {

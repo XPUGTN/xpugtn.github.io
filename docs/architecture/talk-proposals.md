@@ -33,6 +33,12 @@ How a visitor proposes a talk or a coding dojo without a server: the schema and 
 
 Nothing is sent by the site, and nothing is stored.
 
+## Errors
+
+- Nuxt UI validates a field when it loses focus, then again while the visitor fixes it (an `input` event counts only after the first blur).
+- Every `UFormField` keeps a line free under its control (`formField` theme in `app.config.ts`), and the message is absolutely positioned inside it: showing or hiding an error never moves the fields below. Keep the messages short, they are truncated to one line.
+- On submit, `onError` focuses the first field with an error.
+
 ## Recipient
 
 `TALK_PROPOSAL_EMAIL` is the example address `proposte@example.com` until the group picks one. Change it in `app/utils/talkProposal.ts` and its test.

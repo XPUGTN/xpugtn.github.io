@@ -94,6 +94,13 @@ export default defineAppConfig({
         trigger: 'cursor-pointer data-[state=inactive]:text-default hover:data-[state=inactive]:not-disabled:text-highlighted'
       }
     },
+    // Each field keeps a line free below it for its error, so a message never moves what follows
+    formField: {
+      slots: {
+        container: 'pb-5',
+        error: 'absolute inset-x-0 bottom-0 mt-0 truncate'
+      }
+    },
     dropdownMenu: {
       slots: {
         item: 'cursor-pointer'
