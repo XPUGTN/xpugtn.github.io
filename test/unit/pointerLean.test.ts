@@ -30,3 +30,13 @@ describe('pointerLeanAngles', () => {
     })
   })
 })
+
+describe('pointerLeanAngles with an empty box', () => {
+  it('returns no lean instead of NaN', () => {
+    const empty = { left: 0, top: 0, width: 0, height: 0 }
+    expect(pointerLeanAngles({ x: 10, y: 10 }, empty)).toEqual({
+      aroundHorizontal: 0,
+      aroundVertical: 0
+    })
+  })
+})

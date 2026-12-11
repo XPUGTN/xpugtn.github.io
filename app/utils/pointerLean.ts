@@ -8,6 +8,10 @@ export function pointerLeanAngles(
   pointer: { x: number, y: number },
   box: { left: number, top: number, width: number, height: number }
 ): { aroundHorizontal: number, aroundVertical: number } {
+  // A box with no size (not laid out yet) has no meaningful lean
+  if (box.width <= 0 || box.height <= 0) {
+    return { aroundHorizontal: 0, aroundVertical: 0 }
+  }
   const across = (pointer.x - box.left) / box.width - 0.5
   const down = (pointer.y - box.top) / box.height - 0.5
   return {
