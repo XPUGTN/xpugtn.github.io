@@ -9,5 +9,6 @@ useSeoMeta({ title: () => t('site.name') })
     <LandingHero />
     <LandingLatestEvents />
     <LandingHosts />
+    <LandingCommunity />
   </div>
 </template>

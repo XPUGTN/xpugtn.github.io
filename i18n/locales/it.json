@@ -20,6 +20,22 @@
       "title": "Chi ci ospita",
       "description": "Aziende e spazi che hanno aperto le loro porte agli eventi di XPUG Trento.",
       "eventCount": "{count} evento | {count} eventi"
+    },
+    "community": {
+      "title": "Unisciti alla community",
+      "description": "XPUG Trento è fatto da chi partecipa: entra nel gruppo, segui il calendario o dai una mano al sito.",
+      "telegram": {
+        "title": "Gruppo Telegram",
+        "description": "Per restare aggiornato, fare domande e proporre argomenti."
+      },
+      "luma": {
+        "title": "Calendario su Luma",
+        "description": "Tutti i prossimi eventi, con iscrizione e promemoria."
+      },
+      "repository": {
+        "title": "Codice del sito",
+        "description": "Il sito è open source su GitHub: segnala un errore o proponi una modifica."
+      }
     }
   },
   "events": {
