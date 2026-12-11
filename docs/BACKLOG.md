@@ -5,7 +5,7 @@ Committed work, ranked. Effort: S under an hour, M a few hours, L a day or more.
 | # | Item | Priority | Effort |
 |---|---|---|---|
 | 1 | Real recipient address for talk proposals: the group picks one, replace `TALK_PROPOSAL_EMAIL` in `app/utils/talkProposal.ts` (and its test) | P1 | S |
-| 2 | Speaker photos in `public/images/speakers/` (the organizers have them) and the 13 missing bios | P2 | M |
+| 2 | The 13 missing speaker bios, and the photo of Marco Fracassi | P2 | M |
 | 3 | Covers for the 3 events without one: Trunk Based Development, Artifacts evolution, From Code to Cloud | P2 | S |
 | 4 | Fix "From Code to Cloud": confirm date and time, add the speaker (not in the public Luma feed: ask the group) | P2 | S |
 | 5 | Sync script or GitHub Action that imports new events from the Luma iCal feed (`https://api.lu.ma/ics/get?entity=calendar&id=cal-0k0RUXJtbTjipMO`) as event files | P2 | L |
