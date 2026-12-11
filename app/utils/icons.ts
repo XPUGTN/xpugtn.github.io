@@ -13,6 +13,7 @@ export const ICONS = {
   close: 'i-lucide-x',
   menu: 'i-lucide-menu',
   search: 'i-lucide-search',
+  filterOff: 'i-lucide-funnel-x',
   home: 'i-lucide-house',
   calendar: 'i-lucide-calendar',
   location: 'i-lucide-map-pin',
