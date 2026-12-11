@@ -70,6 +70,12 @@ html[data-theme-transition]::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 
+/* The covers stay part of the page while the theme changes: as layers of their own they would
+  skip the circle and take the rounded corners meant for the card-to-page transition */
+html[data-theme-transition] [style*='view-transition-name'] {
+  view-transition-name: none !important;
+}
+
 /* An event cover grows from its card into the detail page */
 html::view-transition-group(*.event-cover) {
   animation-duration: 500ms;
