@@ -16,12 +16,12 @@ const formatItems = computed<TabsItem[]>(() => [
   {
     label: t('event.format.talk'),
     value: 'talk',
-    icon: EVENT_FORMATS.talk.icon
+    icon: EVENT_FORMAT_STYLES.talk.icon
   },
   {
     label: t('event.format.coding-dojo'),
     value: 'coding-dojo',
-    icon: EVENT_FORMATS['coding-dojo'].icon
+    icon: EVENT_FORMAT_STYLES['coding-dojo'].icon
   }
 ])
 </script>
