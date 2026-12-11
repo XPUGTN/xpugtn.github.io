@@ -1,19 +1,29 @@
-# Nuxt Template
+# XPUG Trento
 
-A starting point for static, bilingual Nuxt sites, with the tooling already wired up. Every page is prerendered with `nuxt generate`, and the output is published on **GitHub Pages** from GitHub Actions: no server code.
+The community site of XPUG Trento (eXtreme Programming User Group Trento), live at <https://xpugtn.github.io>. It lists every meetup since January 2024 (talks and coding dojos), the speakers, and a form to propose a talk. The site is in Italian only, dark by default.
 
-It collects the setup that kept being copied by hand between projects: lint rules, the commit hook, CI, i18n checks, dead-code detection and the docs layout. Every new project starts from the same settled version.
+It is fully static: events and speakers are Markdown and YAML files in `content/`, rendered by Nuxt Content, prerendered with `nuxt generate` and published on **GitHub Pages** from GitHub Actions. There is no server code and no admin area: editing the site means editing files in this repository.
+
+| Where | Link |
+|---|---|
+| Site | <https://xpugtn.github.io> |
+| Repository | <https://github.com/XPUGTN/xpugtn.github.io> |
+| Telegram | <https://t.me/xpugtn> |
+| Luma (event registration) | <https://luma.com/xpugtn> |
 
 ## What's inside
 
 | Area | Tools |
 |---|---|
-| Framework | [Nuxt 4](https://nuxt.com) with the `app/` source root, TypeScript |
-| UI | [Nuxt UI 4](https://ui.nuxt.com) and Tailwind CSS 4; Lucide, Simple Icons and Circle Flags icon sets |
-| i18n | [`@nuxtjs/i18n`](https://i18n.nuxtjs.org): Italian at the root, English under `/en` |
-| SEO | [Nuxt SEO](https://nuxtseo.com): sitemap, robots, canonical and hreflang links, schema.org |
+| Framework | [Nuxt 4](https://nuxt.com) with the `app/` source root, TypeScript 6 |
+| UI | [Nuxt UI 4](https://ui.nuxt.com) and Tailwind CSS 4; Lucide and Simple Icons sets, plus a custom `brand` collection (the Luma star) |
+| Content | [Nuxt Content 3](https://content.nuxt.com): `events` and `speakers` collections validated with Valibot |
+| Dates | `date-fns` and `@date-fns/tz` (Europe/Rome) |
+| i18n | [`@nuxtjs/i18n`](https://i18n.nuxtjs.org): one locale (`it`), no URL prefix |
+| SEO | [Nuxt SEO](https://nuxtseo.com): sitemap, robots, canonical links, schema.org |
 | Accessibility | [Nuxt A11y](https://github.com/nuxt/a11y): axe checks in dev |
 | Utilities | [VueUse](https://vueuse.org) |
+| Landing | WebGL2 particle mountains, ported from the Nuxt loading screen |
 | Quality | ESLint (`@nuxt/eslint` plus `eslint-plugin-better-tailwindcss`), `vue-tsc`, [Fallow](https://fallow.tools) |
 | Tests | [Vitest](https://vitest.dev) with v8 coverage |
 | Deploy | [GitHub Pages](https://docs.github.com/pages), from GitHub Actions |
@@ -23,19 +33,80 @@ Requirements: Node 26 (pinned to 26.13.0 through `volta`) and pnpm 12.
 ## Getting started
 
 ```sh
-gh repo create my-site --template emanuelenardi/nuxt-template --private --clone
-cd my-site
+git clone https://github.com/XPUGTN/xpugtn.github.io.git
+cd xpugtn.github.io
 pnpm install   # also runs nuxt prepare and activates the commit hook
 pnpm dev
 ```
 
-Then make it yours:
+The dev server listens on <http://localhost:3000>. To check what GitHub Pages will serve, run `pnpm generate` and then `pnpm preview`.
 
-1. Replace `nuxt-template` with the project name in `package.json`.
-2. Set `site.url` and `site.name` in `nuxt.config.ts`, and `site.name` in `i18n/locales/*.json`.
-3. Pick the theme colors in `app/app.config.ts` and the tokens in `app/assets/css/main.css`.
-4. Replace the `YYYY-MM-DD` date in `docs/PROGRESS.md`.
-5. For deploys, turn on GitHub Pages as described in [Deploy](#deploy).
+## Adding and updating content
+
+The collections and their fields are defined in `content.config.ts`. A file that breaks the schema fails the build.
+
+### An event
+
+Create `content/events/YYYY-MM-DD-title-slug.md`. The file name (without `.md`) is the URL: `/eventi/<file name>`.
+
+```md
+---
+title: LLM@localhost
+date: 2026-12-10T17:45:00.000Z
+endDate: 2026-12-10T20:00:00.000Z
+format: talk
+speakers:
+  - gianni-bombelli
+location:
+  name: Spazio Contentissimo
+  address: Via Piave, 7, 38122 Trento TN
+luma:
+  url: https://luma.com/gn2crip4
+  eventId: evt-3XR9LzvCcdIWztq
+cover: /images/events/2026-12-10-llm-at-localhost.png
+---
+
+**Subtitle in bold**
+
+The description, in Markdown.
+```
+
+| Field | Required | Notes |
+|---|---|---|
+| `title` | yes | Shown on cards and as the page title |
+| `date` | yes | Start, ISO timestamp **in UTC** (`Z` at the end). 18:45 in Trento in winter is `17:45Z` |
+| `endDate` | no | Same format. Without it, calendars get a two-hour event |
+| `format` | yes | `talk` or `coding-dojo` |
+| `speakers` | yes | File names of `content/speakers/` without extension. Use `[]` when unknown |
+| `location.name`, `location.address` | no | Both optional. The address builds the Google Maps link and the calendar location |
+| `luma.url`, `luma.eventId` | no | The Luma page (shown as the register button) and its `evt-...` id. Absent before autumn 2025 |
+| `cover` | no | A path under `public/`, such as `/images/events/<file name>.webp`. Absent: the logo is shown |
+
+The Markdown body is the description shown on the event page.
+
+The cover goes in `public/images/events/`, named like the event file. It is shown square (`aspect-square`, cropped), so use a square image.
+
+### A speaker
+
+Create `content/speakers/name-surname.yml`. The file name is the slug the events list in `speakers`, and the anchor of the card (`/speaker#name-surname`).
+
+```yaml
+name: Alessio Coser
+role: Software developer
+bio: |
+  A short biography.
+photo: /images/speakers/alessio-coser.webp
+links:
+  linkedin: https://www.linkedin.com/in/...
+  github: https://github.com/...
+  website: https://...
+```
+
+Only `name` is required. `photo` is a path under `public/images/speakers/`; without it the card shows the initials. `links` accepts any key, but only `linkedin`, `github` and `website` get an icon.
+
+### After an event
+
+An event page can carry only what the schema has: the description, the cover and the Luma link. Slides, photos and the recording have no field yet (see `docs/BACKLOG.md`). Until then, add links in the Markdown body of the event.
 
 ## Project structure
 
@@ -43,18 +114,35 @@ Then make it yours:
 app/
 ├── app.vue              UApp with the Nuxt UI locale, <html lang>, default description
 ├── error.vue            translated 404 and generic error page, noindex
-├── app.config.ts        Nuxt UI colors
-├── assets/css/main.css  Tailwind, Nuxt UI and the @theme tokens
-├── layouts/default.vue  header with the language switch and color mode, footer
-├── pages/index.vue
-└── utils/icons.ts       ICONS: every icon name of the app
-i18n/locales/            it.json, en.json
-scripts/
-└── check-i18n-keys.mjs  translation key check
+├── app.config.ts        Nuxt UI colors and component themes
+├── assets/
+│   ├── css/main.css     Tailwind, Nuxt UI, the @theme tokens, view transition rules
+│   └── icons/luma.svg   custom icon collection "brand"
+├── layouts/default.vue  header (navigation, Telegram, color mode), proposal section, footer
+├── pages/
+│   ├── index.vue        landing: hero and latest events
+│   ├── eventi/index.vue archive, grouped by year, with search and format filter
+│   ├── eventi/[slug].vue event page
+│   └── speaker.vue      all speakers on one page
+├── components/
+│   ├── landing/         hero, latest events, mountains canvas, GLSL shaders and renderer
+│   ├── event/           card, meta, calendar menu, filters, format badge, speakers
+│   ├── speaker/         speaker card
+│   └── ...              footer, color mode switch, version badge, talk proposal form
+├── composables/         usePointerLean, useThemeTransition
+└── utils/               pure helpers: dates, covers, filters, calendar, icons, talk proposal
+content/
+├── events/              one .md per event
+└── speakers/            one .yml per speaker
+content.config.ts        collections and schemas
+i18n/locales/it.json     every UI string
+public/images/           events/ covers, speakers/ photos
+shared/                  talkProposal schema, timeSince
+scripts/                 check-i18n-keys.mjs, shared-status.mjs
 test/unit/               Vitest unit tests
 docs/                    project documentation (see below)
 .githooks/commit-msg     commit message format
-.github/workflows/ci.yml checks and deploy
+.github/workflows/ci.yml checks, build and deploy
 ```
 
 ## Scripts
@@ -63,13 +151,14 @@ docs/                    project documentation (see below)
 |---|---|
 | `pnpm dev` | Dev server |
 | `pnpm dev:clean` | Clears the Nuxt caches (`nuxt cleanup`), then starts the dev server |
+| `pnpm build` | `nuxt build` |
 | `pnpm generate` | Prerenders the site into `.output/public` |
 | `pnpm preview` | Serves the generated output locally |
 | `pnpm lint` / `pnpm lint:fix` | ESLint, with a content-based cache |
 | `pnpm typecheck` | `nuxt typecheck` (vue-tsc) |
 | `pnpm test` / `pnpm test:watch` | Vitest, once or in watch mode |
 | `pnpm test:coverage` | Vitest with v8 coverage over `app/`, `server/` and `shared/` |
-| `pnpm check:i18n` | Translation keys exist and match across locales |
+| `pnpm check:i18n` | Translation keys used in code exist in `it.json` |
 | `pnpm shared:status` | Compares the `@shared` files of every project under `Coding/` with the copies here |
 | `pnpm fallow:dead-code` | Unused files, exports and dependencies |
 | `pnpm fallow:dupes` | Duplicated code |
@@ -94,11 +183,15 @@ Lint warnings are treated as errors.
 
 ### Icons
 
-Every icon name lives in `ICONS` in `app/utils/icons.ts`, written out in full (`'i-lucide-arrow-right'`), so the Nuxt Icon scan bundles it. Components write `:icon="ICONS.arrowRight"` and never repeat a raw `i-…` string. A unit test checks that every name uses the dash form.
+Every icon name lives in `ICONS` in `app/utils/icons.ts`, written out in full (`'i-lucide-arrow-right'`), so the Nuxt Icon scan bundles it. Components write `:icon="ICONS.arrowRight"` and never repeat a raw `i-...` string. A unit test checks that every name uses the dash form.
+
+### Colors
+
+No raw colors in components or CSS. Every color is a `--color-*` token in the `@theme` block of `app/assets/css/main.css`; hex appears only there. The mountains read their palette from those tokens at runtime.
 
 ### i18n
 
-Every visible string goes through `t()`, with keys in both `it.json` and `en.json`. `pnpm check:i18n` fails when a literal `t('…')` key is missing from the default locale, or when the locales don't have the same keys. Keys built from template literals can't be checked statically.
+The site is Italian only, but every visible string still goes through `t()`, with its key in `i18n/locales/it.json`. `pnpm check:i18n` fails when a literal `t('...')` key is missing. Keys built from template literals can't be checked statically.
 
 ### Commit messages
 
@@ -107,8 +200,8 @@ The hook in `.githooks/commit-msg` enforces this format:
 ```
 <type>(<scope>)?!?: <gitmoji> <description>
 
-feat(menu): ✨ add the language switch
-fix: 🐛 keep the locale on the error page
+feat(events): ✨ add the archive page
+fix(home): 🐛 make the hero subtitle readable
 feat!: 💥 rename the content collections
 ```
 
@@ -119,9 +212,9 @@ feat!: 💥 rename the content collections
 
 ## Testing
 
-Unit tests live in `test/unit/*.test.ts` and run in a plain Node environment. There is no Nuxt runtime and no auto-imports, so a tested file imports what it uses. The `~`, `~~` and `#shared` aliases resolve through `vitest.config.ts`.
+Unit tests live in `test/unit/*.test.ts` and run in a plain Node environment. There is no Nuxt runtime and no auto-imports, so a tested file imports what it uses. The `~`, `~~` and `#shared` aliases resolve through `vitest.config.ts`. They cover the pure helpers (dates, covers, filters, calendar links, talk proposal, speakers, color parsing, icons). Details in [`docs/architecture/testing.md`](./docs/architecture/testing.md).
 
-Component tests (`@nuxt/test-utils`) and Playwright are left out on purpose. Add them in a project when a real mount or a browser flow is worth it.
+Component tests and Playwright are not set up: add them when a real mount or a browser flow is worth it.
 
 ## CI and deploy
 
@@ -133,11 +226,11 @@ Component tests (`@nuxt/test-utils`) and Playwright are left out on purpose. Add
 | `build` | pushes to `main`, manual runs, alongside `ci` | `pnpm run generate`, uploaded as a Pages artifact |
 | `deploy` | after both pass | Publishes the artifact with `actions/deploy-pages` |
 
-A newer push cancels a superseded run on other branches, but never a run on `main`, which may be deploying. Node comes from `volta.node` in `package.json`, so CI and local work run the same version; it is restored from the Actions cache instead of downloaded in every job.
+A newer push cancels a superseded run on other branches, but never a run on `main`, which may be deploying. Node comes from `volta.node` in `package.json`, so CI and local work run the same version.
 
 ### Deploy
 
-A repository admin sets *Settings → Pages → Build and deployment → Source* to **GitHub Actions** once. No secrets are needed: the `deploy` job gets its token from the `pages: write` and `id-token: write` permissions. The site goes to `https://<owner>.github.io` for a repository named `<owner>.github.io`, and to `https://<owner>.github.io/<repository>` otherwise.
+A repository admin sets *Settings, Pages, Build and deployment, Source* to **GitHub Actions** once. No secrets are needed: the `deploy` job gets its token from the `pages: write` and `id-token: write` permissions. The repository is named `xpugtn.github.io`, so the site is served from the root of `https://xpugtn.github.io`. A push to `main` that only touches docs does not redeploy.
 
 ## Documentation layout
 
@@ -149,22 +242,22 @@ A repository admin sets *Settings → Pages → Build and deployment → Source*
 | `AGENTS.md` | Conventions for AI agents working in the repo |
 | `PROGRESS.md` | Curated history and architecture decisions (ADRs) |
 | `CHANGELOG.md` | Raw commit trail, newest first |
-| `BACKLOG.md` | Committed, ranked work (P1–P3, effort) |
+| `BACKLOG.md` | Committed, ranked work (P1-P3, effort) |
 | `TODO.md` | Loose observations and open questions |
-| `architecture/` | One doc per concern (routes, state, data, testing, i18n) |
+| `architecture/` | One doc per concern: content, landing, routes, talk proposals, deploy, testing, shared files |
 | `audits/` | Dated reports, named `YYYY-MM-DD-name.md` |
 
 `CLAUDE.md` at the root points agents to `docs/AGENTS.md`.
 
 ## Shared files across projects
 
-Three files carry a version number in their header and are meant to stay identical across every project started from this template:
+Three files carry a version number in their header and are meant to stay identical across every project started from `nuxt-template`:
 
 - `eslint.config.mjs` (the part above `// Project-specific blocks go below this line`)
 - `.githooks/commit-msg`
 - `scripts/check-i18n-keys.mjs`
 
-To change one: edit it here first, bump its version, record what changed in `docs/architecture/shared-files.md`, then copy it into each project. Projects only add their own blocks (generated-file ignores, project CSS classes, per-file overrides) below the marker line.
+To change one: edit it in `nuxt-template` first, bump its version, record what changed in `docs/architecture/shared-files.md`, then copy it into each project. Projects only add their own blocks (generated-file ignores, project CSS classes, per-file overrides) below the marker line.
 
 App code shared the same way carries a machine-readable first line (after a project's own path comment, where it has one):
 
@@ -176,13 +269,19 @@ App code shared the same way carries a machine-readable first line (after a proj
 |---|---|
 | `timeSince` | `shared/utils/timeSince.ts`, `test/unit/shared/timeSince.test.ts` (the test may sit elsewhere in a project, its content stays the same) |
 
-`pnpm shared:status` lists every marked file in the projects under `Coding/` as up to date, outdated or changed locally. `node scripts/shared-status.mjs --write <name> <project folder>` copies the canonical version over a project's marked copy, keeping its path comment; it refuses a locally changed copy unless `--force` is added. The first copy into a project is by hand. This is a stopgap before a Nuxt layer: which version of each piece won and why is in the knowledge base, `SHARED-PIECES-INVENTORY.md`.
+`pnpm shared:status` lists every marked file in the projects under `Coding/` as up to date, outdated or changed locally. `node scripts/shared-status.mjs --write <name> <project folder>` copies the canonical version over a project's marked copy, keeping its path comment; it refuses a locally changed copy unless `--force` is added. The first copy into a project is by hand. This is a stopgap before a Nuxt layer.
 
 ## Known limitations
 
-- **Generated OG images are off** (`ogImage: false`). Nuxt OG Image needs `@nuxt/fonts` 1.0, while Nuxt UI 4.12 still brings 0.14. Pages can set `og:image` by hand until then.
-- **Static only.** GitHub Pages serves files: server routes need another host.
+- **Static only.** GitHub Pages serves files: there is no server route. Talk proposals open the visitor's mail client instead of posting to a server.
+- **The proposal address is an example** (`proposte@example.com` in `app/utils/talkProposal.ts`) until the group picks a real one.
+- **Generated OG images are off** (`ogImage: false`). Nuxt OG Image needs `@nuxt/fonts` 1.0, while Nuxt UI 4.13 still brings 0.14. Pages can set `og:image` by hand until then.
+- **No speaker photos yet.** Cards show initials. 13 of 21 speakers also have no bio.
+- **Three events have no cover** and show the logo; one of them ("From Code to Cloud") has an inferred date and no speaker.
+- **No post-event material.** Slides, photos and recordings have no field in the schema.
+- **Pages have no trailing slash** (`eventi.html` instead of `eventi/index.html`). This is untested on the live site, see `docs/TODO.md`.
+- **WebGL2 required for the mountains.** Without it, or on a software renderer, the hero shows only the text.
 
 ## License
 
-[MIT](./LICENSE). The app skeleton started from the official [Nuxt UI starter template](https://github.com/nuxt-ui-templates/starter).
+[MIT](./LICENSE). The app skeleton started from the official [Nuxt UI starter template](https://github.com/nuxt-ui-templates/starter), through `nuxt-template`. The particle mountains are ported from the Nuxt loading screen (MIT, see `docs/architecture/landing.md`).
