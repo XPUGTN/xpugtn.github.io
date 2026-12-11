@@ -18,15 +18,16 @@ export function parseCssColor(value: string): ColorChannels | undefined {
     const full = hex.length <= 4
       ? [...hex].map(digit => digit + digit).join('')
       : hex
-    const channels = [0, 2, 4].map(start => Number.parseInt(full.slice(start, start + 2), 16) / 255)
-    return channels as unknown as ColorChannels
+    const channelAt = (start: number) => Number.parseInt(full.slice(start, start + 2), 16) / 255
+    return [channelAt(0), channelAt(2), channelAt(4)]
   }
   const body = FUNCTION_PATTERN.exec(text)?.[1]
   if (body) {
     // Both `r, g, b, a` and `r g b / a`
     const parts = body.split(/[\s,/]+/).filter(Boolean).slice(0, 3).map(fromChannel)
-    if (parts.length === 3 && parts.every(part => part !== undefined)) {
-      return parts as unknown as ColorChannels
+    const [red, green, blue] = parts
+    if (parts.length === 3 && red !== undefined && green !== undefined && blue !== undefined) {
+      return [red, green, blue]
     }
   }
   return undefined
