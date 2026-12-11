@@ -50,6 +50,11 @@
       "website": "Sito web"
     }
   },
+  "navigation": {
+    "events": "Eventi",
+    "speakers": "Speaker",
+    "proposeTalk": "Proponi un talk"
+  },
   "colorMode": {
     "switchToLight": "Passa al tema chiaro",
     "switchToDark": "Passa al tema scuro"
