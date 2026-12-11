@@ -1,3 +1,28 @@
+import { execSync } from 'node:child_process'
+
+// Copied from landing (nuxt.config.ts): commit hash and date come from git at build time, "" without git
+function gitLog(format: string): string {
+  try {
+    return execSync(`git log -1 --format=${format}`).toString().trim()
+  } catch {
+    return ''
+  }
+}
+
+// The version number is the commit count: deepen a shallow clone first, "" if still incomplete
+function gitCommitCount(): string {
+  try {
+    const isShallow = () =>
+      execSync('git rev-parse --is-shallow-repository').toString().trim() === 'true'
+    if (isShallow()) {
+      execSync('git fetch --unshallow --quiet', { stdio: 'ignore' })
+    }
+    return isShallow() ? '' : execSync('git rev-list --count HEAD').toString().trim()
+  } catch {
+    return ''
+  }
+}
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: [
@@ -30,6 +55,14 @@ export default defineNuxtConfig({
     experimental: {
       // Node 22.5+ ships node:sqlite: no better-sqlite3 to compile
       sqliteConnector: 'native'
+    }
+  },
+
+  runtimeConfig: {
+    public: {
+      gitCommitSha: gitLog('%H'),
+      gitCommitDate: gitLog('%cI'),
+      gitCommitCount: gitCommitCount()
     }
   },
 
