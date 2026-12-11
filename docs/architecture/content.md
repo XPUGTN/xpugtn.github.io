@@ -32,7 +32,7 @@ The four Nuxt Content collections, their fields, and the rules around dates, cov
 
 ## Organizer fields
 
-`name` (required), `speaker` (speaker file name without extension, when the organizer also spoke: the name then links to `/speaker#<slug>`), `photo` (path under `public/`). Ordered by surname in `LandingOrganizers` (`sortOrganizersBySurname`). Without `photo`, `UUser` shows the initials.
+`name` (required), `speaker` (speaker file name without extension, when the organizer also spoke: the name then links to `/speaker#<slug>`), `photo` (path under `public/`). Ordered by surname in `LandingOrganizers` (`sortOrganizersBySurname`), each a vertical `UUser` with a 96px avatar. Without `photo`, the avatar shows the initials.
 
 ## Host fields
 
