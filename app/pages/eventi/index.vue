@@ -12,7 +12,30 @@ const { data: events } = await useAsyncData('all-events', () => {
     .all()
 })
 
-const years = computed(() => groupEventsByYear(events.value ?? []))
+const { data: speakers } = await useAsyncData('all-speakers', () => {
+  return queryCollection('speakers').all()
+})
+
+const search = ref('')
+const format = ref<EventFormatFilter>('all')
+
+/** Speaker names by the stem the events use, without the "speakers/" folder */
+const speakerNames = computed(() => new Map((speakers.value ?? []).map(entry => [
+  entry.stem.replace(/^speakers\//, ''),
+  entry.name
+])))
+
+const filteredEvents = computed(() => filterEvents(events.value ?? [], {
+  search: search.value,
+  format: format.value
+}, speakerNames.value))
+
+const years = computed(() => groupEventsByYear(filteredEvents.value))
+
+function clearFilters() {
+  search.value = ''
+  format.value = 'all'
+}
 </script>
 
 <template>
@@ -24,6 +47,25 @@ const years = computed(() => groupEventsByYear(events.value ?? []))
       />
 
       <UPageBody>
+        <EventFilters
+          v-model:search="search"
+          v-model:format="format"
+        />
+
+        <UEmpty
+          v-if="!years.length"
+          :icon="ICONS.search"
+          :title="t('events.empty')"
+          :description="t('events.emptyDescription')"
+          :actions="[{
+            label: t('events.clearFilters'),
+            icon: ICONS.filterOff,
+            color: 'neutral',
+            variant: 'subtle',
+            onClick: clearFilters
+          }]"
+        />
+
         <section
           v-for="group in years"
           :key="group.year"
