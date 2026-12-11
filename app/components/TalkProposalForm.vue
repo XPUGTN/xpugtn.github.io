@@ -85,6 +85,7 @@ function onSubmit(event: FormSubmitEvent<TalkProposal>) {
         :items="formatItems"
         :content="false"
         :aria-label="t('talkProposal.fields.format')"
+        role="group"
         size="sm"
       />
     </UFormField>
