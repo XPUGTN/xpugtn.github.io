@@ -84,7 +84,10 @@ const links = computed(() => Object.entries(speaker.links ?? {})
         </li>
       </ul>
 
-      <div class="flex flex-col gap-1">
+      <div
+        v-if="events.length"
+        class="flex flex-col gap-1"
+      >
         <h3 class="text-sm font-medium">
           {{ t('speakers.talks') }}
         </h3>
