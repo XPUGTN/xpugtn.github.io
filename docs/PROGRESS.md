@@ -90,3 +90,8 @@ Lint, commit hook, CI, i18n check and docs layout come from the template. Biling
 ### TypeScript 6, latest packages
 
 - **Decision:** TypeScript is held at 6 (`vue-tsc` and `typescript-eslint` do not support 7 yet). `pnpm-workspace.yaml` sets `minimumReleaseAge: 0`: packages are taken at their latest release on purpose.
+
+### `@valibot/to-json-schema` stays though nothing imports it
+
+- **Decision:** keep the dependency.
+- **Why:** Nuxt Content imports it in the chunk that turns the Valibot schemas of `content.config.ts` into JSON Schema (`dist/chunks/valibot.mjs`); it is an optional peer of Content, so removing it breaks the build.
