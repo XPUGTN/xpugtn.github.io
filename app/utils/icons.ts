@@ -15,6 +15,8 @@ export const ICONS = {
   search: 'i-lucide-search',
   filterOff: 'i-lucide-funnel-x',
   home: 'i-lucide-house',
+  lightMode: 'i-lucide-sun',
+  darkMode: 'i-lucide-moon',
   calendar: 'i-lucide-calendar',
   location: 'i-lucide-map-pin',
   speakers: 'i-lucide-mic',

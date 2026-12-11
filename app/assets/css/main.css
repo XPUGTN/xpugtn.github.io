@@ -63,6 +63,13 @@
   --color-footer-line: color-mix(in srgb, var(--color-abyss-100) 25%, transparent);
 }
 
+/* No cross-fade when the theme changes: the circle of useThemeTransition is the only animation */
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 /* An event cover grows from its card into the detail page */
 html::view-transition-group(*.event-cover) {
   animation-duration: 500ms;

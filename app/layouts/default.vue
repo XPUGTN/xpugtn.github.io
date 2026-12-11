@@ -25,7 +25,7 @@ const { t } = useI18n()
             variant="ghost"
           />
         </UTooltip>
-        <UColorModeButton />
+        <ColorModeSwitch />
       </template>
     </UHeader>
 
