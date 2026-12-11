@@ -91,7 +91,12 @@ export default defineAppConfig({
     // The unselected tabs in the theme's text colour, not the muted grey
     tabs: {
       slots: {
-        trigger: 'data-[state=inactive]:text-default hover:data-[state=inactive]:not-disabled:text-highlighted'
+        trigger: 'cursor-pointer data-[state=inactive]:text-default hover:data-[state=inactive]:not-disabled:text-highlighted'
+      }
+    },
+    dropdownMenu: {
+      slots: {
+        item: 'cursor-pointer'
       }
     },
     // Tailwind v4 leaves buttons with the default cursor
