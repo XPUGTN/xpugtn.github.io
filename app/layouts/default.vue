@@ -33,12 +33,6 @@ const { t } = useI18n()
       <slot />
     </UMain>
 
-    <UFooter>
-      <template #left>
-        <p class="text-sm text-muted">
-          © {{ new Date().getFullYear() }} {{ t('site.name') }}
-        </p>
-      </template>
-    </UFooter>
+    <AppFooter />
   </div>
 </template>

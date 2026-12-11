@@ -25,6 +25,17 @@
       "coding-dojo": "Coding dojo"
     }
   },
+  "footer": {
+    "tagline": "Talk, confronti e coding dojo su eXtreme Programming, a Trento.",
+    "communityTitle": "Community",
+    "siteTitle": "Sito",
+    "repository": "Codice del sito",
+    "copyright": "© {year} XPUG Trento"
+  },
+  "versionBadge": {
+    "updated": "Aggiornato {time}",
+    "updatedNow": "Aggiornato ora"
+  },
   "error": {
     "notFoundTitle": "Pagina non trovata",
     "notFoundDescription": "L'indirizzo non porta a nessuna pagina: forse è stata spostata o rimossa.",
