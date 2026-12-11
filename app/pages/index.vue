@@ -8,7 +8,7 @@ useSeoMeta({ title: () => t('site.name') })
 const { data: events } = await useAsyncData('latest-events', () => {
   return queryCollection('events')
     .order('date', 'DESC')
-    .limit(3)
+    .limit(4)
     .all()
 })
 </script>
