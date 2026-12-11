@@ -45,6 +45,7 @@ export function groupEventHosts(events: HostedEvent[]): EventHost[] {
 interface HostDetails {
   name: string
   logo?: string | null
+  lightThemeLogo?: string | null
   url?: string | null
   label?: string | null
 }
@@ -54,6 +55,7 @@ export interface HostWithDetails {
   /** The caption under the logo: the YAML `label`, else the name */
   label: string
   logo?: string
+  lightThemeLogo?: string
   url?: string
 }
 
@@ -68,6 +70,7 @@ export function joinHostDetails(
       name: host.name,
       label: match?.label?.trim() || host.name,
       logo: match?.logo || undefined,
+      lightThemeLogo: match?.lightThemeLogo || undefined,
       url: match?.url || undefined
     }
   })
