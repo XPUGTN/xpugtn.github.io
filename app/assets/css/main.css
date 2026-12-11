@@ -67,12 +67,12 @@
   (neutral 500 in light, 400 in dark, primary and secondary 500 in light) fall short on this palette */
 :root:not(.dark) {
   --ui-primary: var(--ui-color-primary-700);
-  --ui-secondary: var(--ui-color-secondary-700);
+  --ui-secondary: var(--ui-color-secondary-800);
   --ui-text-muted: color-mix(in srgb, var(--color-abyss-500), var(--color-abyss-600) 75%);
 }
 
 .dark {
-  --ui-text-muted: color-mix(in srgb, var(--color-abyss-400), var(--color-abyss-300) 35%);
+  --ui-text-muted: color-mix(in srgb, var(--color-abyss-400), var(--color-abyss-300) 65%);
 }
 
 /* No cross-fade when the theme changes: the circle of useThemeTransition is the only animation */
