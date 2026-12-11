@@ -42,13 +42,7 @@ useSeoMeta({
           v-if="event.luma"
           #links
         >
-          <UButton
-            :to="event.luma.url"
-            target="_blank"
-            :label="t('event.register')"
-            :icon="ICONS.ticket"
-            size="lg"
-          />
+          <EventRegisterButton :event />
         </template>
       </UPageHeader>
 

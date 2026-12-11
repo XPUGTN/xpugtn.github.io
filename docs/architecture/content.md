@@ -47,3 +47,7 @@ Nuxt Content stores a date-time in UTC without a zone (`2026-12-10 17:45:00`). `
 ## Filters
 
 `filterEvents` (`app/utils/eventFilters.ts`) matches a search over title, description and speaker names (case and accent insensitive) and a format (`all`, `talk`, `coding-dojo`).
+
+## Luma checkout
+
+`EventRegisterButton` renders the Luma link as a `UButton`. For an upcoming event (decided after mount) it adds `data-luma-action="checkout"` and `data-luma-event-id`, and loads `https://embed.lu.ma/checkout-button.js` with `useHead` (`@nuxt/scripts` is not installed), then calls `window.luma.initCheckout()` (documented for dynamically rendered buttons). Without JS, and for past events, it is a plain link to the Luma page. The `luma-checkout--button` class is not added, so the theme styles stay. Docs: https://help.luma.com/p/embed-luma-on-your-website, https://github.com/luma-team/examples.
