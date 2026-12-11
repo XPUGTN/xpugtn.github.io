@@ -15,18 +15,18 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
-  // Read by the Nuxt SEO modules: sitemap, robots, canonical and hreflang links, absolute OG URLs
+  // Read by the Nuxt SEO modules: sitemap, robots, canonical links, absolute OG URLs
   site: {
-    url: 'https://nuxt-template.example.workers.dev',
-    name: 'Nuxt Template'
+    url: 'https://xpugtn.github.io',
+    name: 'XPUG Trento'
   },
 
   compatibilityDate: '2026-11-01',
 
-  // Every page is prerendered by `nuxt generate`, following the links from the home pages
+  // Every page is prerendered by `nuxt generate`, following the links from the home page
   nitro: {
     prerender: {
-      routes: ['/', '/en'],
+      routes: ['/'],
       crawlLinks: true
     }
   },
@@ -40,26 +40,18 @@ export default defineNuxtConfig({
     }
   },
 
-  // Italian lives at the root, English under /en
+  // Italian only: every UI string still lives in it.json
   i18n: {
+    baseUrl: 'https://xpugtn.github.io',
     defaultLocale: 'it',
-    strategy: 'prefix_except_default',
-    detectBrowserLanguage: {
-      useCookie: false,
-      redirectOn: 'root'
-    },
+    strategy: 'no_prefix',
+    detectBrowserLanguage: false,
     locales: [
       {
         code: 'it',
         language: 'it-IT',
         name: 'Italiano',
         file: 'it.json'
-      },
-      {
-        code: 'en',
-        language: 'en-US',
-        name: 'English',
-        file: 'en.json'
       }
     ]
   },

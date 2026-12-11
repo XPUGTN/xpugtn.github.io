@@ -20,5 +20,4 @@ logs
 
 # Tool caches
 .eslintcache
-.wrangler
 coverage

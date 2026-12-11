@@ -1,5 +1,5 @@
 {
-  "name": "nuxt-template",
+  "name": "xpugtn-website",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,6 @@
     "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "deploy": "nuxt generate && wrangler deploy",
     "lint": "eslint . --cache --cache-strategy content",
     "lint:fix": "eslint . --fix --cache --cache-strategy content",
     "typecheck": "nuxt typecheck",
@@ -25,29 +24,33 @@
     "fallow:security": "fallow security"
   },
   "dependencies": {
-    "@iconify-json/circle-flags": "^1.2.14",
-    "@iconify-json/lucide": "^1.2.147",
-    "@iconify-json/simple-icons": "^1.2.100",
+    "@date-fns/tz": "^1.5.0",
+    "@iconify-json/lucide": "^1.2.165",
+    "@iconify-json/simple-icons": "^1.2.106",
     "@nuxt/a11y": "1.0.0-alpha.1",
-    "@nuxt/ui": "^4.12.0",
-    "@nuxtjs/i18n": "^10.6.0",
-    "@nuxtjs/seo": "^6.0.1",
-    "@vueuse/nuxt": "^15.0.0",
-    "nuxt": "^4.6.3",
-    "tailwindcss": "^4.3.3"
+    "@nuxt/content": "^3.17.0",
+    "@nuxt/ui": "^4.13.2",
+    "@nuxtjs/i18n": "^10.8.0",
+    "@nuxtjs/seo": "^6.2.0",
+    "@valibot/to-json-schema": "^1.8.1",
+    "@vueuse/nuxt": "^15.1.0",
+    "date-fns": "^4.4.0",
+    "nuxt": "^4.7.1",
+    "tailwindcss": "^4.3.5",
+    "valibot": "^1.6.0"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
-    "@vitest/coverage-v8": "^5.1.0",
-    "eslint": "^10.13.0",
-    "eslint-plugin-better-tailwindcss": "^4.10.0",
-    "fallow": "^3.40.0",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "eslint-plugin-better-tailwindcss": "^4.12.0",
+    "fallow": "^3.56.0",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.0",
-    "vue-tsc": "^3.3.13",
-    "wrangler": "^4.158.0"
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.1"
   },
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=26"
   },

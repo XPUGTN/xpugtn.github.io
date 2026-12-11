@@ -5,3 +5,6 @@ allowBuilds:
   unrs-resolver: false
   vue-demi: false
   workerd: true
+
+# Packages are taken at their latest release, without the default one-day wait
+minimumReleaseAge: 0

@@ -14,10 +14,5 @@ export const ICONS = {
   menu: 'i-lucide-menu',
   search: 'i-lucide-search',
   home: 'i-lucide-house',
-  github: 'i-simple-icons-github',
-  /** One flag per locale, keyed by locale code */
-  flags: {
-    it: 'i-circle-flags-it',
-    en: 'i-circle-flags-gb'
-  }
+  github: 'i-simple-icons-github'
 } as const

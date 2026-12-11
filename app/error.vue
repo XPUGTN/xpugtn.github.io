@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { en, it } from '@nuxt/ui/locale'
+import { it } from '@nuxt/ui/locale'
 import type { NuxtError } from '#app'
 
 // Replaces app.vue, so it sets its own UI locale, lang and title
@@ -7,11 +7,9 @@ const { error } = defineProps<{
   error: NuxtError
 }>()
 
-const { t, locale } = useI18n()
-const localePath = useLocalePath()
+const { t } = useI18n()
 const i18nHead = useLocaleHead()
 
-const uiLocale = computed(() => ({ it, en })[locale.value])
 const notFound = computed(() => error.status === 404)
 const title = computed(() => notFound.value ? t('error.notFoundTitle') : t('error.genericTitle'))
 const description = computed(() => {
@@ -26,13 +24,13 @@ useSeoMeta({
 </script>
 
 <template>
-  <UApp :locale="uiLocale">
+  <UApp :locale="it">
     <NuxtLayout>
       <!-- A div: the layout already renders the page's <main> -->
       <UError
         as="div"
         :error="error"
-        :redirect="localePath('/')"
+        redirect="/"
       >
         <template #statusMessage>
           {{ title }}
