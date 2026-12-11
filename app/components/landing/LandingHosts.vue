@@ -40,19 +40,13 @@ const hosts = computed(() => {
         class="flex flex-col items-center gap-2"
       >
         <!-- The caption below names the host, so the logo is decorative -->
-        <template v-if="host.logo && host.lightThemeLogo">
-          <!-- Swapped in CSS by the color mode class, so SSR and hydration match -->
-          <img
-            :src="host.lightThemeLogo"
-            alt=""
-            class="h-12 w-auto object-contain dark:hidden"
-          >
-          <img
-            :src="host.logo"
-            alt=""
-            class="hidden h-12 w-auto object-contain dark:block"
-          >
-        </template>
+        <UColorModeImage
+          v-if="host.logo && host.lightThemeLogo"
+          :light="host.lightThemeLogo"
+          :dark="host.logo"
+          alt=""
+          class="h-12 w-auto object-contain"
+        />
         <img
           v-else-if="host.logo"
           :src="host.logo"
