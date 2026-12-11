@@ -1,7 +1,9 @@
 <script setup lang="ts">
 const { t } = useI18n()
 
-useSeoMeta({ title: () => t('site.name') })
+// The home title carries the site name itself: the template would repeat it
+useHead({ titleTemplate: null })
+useSeoMeta({ title: () => t('meta.homeTitle') })
 </script>
 
 <template>
