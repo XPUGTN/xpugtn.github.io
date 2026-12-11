@@ -4,15 +4,36 @@
 @theme static {
   --font-sans: 'Public Sans', sans-serif;
 
-  --color-green-50: #EFFDF5;
-  --color-green-100: #D9FBE8;
-  --color-green-200: #B3F5D1;
-  --color-green-300: #75EDAE;
-  --color-green-400: #00DC82;
-  --color-green-500: #00C16A;
-  --color-green-600: #00A155;
-  --color-green-700: #007F45;
-  --color-green-800: #016538;
-  --color-green-900: #0A5331;
-  --color-green-950: #052E16;
+  /* Built around the logo's teal (400) */
+  --color-teal-50: #EFFAF9;
+  --color-teal-100: #D6F1F0;
+  --color-teal-200: #B0E3E2;
+  --color-teal-300: #8AD2D1;
+  --color-teal-400: #68BEBD;
+  --color-teal-500: #4AA4A3;
+  --color-teal-600: #3A8584;
+  --color-teal-700: #306B6B;
+  --color-teal-800: #2A5757;
+  --color-teal-900: #1F4646;
+  --color-teal-950: #102929;
+
+  /* Neutral scale ending in the logo's dark teal (800) */
+  --color-abyss-50: #F3F8F9;
+  --color-abyss-100: #E3EEF0;
+  --color-abyss-200: #C4DBE0;
+  --color-abyss-300: #9BBEC6;
+  --color-abyss-400: #6B97A2;
+  --color-abyss-500: #4D7883;
+  --color-abyss-600: #3B5F69;
+  --color-abyss-700: #2B4F59;
+  --color-abyss-800: #1C414C;
+  --color-abyss-900: #12303A;
+  --color-abyss-950: #0B2028;
+
+  /* The logo's peaks */
+  --color-peak-orange: #EBA349;
+  --color-peak-red: #800000;
+  --color-peak-coral: #E06845;
+  --color-peak-snow: #FFF8EB;
 }
+

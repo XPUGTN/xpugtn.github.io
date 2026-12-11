@@ -21,6 +21,10 @@ export default defineNuxtConfig({
     name: 'XPUG Trento'
   },
 
+  colorMode: {
+    preference: 'dark'
+  },
+
   compatibilityDate: '2026-11-01',
 
   // Every page is prerendered by `nuxt generate`, following the links from the home page
