@@ -17,6 +17,8 @@ export const ICONS = {
   home: 'i-lucide-house',
   calendar: 'i-lucide-calendar',
   location: 'i-lucide-map-pin',
+  speakers: 'i-lucide-mic',
+  website: 'i-lucide-globe',
   ticket: 'i-lucide-ticket',
   calendarAdd: 'i-lucide-calendar-plus',
   download: 'i-lucide-download',

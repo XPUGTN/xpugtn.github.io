@@ -10,7 +10,7 @@ const currentYear = new Date().getFullYear()
       root: 'bg-footer text-footer-text',
       // UFooter always renders an empty container that would add extra height
       container: 'hidden lg:hidden',
-      top: 'pt-6 pb-6 lg:pt-8 lg:pb-7'
+      top: 'py-6  lg:pt-8 lg:pb-7'
     }"
   >
     <template #top>
@@ -79,6 +79,14 @@ const currentYear = new Date().getFullYear()
                   to="/eventi"
                 >
                   {{ t('events.title') }}
+                </FooterEntry>
+              </li>
+              <li>
+                <FooterEntry
+                  :icon="ICONS.speakers"
+                  to="/speaker"
+                >
+                  {{ t('speakers.title') }}
                 </FooterEntry>
               </li>
             </ul>

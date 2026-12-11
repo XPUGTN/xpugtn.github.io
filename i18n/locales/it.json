@@ -40,6 +40,20 @@
       "coding-dojo": "Coding dojo"
     }
   },
+  "speakers": {
+    "title": "Speaker",
+    "description": "Chi ha portato un talk o guidato un coding dojo a XPUG Trento.",
+    "talks": "Interventi",
+    "links": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "website": "Sito web"
+    },
+    "callToAction": {
+      "title": "Vuoi parlare anche tu?",
+      "description": "Hai un'esperienza da raccontare o un argomento da proporre? Scrivici sul gruppo Telegram."
+    }
+  },
   "footer": {
     "tagline": "Talk, confronti e coding dojo su eXtreme Programming, a Trento.",
     "communityTitle": "Community",
