@@ -17,6 +17,7 @@ How unit tests run here and what they cover.
 | `eventDate.test.ts` | UTC parsing, Rome formatting, year grouping, upcoming check |
 | `eventFilters.test.ts` | Search (accents, speakers) and format filter |
 | `eventFormatStyles.test.ts` | A badge color and icon for each event format |
+| `eventStructuredData.test.ts` | The schema.org `Event` of an event page |
 | `eventHosts.test.ts` | Hosts grouped from the events and joined with their details |
 | `eventMaterials.test.ts` | The post-event materials present, in a fixed order |
 | `icons.test.ts` | Every `ICONS` name uses the dash form |
