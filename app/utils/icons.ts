@@ -19,7 +19,7 @@ export const ICONS = {
   darkMode: 'i-lucide-moon',
   calendar: 'i-lucide-calendar',
   location: 'i-lucide-map-pin',
-  speakers: 'i-lucide-mic',
+  speakers: 'i-lucide-mic-vocal',
   website: 'i-lucide-globe',
   ticket: 'i-lucide-ticket',
   calendarAdd: 'i-lucide-calendar-plus',
