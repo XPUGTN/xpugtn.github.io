@@ -13,24 +13,6 @@ if (!event.value) {
   })
 }
 
-const { data: speakers } = await useAsyncData(`${route.path}-speakers`, () => {
-  const stems = event.value?.speakers.map(speaker => `speakers/${speaker}`) ?? []
-  return stems.length
-    ? queryCollection('speakers').where('stem', 'IN', stems).all()
-    : Promise.resolve([])
-})
-
-const site = useSiteConfig()
-const calendarEvent = computed(() => event.value && {
-  title: event.value.title,
-  description: event.value.description,
-  date: event.value.date,
-  endDate: event.value.endDate,
-  location: event.value.location,
-  url: new URL(event.value.path, site.url).href
-})
-const mapsUrl = computed(() => googleMapsUrl(event.value?.location))
-
 useSeoMeta({
   title: () => event.value?.title,
   description: () => event.value?.description
@@ -53,33 +35,7 @@ useSeoMeta({
         </template>
 
         <template #description>
-          <EventFormatBadge
-            :format="event.format"
-            class="mb-3"
-          />
-          <ul class="flex flex-col gap-2 text-muted">
-            <li v-if="calendarEvent">
-              <EventCalendarDate :event="calendarEvent" />
-            </li>
-            <li v-if="event.location && mapsUrl">
-              <UTooltip :text="t('event.openInMaps')">
-                <UButton
-                  :to="mapsUrl"
-                  target="_blank"
-                  :icon="ICONS.location"
-                  color="neutral"
-                  variant="link"
-                  class="items-start px-0 text-left text-muted"
-                  :ui="{ leadingIcon: 'mt-0.5' }"
-                >
-                  <span class="flex flex-wrap gap-x-1.5">
-                    <strong v-if="event.location.name">{{ event.location.name }}</strong>
-                    <template v-if="event.location.address">{{ event.location.address }}</template>
-                  </span>
-                </UButton>
-              </UTooltip>
-            </li>
-          </ul>
+          <EventMeta :event />
         </template>
 
         <template
@@ -116,39 +72,7 @@ useSeoMeta({
               ]"
             >
 
-            <section
-              v-if="speakers?.length"
-              class="flex flex-col gap-4"
-            >
-              <h2 class="text-lg font-semibold">
-                {{ t('event.speakers') }}
-              </h2>
-              <div
-                v-for="speaker in speakers"
-                :key="speaker.stem"
-                class="flex flex-col gap-1"
-              >
-                <UButton
-                  :to="`/speaker#${speakerSlug(speaker.stem)}`"
-                  :label="speaker.name"
-                  color="neutral"
-                  variant="link"
-                  class="self-start px-0 font-medium"
-                />
-                <p
-                  v-if="speaker.role"
-                  class="text-sm text-muted"
-                >
-                  {{ speaker.role }}
-                </p>
-                <p
-                  v-if="speaker.bio"
-                  class="text-sm text-toned"
-                >
-                  {{ speaker.bio }}
-                </p>
-              </div>
-            </section>
+            <EventSpeakers :event />
           </aside>
         </div>
       </UPageBody>
