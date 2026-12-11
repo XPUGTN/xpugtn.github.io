@@ -19,5 +19,7 @@ export const ICONS = {
   ticket: 'i-lucide-ticket',
   github: 'i-simple-icons-github',
   linkedin: 'i-simple-icons-linkedin',
-  telegram: 'i-simple-icons-telegram'
+  telegram: 'i-simple-icons-telegram',
+  /** Luma's star, from the footer of its event pages: app/assets/icons/luma.svg */
+  luma: 'i-brand-luma'
 } as const

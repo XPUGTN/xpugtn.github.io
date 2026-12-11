@@ -106,6 +106,16 @@ export default defineNuxtConfig({
     ]
   },
 
+  // Brand marks no icon set has, as i-brand-<file name>
+  icon: {
+    customCollections: [
+      {
+        prefix: 'brand',
+        dir: './app/assets/icons'
+      }
+    ]
+  },
+
   // Generated OG images need @nuxt/fonts 1.0, while Nuxt UI 4.12 brings 0.14: off until it does
   ogImage: false,
 
