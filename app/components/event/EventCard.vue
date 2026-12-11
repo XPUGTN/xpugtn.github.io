@@ -21,6 +21,9 @@ const { t } = useI18n()
       class: '[view-transition-class:event-cover]'
     }"
   >
+    <template #badge>
+      <EventFormatBadge :format="event.format" />
+    </template>
     <!-- UBlogPost would reformat the date prop in UTC, in its own style -->
     <template #date>
       {{ formatEventDay(event.date) }}

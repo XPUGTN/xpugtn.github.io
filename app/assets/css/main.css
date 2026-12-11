@@ -30,6 +30,19 @@
   --color-abyss-900: #12303A;
   --color-abyss-950: #0B2028;
 
+  /* Built around the logo's orange peak (400) */
+  --color-sunset-50: #FEF8EE;
+  --color-sunset-100: #FCEED6;
+  --color-sunset-200: #F8DBAA;
+  --color-sunset-300: #F2C277;
+  --color-sunset-400: #EBA349;
+  --color-sunset-500: #E3892A;
+  --color-sunset-600: #C86D1F;
+  --color-sunset-700: #A6531C;
+  --color-sunset-800: #86431E;
+  --color-sunset-900: #6E381C;
+  --color-sunset-950: #3D1B0C;
+
   /* The logo's peaks */
   --color-peak-orange: #EBA349;
   --color-peak-red: #800000;

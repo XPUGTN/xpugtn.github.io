@@ -42,6 +42,10 @@ useSeoMeta({
         </template>
 
         <template #description>
+          <EventFormatBadge
+            :format="event.format"
+            class="mb-3"
+          />
           <ul class="flex flex-col gap-2 text-muted">
             <li class="flex items-center gap-2">
               <UIcon

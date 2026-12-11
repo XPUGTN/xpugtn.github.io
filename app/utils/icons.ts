@@ -17,6 +17,11 @@ export const ICONS = {
   calendar: 'i-lucide-calendar',
   location: 'i-lucide-map-pin',
   ticket: 'i-lucide-ticket',
+  /** One per event format */
+  formats: {
+    talk: 'i-lucide-presentation',
+    codingDojo: 'i-lucide-code-xml'
+  },
   github: 'i-simple-icons-github',
   linkedin: 'i-simple-icons-linkedin',
   telegram: 'i-simple-icons-telegram',
