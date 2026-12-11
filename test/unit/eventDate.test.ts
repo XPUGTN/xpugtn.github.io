@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 import {
   formatEventDay,
   formatEventTime,
-  formatEventTimestamp
+  formatEventTimestamp,
+  formatEventYear,
+  groupEventsByYear
 } from '~/utils/eventDate'
 
 describe('formatEventDay', () => {
@@ -32,5 +34,29 @@ describe('formatEventTime', () => {
 describe('formatEventTimestamp', () => {
   it('turns the zoneless date-time Nuxt Content stores into UTC ISO', () => {
     expect(formatEventTimestamp('2026-12-10 17:45:00')).toBe('2026-12-10T17:45:00.000Z')
+  })
+})
+
+describe('formatEventYear', () => {
+  it('uses the Trento year on New Year\'s Eve night', () => {
+    expect(formatEventYear('2025-12-31T23:30:00.000Z')).toBe('2026')
+  })
+})
+
+describe('groupEventsByYear', () => {
+  it('groups consecutive events of the same year', () => {
+    const events = [
+      { date: '2026-12-10T17:45:00.000Z' },
+      { date: '2026-01-14T17:45:00.000Z' },
+      { date: '2025-12-03T17:45:00.000Z' }
+    ]
+    expect(groupEventsByYear(events)).toEqual([
+      { year: '2026', events: [events[0], events[1]] },
+      { year: '2025', events: [events[2]] }
+    ])
+  })
+
+  it('returns no group for no events', () => {
+    expect(groupEventsByYear([])).toEqual([])
   })
 })

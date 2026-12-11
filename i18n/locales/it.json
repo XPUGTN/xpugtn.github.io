@@ -14,10 +14,15 @@
     "title": "eXtreme Programming User Group Trento",
     "description": "Un appuntamento fisso dedicato allo sviluppo software, alle metodologie agili e alle pratiche tecniche di eXtreme Programming: testing, code review, TDD, clean code e molto altro, attraverso talk, confronti e coding dojo.",
     "latestEvents": "Ultimi eventi",
-    "latestEventsDescription": "Che tu sviluppi software da anni o abbia appena iniziato, questo gruppo è per te."
+    "latestEventsDescription": "Che tu sviluppi software da anni o abbia appena iniziato, questo gruppo è per te.",
+    "allEvents": "Tutti gli eventi"
+  },
+  "events": {
+    "title": "Tutti gli eventi",
+    "description": "Talk e coding dojo organizzati da XPUG Trento dal 2024 a oggi."
   },
   "event": {
-    "back": "Torna alla home",
+    "back": "Tutti gli eventi",
     "register": "Iscriviti su Luma",
     "speakers": "Speaker",
     "format": {

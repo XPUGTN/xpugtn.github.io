@@ -53,6 +53,14 @@ const { data: events } = await useAsyncData('latest-events', () => {
           :event
         />
       </UBlogPosts>
+      <UButton
+        to="/eventi"
+        :label="t('home.allEvents')"
+        :trailing-icon="ICONS.arrowRight"
+        color="neutral"
+        variant="subtle"
+        class="self-center"
+      />
     </UPageSection>
   </div>
 </template>

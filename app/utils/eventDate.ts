@@ -33,3 +33,26 @@ export function formatEventDay(timestamp: string): string {
 export function formatEventTime(timestamp: string): string {
   return format(parseEventTimestamp(timestamp), 'HH:mm', { in: TRENTO })
 }
+
+/** "2026", the year in Trento */
+export function formatEventYear(timestamp: string): string {
+  return format(parseEventTimestamp(timestamp), 'yyyy', { in: TRENTO })
+}
+
+/** Events grouped by their year in Trento, keeping the order they come in */
+export function groupEventsByYear<Event extends { date: string }>(events: Event[]): {
+  year: string
+  events: Event[]
+}[] {
+  const groups: { year: string, events: Event[] }[] = []
+  for (const event of events) {
+    const year = formatEventYear(event.date)
+    const lastGroup = groups.at(-1)
+    if (lastGroup?.year === year) {
+      lastGroup.events.push(event)
+    } else {
+      groups.push({ year, events: [event] })
+    }
+  }
+  return groups
+}

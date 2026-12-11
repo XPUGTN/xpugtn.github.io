@@ -32,7 +32,7 @@ useSeoMeta({
       <UPageHeader :title="event.title">
         <template #headline>
           <UButton
-            to="/"
+            to="/eventi"
             :label="t('event.back')"
             :icon="ICONS.arrowLeft"
             color="neutral"
