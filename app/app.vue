@@ -7,7 +7,13 @@ const { t } = useI18n()
 const i18nHead = useLocaleHead()
 useHead(() => ({ htmlAttrs: { lang: i18nHead.value.htmlAttrs?.lang } }))
 
-useSeoMeta({ description: () => t('meta.description') })
+// The link preview of every page; an event page replaces the image with its cover
+const site = useSiteConfig()
+useSeoMeta({
+  description: () => t('meta.description'),
+  ogImage: shareImageUrl(undefined, site.url),
+  twitterCard: 'summary_large_image'
+})
 </script>
 
 <template>
