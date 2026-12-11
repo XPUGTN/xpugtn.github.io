@@ -21,9 +21,9 @@ export function formatEventTimestamp(timestamp: string): string {
   return new Date(parseEventTimestamp(timestamp).getTime()).toISOString()
 }
 
-/** "giovedì 10 dicembre 2026" */
+/** "10 dicembre 2026" */
 export function formatEventDay(timestamp: string): string {
-  return format(parseEventTimestamp(timestamp), 'EEEE d MMMM yyyy', {
+  return format(parseEventTimestamp(timestamp), 'd MMMM yyyy', {
     locale: it,
     in: TRENTO
   })
