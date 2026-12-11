@@ -73,6 +73,14 @@ const currentYear = new Date().getFullYear()
                   {{ t('home.latestEvents') }}
                 </FooterEntry>
               </li>
+              <li>
+                <FooterEntry
+                  :icon="ICONS.calendar"
+                  to="/eventi"
+                >
+                  {{ t('events.title') }}
+                </FooterEntry>
+              </li>
             </ul>
           </FooterColumn>
         </div>
