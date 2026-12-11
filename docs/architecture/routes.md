@@ -32,7 +32,7 @@ While the theme switch runs, `<html data-theme-transition>` is set. `main.css` t
 
 ## Trailing slash
 
-`nitro.prerender.autoSubfolderIndex: false` generates `eventi.html`, not `eventi/index.html`, so GitHub Pages answers `/eventi` directly. Pages are found by crawling links from `/` (`crawlLinks`). Not yet verified on the live site: each page also has a folder with its `_payload.json`. See `docs/TODO.md`.
+`nitro.prerender.autoSubfolderIndex: false` generates `eventi.html`, not `eventi/index.html`, so GitHub Pages answers `/eventi` directly. Pages are found by crawling links from `/` (`crawlLinks`). Verified live on 2026-12-11: `/eventi`, `/speaker` and the event pages return 200 although each page also has a folder with its `_payload.json`; client-side navigation loads those payloads. `/eventi/` (with the slash) returns 404, and no link uses it.
 
 ## SEO
 
