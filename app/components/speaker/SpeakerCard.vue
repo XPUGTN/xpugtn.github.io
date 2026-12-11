@@ -37,24 +37,26 @@ const links = computed(() => Object.entries(speaker.links ?? {})
     :ui="{ wrapper: 'w-full', body: 'flex w-full flex-col gap-4' }"
   >
     <template #body>
-      <div class="flex items-center gap-4">
-        <UAvatar
-          :src="speaker.photo"
-          :alt="speaker.name"
-          size="xl"
-        />
-        <div class="min-w-0">
-          <h2 class="text-lg font-semibold">
-            {{ speaker.name }}
-          </h2>
-          <p
-            v-if="speaker.role"
-            class="text-sm text-muted"
-          >
-            {{ speaker.role }}
-          </p>
-        </div>
-      </div>
+      <UUser
+        :avatar="{
+          src: speaker.photo ?? undefined,
+          alt: speaker.name
+        }"
+        :ui="{ wrapper: 'min-w-0' }"
+        size="xl"
+        class="gap-4"
+      >
+        <!-- The default slot: UUser wraps its `name` in a <p>, which can't hold a heading -->
+        <h2 class="text-lg font-semibold">
+          {{ speaker.name }}
+        </h2>
+        <p
+          v-if="speaker.role"
+          class="text-sm text-muted"
+        >
+          {{ speaker.role }}
+        </p>
+      </UUser>
 
       <p
         v-if="speaker.bio"
