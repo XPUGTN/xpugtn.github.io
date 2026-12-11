@@ -17,7 +17,7 @@ The four Nuxt Content collections, their fields, and the rules around dates, cov
 |---|---|---|
 | `date` | ISO timestamp string | Start, in UTC. Required |
 | `endDate` | ISO timestamp string | Optional. Without it calendars get two hours |
-| `format` | `talk` or `coding-dojo` | Required. Picks badge color and icon (`app/utils/eventFormats.ts`) |
+| `format` | `talk` or `coding-dojo` | Required. Picks badge color and icon (`app/utils/eventFormatStyles.ts`) |
 | `speakers` | string[] | Speaker file names without extension. Required, may be empty |
 | `location.name`, `location.address` | string | Optional. Absent when no source names the venue |
 | `luma.url`, `luma.eventId` | url, string | Optional. Absent before autumn 2025 |

@@ -34,7 +34,7 @@ const state = reactive({
 const formatItems = computed<TabsItem[]>(() => TALK_PROPOSAL_FORMATS.map(format => ({
   label: t(`event.format.${format}`),
   value: format,
-  icon: EVENT_FORMATS[format].icon
+  icon: EVENT_FORMAT_STYLES[format].icon
 })))
 
 /** The mailto link of the last submitted proposal, shown again in case the mail client didn't open */
