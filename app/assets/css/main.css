@@ -49,6 +49,9 @@
   --color-peak-coral: #E06845;
   --color-peak-snow: #FFF8EB;
 
+  /* The hero's ground: the black of the Nuxt loading screen the mountains come from */
+  --color-hero: #000000;
+
   /* The footer is deeper than the dark page and stays dark in light mode */
   --color-footer: var(--color-abyss-950);
   --color-footer-heading: var(--color-abyss-50);

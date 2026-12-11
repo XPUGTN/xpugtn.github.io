@@ -46,7 +46,7 @@ function readColor(hero: HTMLElement, name: string): ColorChannels {
 
 function readPalette(hero: HTMLElement): Palette {
   return {
-    ground: readColor(hero, '--ui-bg'),
+    ground: readColor(hero, '--color-hero'),
     mint: readColor(hero, '--color-teal-400'),
     mintPale: readColor(hero, '--color-teal-200'),
     snow: readColor(hero, '--color-peak-snow'),
