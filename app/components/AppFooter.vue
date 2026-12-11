@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { FooterColumn } from '@nuxt/ui'
+
 // Adapted from landing (app/components/AppFooter.vue); dark surface from RisuoLab (app/components/site/footer/RlSiteFooter.vue)
 const { t } = useI18n()
 // Build year first so SSR and hydration match, the visitor's year after mount
@@ -7,6 +9,52 @@ const currentYear = ref(new Date().getFullYear())
 onMounted(() => {
   currentYear.value = new Date().getFullYear()
 })
+
+const columns = computed<FooterColumn[]>(() => [
+  {
+    label: t('footer.communityTitle'),
+    children: [
+      {
+        label: t('community.telegram'),
+        icon: ICONS.telegram,
+        to: COMMUNITY_LINKS.telegram,
+        target: '_blank'
+      },
+      {
+        label: t('community.luma'),
+        icon: ICONS.luma,
+        to: COMMUNITY_LINKS.luma,
+        target: '_blank'
+      },
+      {
+        label: t('footer.repository'),
+        icon: ICONS.github,
+        to: COMMUNITY_LINKS.repository,
+        target: '_blank'
+      }
+    ]
+  },
+  {
+    label: t('footer.siteTitle'),
+    children: [
+      {
+        label: t('home.latestEvents'),
+        icon: ICONS.home,
+        to: '/'
+      },
+      {
+        label: t('events.title'),
+        icon: ICONS.calendar,
+        to: '/eventi'
+      },
+      {
+        label: t('speakers.title'),
+        icon: ICONS.speakers,
+        to: '/speaker'
+      }
+    ]
+  }
+])
 </script>
 
 <template>
@@ -20,83 +68,39 @@ onMounted(() => {
   >
     <template #top>
       <UContainer class="flex flex-col gap-6 lg:gap-8">
-        <div class="grid gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
-          <div class="flex flex-col gap-3.5">
-            <img
-              src="/logo.svg"
-              :alt="t('site.logoAlt')"
-              width="267"
-              height="267"
-              loading="lazy"
-              decoding="async"
-              class="size-12 self-start lg:size-16"
-            >
-            <p class="text-balance text-[15px] leading-relaxed">
-              {{ t('footer.tagline') }}
-            </p>
-          </div>
-
-          <FooterColumn :title="t('footer.communityTitle')">
-            <ul class="flex flex-col gap-2">
-              <li>
-                <FooterEntry
-                  :icon="ICONS.telegram"
-                  :to="COMMUNITY_LINKS.telegram"
-                  target="_blank"
-                >
-                  {{ t('community.telegram') }}
-                </FooterEntry>
-              </li>
-              <li>
-                <FooterEntry
-                  :icon="ICONS.luma"
-                  :to="COMMUNITY_LINKS.luma"
-                  target="_blank"
-                >
-                  {{ t('community.luma') }}
-                </FooterEntry>
-              </li>
-              <li>
-                <FooterEntry
-                  :icon="ICONS.github"
-                  :to="COMMUNITY_LINKS.repository"
-                  target="_blank"
-                >
-                  {{ t('footer.repository') }}
-                </FooterEntry>
-              </li>
-            </ul>
-          </FooterColumn>
-
-          <FooterColumn :title="t('footer.siteTitle')">
-            <ul class="flex flex-col gap-2">
-              <li>
-                <FooterEntry
-                  :icon="ICONS.home"
-                  to="/"
-                >
-                  {{ t('home.latestEvents') }}
-                </FooterEntry>
-              </li>
-              <li>
-                <FooterEntry
-                  :icon="ICONS.calendar"
-                  to="/eventi"
-                >
-                  {{ t('events.title') }}
-                </FooterEntry>
-              </li>
-              <li>
-                <FooterEntry
-                  :icon="ICONS.speakers"
-                  to="/speaker"
-                >
-                  {{ t('speakers.title') }}
-                </FooterEntry>
-              </li>
-            </ul>
-          </FooterColumn>
-        </div>
+        <!-- `contents` puts each column in the same grid as the logo -->
+        <UFooterColumns
+          :columns="columns"
+          :as="{ label: 'h2' }"
+          :ui="{
+            root: 'grid gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 xl:gap-x-10 xl:gap-y-7',
+            left: 'mb-0',
+            center: 'contents lg:contents',
+            label: 'font-mono text-xs uppercase tracking-[0.17em] text-footer-muted',
+            list: 'mt-2.5 space-y-2',
+            link: `gap-3 text-[15px] font-normal text-footer-heading
+              hover:text-primary hover:underline`,
+            linkLeadingIcon: 'mx-0.75 size-4.5',
+            linkLabelExternalIcon: 'hidden'
+          }"
+        >
+          <template #left>
+            <div class="flex flex-col gap-3.5">
+              <img
+                src="/logo.svg"
+                :alt="t('site.logoAlt')"
+                width="267"
+                height="267"
+                loading="lazy"
+                decoding="async"
+                class="size-12 self-start lg:size-16"
+              >
+              <p class="text-balance text-[15px] leading-relaxed">
+                {{ t('footer.tagline') }}
+              </p>
+            </div>
+          </template>
+        </UFooterColumns>
 
         <div
           class="flex flex-col gap-2 border-t border-footer-line pt-5 text-[13px] text-footer-muted
