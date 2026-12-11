@@ -6,9 +6,9 @@ import type {
 import {
   ABSTRACT_MINIMUM_LENGTH,
   createTalkProposalSchema,
-  TALK_PROPOSAL_FORMATS,
   type TalkProposal
 } from '#shared/schemas/talkProposal'
+import { EVENT_FORMAT_VALUES } from '#shared/constants/eventFormats'
 
 const { t } = useI18n()
 
@@ -31,7 +31,7 @@ const state = reactive({
   notes: ''
 })
 
-const formatItems = computed<TabsItem[]>(() => TALK_PROPOSAL_FORMATS.map(format => ({
+const formatItems = computed<TabsItem[]>(() => EVENT_FORMAT_VALUES.map(format => ({
   label: t(`event.format.${format}`),
   value: format,
   icon: EVENT_FORMAT_STYLES[format].icon

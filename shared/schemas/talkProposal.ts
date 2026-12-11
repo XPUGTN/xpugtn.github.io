@@ -1,8 +1,6 @@
 import * as v from 'valibot'
 import { EVENT_FORMAT_VALUES } from '#shared/constants/eventFormats'
 
-export const TALK_PROPOSAL_FORMATS = EVENT_FORMAT_VALUES
-
 export const ABSTRACT_MINIMUM_LENGTH = 50
 
 interface TalkProposalMessages {
@@ -27,7 +25,7 @@ export function createTalkProposalSchema(messages: TalkProposalMessages) {
       v.email(messages.email)
     ),
     title: requiredText,
-    format: v.picklist(TALK_PROPOSAL_FORMATS, messages.required),
+    format: v.picklist(EVENT_FORMAT_VALUES, messages.required),
     abstract: v.pipe(
       v.string(messages.required),
       v.trim(),
