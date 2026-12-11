@@ -57,13 +57,13 @@ describe('joinHostDetails', () => {
   it('adds logo and url by name and keeps the order', () => {
     const joined = joinHostDetails(hosts, [
       { name: 'NoLogo', logo: null, url: null },
-      { name: 'Zupit', logo: '/images/hosts/zupit.svg', url: 'https://zupit.it', label: 'Zupit\nTrento' }
+      { name: 'Zupit', logo: '/images/hosts/zupit.svg', lightThemeLogo: '/images/hosts/zupit-light-theme.svg', url: 'https://zupit.it', label: 'Zupit\nTrento' }
     ])
 
     expect(joined).toEqual([
-      { name: 'Zupit', label: 'Zupit\nTrento', logo: '/images/hosts/zupit.svg', url: 'https://zupit.it' },
-      { name: 'NoYaml', label: 'NoYaml', logo: undefined, url: undefined },
-      { name: 'NoLogo', label: 'NoLogo', logo: undefined, url: undefined }
+      { name: 'Zupit', label: 'Zupit\nTrento', logo: '/images/hosts/zupit.svg', lightThemeLogo: '/images/hosts/zupit-light-theme.svg', url: 'https://zupit.it' },
+      { name: 'NoYaml', label: 'NoYaml', logo: undefined, lightThemeLogo: undefined, url: undefined },
+      { name: 'NoLogo', label: 'NoLogo', logo: undefined, lightThemeLogo: undefined, url: undefined }
     ])
   })
 })

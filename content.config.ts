@@ -71,8 +71,10 @@ export default defineContentConfig({
       schema: object({
         /** Same text as the events' `location.name`, which joins the two */
         name: string(),
-        /** Path under public/; absent when there is no logo */
+        /** Path under public/, for the dark theme; absent when there is no logo */
         logo: optional(string()),
+        /** Dark version of a light logo, for the light theme; absent when `logo` reads on both */
+        lightThemeLogo: optional(string()),
         url: optional(pipe(string(), url())),
         /** Caption under the logo when the name is too long; a line break splits it */
         label: optional(string())
