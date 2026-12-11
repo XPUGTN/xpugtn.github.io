@@ -75,7 +75,7 @@ Lint, commit hook, CI, i18n check and docs layout come from the template. Biling
 
 - **Decision:** `nitro.prerender.autoSubfolderIndex: false`, so `/eventi` is served from `eventi.html` and has no redirect to `/eventi/`.
 - **Why:** URLs without a trailing slash, as the site links them.
-- **Open:** to be verified live. Each page also has a folder with its `_payload.json`, next to `name.html`. See `TODO.md`.
+- **Verified:** on 2026-12-11 GitHub Pages serves `name.html` even with the `name/` folder of the payload next to it; `/eventi/` with the slash is a 404.
 
 ### Card effects and theme switch ported from other projects
 
