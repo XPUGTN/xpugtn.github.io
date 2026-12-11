@@ -73,6 +73,8 @@ useSeoMeta({
             >
 
             <EventSpeakers :event />
+
+            <EventMaterials :event />
           </aside>
         </div>
       </UPageBody>

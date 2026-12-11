@@ -42,6 +42,12 @@ export default defineContentConfig({
           url: pipe(string(), url()),
           eventId: string()
         })),
+        /** Post-event materials, each absent until published */
+        recap: optional(object({
+          slides: optional(pipe(string(), url())),
+          recording: optional(pipe(string(), url())),
+          photos: optional(pipe(string(), url()))
+        })),
         /** Path under public/; absent when no graphic was made */
         cover: optional(string())
       })

@@ -27,6 +27,12 @@ export const ICONS = {
     talk: 'i-lucide-presentation',
     codingDojo: 'i-lucide-code-xml'
   },
+  /** Post-event materials, keyed by EventMaterialKind */
+  materials: {
+    slides: 'i-lucide-presentation',
+    recording: 'i-lucide-video',
+    photos: 'i-lucide-images'
+  },
   github: 'i-simple-icons-github',
   googleCalendar: 'i-simple-icons-googlecalendar',
   linkedin: 'i-simple-icons-linkedin',
