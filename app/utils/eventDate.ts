@@ -12,7 +12,7 @@ const TRENTO = tz('Europe/Rome')
  * Nuxt Content stores a date-time as "2026-12-10 17:45:00", in UTC but without a zone:
  * read a zoneless value as UTC instead of local time
  */
-function parseEventTimestamp(timestamp: string): Date {
+export function parseEventTimestamp(timestamp: string): Date {
   return parseISO(timestamp, { in: tz('UTC') })
 }
 
@@ -32,6 +32,11 @@ export function formatEventDay(timestamp: string): string {
 /** "18:45" */
 export function formatEventTime(timestamp: string): string {
   return format(parseEventTimestamp(timestamp), 'HH:mm', { in: TRENTO })
+}
+
+/** Whether the event starts after the given moment */
+export function isUpcomingEvent(timestamp: string, now: Date): boolean {
+  return parseEventTimestamp(timestamp).getTime() > now.getTime()
 }
 
 /** "2026", the year in Trento */

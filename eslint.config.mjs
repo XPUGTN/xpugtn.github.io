@@ -89,7 +89,9 @@ export default withNuxt(
       'better-tailwindcss/no-unknown-classes': ['error', {
         ignore: [
           // Nuxt UI's color mode class, set on the hero to keep it dark in light mode
-          '^dark$'
+          '^dark$',
+          // EventCard's scoped style (lean and shine)
+          '^event-card$'
         ]
       }]
     }
