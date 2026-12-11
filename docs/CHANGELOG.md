@@ -4,6 +4,52 @@ The raw commit trail from `git log`, newest first, grouped by date.
 
 ## 2026-12-11
 
+- `36fb985` refactor(home): 🔥 remove the organizers section and its data
+- `6aa98ae` refactor(proposals): ♻️ use UPageCard for the proposal panel
+- `9923d37` refactor(home): ♻️ use UColorModeImage for the themed host logos
+- `b1b7215` refactor(speakers): ♻️ use UUser for the speaker card heading
+- `3b1fe4f` feat(events): ✨ show the speakers of an event with their avatar
+- `f7e3a51` refactor(footer): ♻️ use UFooterColumns for the link columns
+- `ce4ad05` refactor(proposals): 🔥 drop the proposal formats alias
+- `33a6a58` refactor(events): ♻️ rename the format styles util apart from the shared formats
+- `5c7d08f` feat(home): ✨ add light host logos for the dark theme
+- `75ca596` feat(home): ✨ show the organizers with large avatars
+- `7d0bab5` feat(home): ✨ use dark host logos in the light theme
+- `440d159` feat(home): ✨ show the hosts as logos with a caption
+- `3d776d2` docs(backlog): 📝 drop the materials, checkout, hosts and community items
+- `2910912` feat(home): ✨ list the organizers in the community section
+- `56e10f9` feat(home): ✨ add the community section
+- `70d48e6` feat(home): ✨ add the hosts section
+- `03bb545` feat(events): ✨ open the Luma checkout on upcoming events
+- `105066a` feat(events): ✨ add slides, recording and photos after the event
+- `c1af3e5` docs(todo): 📝 drop the verified tab label check
+- `ffe6765` docs(todo): 📝 replace the footer check with the tab label check
+- `63a93b1` fix(a11y): 🐛 give the format tab containers a group role for their label
+- `c9d353a` docs(todo): 📝 close the code quality audit
+- `28e5556` chore(test): 🔧 drop the missing server folder from coverage
+- `f02f406` refactor(icons): 🔥 drop the four unused icons
+- `4dd5e32` refactor(theme): ♻️ build the color tuple without a cast
+- `cb7c259` fix(events): 🐛 skip the card lean on a box with no size
+- `a61a542` refactor(footer): ♻️ use UButton for the footer links
+- `3a10b50` fix(footer): 🐛 compute the copyright year after mount
+- `22c476a` fix(speakers): 🐛 hide the talks heading when a speaker has none
+- `5526353` fix(proposals): 🐛 read the abstract minimum from its constant
+- `79b55fa` fix(a11y): 🐛 name the format tablists and make the card cover decorative
+- `e179a69` fix(calendar): 🐛 fold ICS lines at 75 octets
+- `7f2e2a6` fix(events): 🐛 accept null optional fields in the calendar and filters
+- `ab8f98a` refactor(events): ♻️ declare the event formats once
+- `7bf7093` refactor(version-badge): ♻️ use the shared time formatters
+- `61debaf` docs(todo): 📝 add the unused-code observations
+- `7706595` docs(ci): 📝 record the main-only workflow
+- `2914e27` docs(todo): 📝 drop the fixed pointer cursor item
+- `76db700` fix(theme): 🐛 add the pointer cursor to tab triggers and menu items
+- `ad1da1e` docs(todo): 📝 record the code quality audit findings
+- `cc6a74c` fix(icon): 🐛 change icon to mic-vocal for speakers
+- `9a06a0f` docs: 📝 record the trailing-slash check on the live site
+- `16979ca` docs(backlog): 📝 drop the venue doubt: Spazio Giovani and Spazio Contentissimo are two places
+- `7f96086` docs(backlog): 📝 take the speaker photos from the organizers, not LinkedIn
+- `b77debe` chore(setup): 🔧 drop the workerd build permission left from the Cloudflare deploy
+- `5062265` docs: 📝 describe XPUG Trento instead of the template, with the decisions, the backlog and one doc per concern
 - `e79890e` feat(seo): ✨ serve the pages without a trailing slash on GitHub Pages
 - `d403cc8` feat(theme): ✨ show the inactive header links in the main text colour instead of the dimmed grey
 - `86524a1` feat(events): ✨ round all four corners of the card covers

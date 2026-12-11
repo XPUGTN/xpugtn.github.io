@@ -6,9 +6,9 @@ The pages, the header navigation, the view transitions and the URL shape. Italia
 
 | Path | File | Content |
 |---|---|---|
-| `/` | `app/pages/index.vue` | Hero and the four latest events |
+| `/` | `app/pages/index.vue` | Hero, the four latest events, hosts, community |
 | `/eventi` | `app/pages/eventi/index.vue` | Every event, grouped by year, with search and format filter |
-| `/eventi/<slug>` | `app/pages/eventi/[slug].vue` | Event: meta, description, cover, speakers, Luma button. 404 if not found |
+| `/eventi/<slug>` | `app/pages/eventi/[slug].vue` | Event: meta, description, cover, speakers, materials, Luma button. 404 if not found |
 | `/speaker` | `app/pages/speaker.vue` | A card per speaker, with their talks |
 | any other | `app/error.vue` | Translated 404 or generic error, `noindex` |
 
