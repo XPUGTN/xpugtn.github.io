@@ -9,4 +9,3 @@ Loose observations and open questions.
 - Speaker photos: LinkedIn needs a login to read them. Either ask the speakers or have someone logged in collect them.
 - 13 speakers have no bio.
 - The three events without a cover (Trunk Based Development, Artifacts evolution, From Code to Cloud) show the logo.
-- Leftover from the template: `pnpm-workspace.yaml` still allows the `workerd` build (Cloudflare Wrangler). Check whether it can go.
