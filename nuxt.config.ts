@@ -77,7 +77,10 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       routes: ['/'],
-      crawlLinks: true
+      crawlLinks: true,
+      // eventi.html, not eventi/index.html: GitHub Pages serves /eventi from it, without the
+      // redirect to /eventi/ that a folder triggers
+      autoSubfolderIndex: false
     }
   },
 
