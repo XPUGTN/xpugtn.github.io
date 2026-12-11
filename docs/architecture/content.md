@@ -1,6 +1,6 @@
 # Content
 
-The two Nuxt Content collections, their fields, and the rules around dates, covers and speaker slugs. Defined in `content.config.ts`.
+The three Nuxt Content collections, their fields, and the rules around dates, covers and speaker slugs. Defined in `content.config.ts`.
 
 ## Collections
 
@@ -8,6 +8,7 @@ The two Nuxt Content collections, their fields, and the rules around dates, cove
 |---|---|---|---|
 | `events` | page | `content/events/*.md` | `/eventi/<file name>` (source prefix `/eventi`) |
 | `speakers` | data | `content/speakers/*.yml` | none: shown on `/speaker` |
+| `organizers` | data | `content/organizers/*.yml` | none: shown in `LandingOrganizers`, inside the community section |
 
 ## Event fields
 
@@ -27,6 +28,10 @@ The two Nuxt Content collections, their fields, and the rules around dates, cove
 ## Speaker fields
 
 `name` (required), `role`, `bio`, `photo` (path under `public/images/speakers/`), `links` (URL by network). Only `linkedin`, `github` and `website` have an icon in `SpeakerCard.vue`. Without `photo`, `UAvatar` shows the initials.
+
+## Organizer fields
+
+`name` (required), `speaker` (speaker file name without extension, when the organizer also spoke: the name then links to `/speaker#<slug>`), `photo` (path under `public/`). Ordered by surname in `LandingOrganizers` (`sortOrganizersBySurname`). Without `photo`, `UUser` shows the initials.
 
 ## Speaker slug
 
