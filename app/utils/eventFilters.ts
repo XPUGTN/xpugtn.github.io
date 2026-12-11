@@ -9,7 +9,7 @@ export interface EventFilters {
 
 interface FilterableEvent {
   title: string
-  description?: string
+  description?: string | null
   format: string
   speakers: string[]
 }
