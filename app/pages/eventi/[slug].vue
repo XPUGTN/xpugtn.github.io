@@ -128,9 +128,13 @@ useSeoMeta({
                 :key="speaker.stem"
                 class="flex flex-col gap-1"
               >
-                <p class="font-medium">
-                  {{ speaker.name }}
-                </p>
+                <UButton
+                  :to="`/speaker#${speakerSlug(speaker.stem)}`"
+                  :label="speaker.name"
+                  color="neutral"
+                  variant="link"
+                  class="self-start px-0 font-medium"
+                />
                 <p
                   v-if="speaker.role"
                   class="text-sm text-muted"

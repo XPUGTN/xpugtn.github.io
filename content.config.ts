@@ -51,6 +51,8 @@ export default defineContentConfig({
         name: string(),
         role: optional(string()),
         bio: optional(string()),
+        /** Path under public/images/speakers/; absent when there is no photo */
+        photo: optional(string()),
         /** Profile URLs keyed by network: linkedin, github, website */
         links: optional(record(string(), pipe(string(), url())))
       })

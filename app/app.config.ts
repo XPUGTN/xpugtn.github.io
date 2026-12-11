@@ -16,6 +16,11 @@ export default defineAppConfig({
         container: 'py-10 sm:py-12 lg:py-16 gap-6 sm:gap-10'
       }
     },
+    pageCTA: {
+      slots: {
+        container: 'px-6 py-8 sm:px-12 sm:py-12 lg:px-16 lg:py-12 gap-6 sm:gap-8'
+      }
+    },
     pageHeader: {
       slots: {
         root: 'py-6'
@@ -47,6 +52,16 @@ export default defineAppConfig({
           }
         }
       ]
+    },
+    // The speaker cards look like the event cards
+    pageCard: {
+      variants: {
+        variant: {
+          outline: {
+            root: 'bg-teal-100 ring-teal-200 dark:bg-abyss-950 dark:ring-abyss-800'
+          }
+        }
+      }
     },
     // Four events per row, on the home and in the archive, rows as close as the columns
     blogPosts: {

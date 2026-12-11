@@ -19,9 +19,9 @@ const { data: speakers } = await useAsyncData('all-speakers', () => {
 const search = ref('')
 const format = ref<EventFormatFilter>('all')
 
-/** Speaker names by the stem the events use, without the "speakers/" folder */
+/** Speaker names by the slug the events use */
 const speakerNames = computed(() => new Map((speakers.value ?? []).map(entry => [
-  entry.stem.replace(/^speakers\//, ''),
+  speakerSlug(entry.stem),
   entry.name
 ])))
 
