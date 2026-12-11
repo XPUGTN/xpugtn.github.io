@@ -58,6 +58,34 @@ const links = computed(() => Object.entries(speaker.links ?? {})
         </p>
       </UUser>
 
+      <div
+        v-if="events.length"
+        class="flex flex-col gap-1"
+      >
+        <h3 class="text-sm font-medium">
+          {{ t('speakers.talks') }}
+        </h3>
+        <ul class="flex flex-col">
+          <li
+            v-for="event in events"
+            :key="event.path"
+          >
+            <UButton
+              :to="event.path"
+              :icon="EVENT_FORMAT_STYLES[event.format].icon"
+              variant="link"
+              class="items-start px-0 text-left"
+              :ui="{ leadingIcon: 'size-4 mt-0.5' }"
+            >
+              <span>
+                {{ event.title }}
+                <span class="text-muted">· {{ formatEventDay(event.date) }}</span>
+              </span>
+            </UButton>
+          </li>
+        </ul>
+      </div>
+
       <p
         v-if="speaker.bio"
         class="text-sm text-toned"
@@ -85,32 +113,6 @@ const links = computed(() => Object.entries(speaker.links ?? {})
           </UTooltip>
         </li>
       </ul>
-
-      <div
-        v-if="events.length"
-        class="flex flex-col gap-1"
-      >
-        <h3 class="text-sm font-medium">
-          {{ t('speakers.talks') }}
-        </h3>
-        <ul class="flex flex-col">
-          <li
-            v-for="event in events"
-            :key="event.path"
-          >
-            <UButton
-              :to="event.path"
-              variant="link"
-              class="items-start px-0 text-left"
-            >
-              <span>
-                {{ event.title }}
-                <span class="text-muted">· {{ formatEventDay(event.date) }}</span>
-              </span>
-            </UButton>
-          </li>
-        </ul>
-      </div>
     </template>
   </UPageCard>
 </template>
