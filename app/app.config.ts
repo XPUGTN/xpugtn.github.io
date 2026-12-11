@@ -24,7 +24,7 @@ export default defineAppConfig({
     pageBody: {
       base: 'mt-6 pb-16 space-y-8'
     },
-    // The event cards: teal on the white page, a tighter body for four per row
+    // The event cards: teal on the white page, darker than the dark one, a tighter body for four per row
     blogPost: {
       variants: {
         orientation: {
@@ -34,7 +34,7 @@ export default defineAppConfig({
         },
         variant: {
           outline: {
-            root: 'bg-teal-100 ring-teal-200 dark:bg-default dark:ring-default'
+            root: 'bg-teal-100 ring-teal-200 dark:bg-abyss-950 dark:ring-abyss-800'
           }
         }
       },
@@ -43,7 +43,7 @@ export default defineAppConfig({
           variant: 'outline',
           to: true,
           class: {
-            root: 'hover:bg-teal-200/60 dark:hover:bg-elevated/50'
+            root: 'hover:bg-teal-200/60 dark:hover:bg-abyss-950/70'
           }
         }
       ]
