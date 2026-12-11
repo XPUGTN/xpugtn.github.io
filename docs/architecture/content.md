@@ -31,7 +31,7 @@ The three Nuxt Content collections, their fields, and the rules around dates, co
 
 ## Host fields
 
-`name` (required, same text as the events' `location.name`: it is the join key), `logo` (path under `public/`), `lightThemeLogo` (a dark version of a white logo, shown in the light theme while `logo` shows in the dark one; the swap is CSS only, through `dark:`), `url` (the logo links to it), `label` (the caption under the logo when the name is too long, with a line break where it splits; default the name). The host list and its order come from the events (`groupEventHosts`: most events first, then most recent); `joinHostDetails` adds the YAML data. `LandingHosts` shows logos only, no cards. Each logo has the host's label as a caption below it. A host without a YAML file or without `logo` shows the location icon in its place, with the same caption.
+`name` (required, same text as the events' `location.name`: it is the join key), `logo` (path under `public/`), `lightThemeLogo` (a dark version of a white logo, shown in the light theme while `logo` shows in the dark one; `UColorModeImage` swaps them in CSS), `url` (the logo links to it), `label` (the caption under the logo when the name is too long, with a line break where it splits; default the name). The host list and its order come from the events (`groupEventHosts`: most events first, then most recent); `joinHostDetails` adds the YAML data. `LandingHosts` shows logos only, no cards. Each logo has the host's label as a caption below it. A host without a YAML file or without `logo` shows the location icon in its place, with the same caption.
 
 ## Speaker slug
 

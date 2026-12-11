@@ -16,11 +16,13 @@ How unit tests run here and what they cover.
 | `eventCover.test.ts` | Cover fallback to the logo, `null` handling, transition name |
 | `eventDate.test.ts` | UTC parsing, Rome formatting, year grouping, upcoming check |
 | `eventFilters.test.ts` | Search (accents, speakers) and format filter |
+| `eventFormatStyles.test.ts` | A badge color and icon for each event format |
+| `eventHosts.test.ts` | Hosts grouped from the events and joined with their details |
+| `eventMaterials.test.ts` | The post-event materials present, in a fixed order |
 | `icons.test.ts` | Every `ICONS` name uses the dash form |
 | `pointerLean.test.ts` | Card lean angles |
 | `speakers.test.ts` | Speaker slug and events grouped by speaker |
 | `talkProposal.test.ts` | Schema validation and the `mailto:` message |
-| `updated-label.test.ts` | Relative time label of the version badge |
 | `shared/timeSince.test.ts` | The shared `timeSince` helper |
 
 Not covered: the Vue components, the mountains renderer (WebGL) and the content schemas, which Nuxt Content checks at build time.

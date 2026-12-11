@@ -13,6 +13,8 @@ Curated history and architecture decisions of the XPUG Trento site.
 | 2026-12-11 | Hero with the particle mountains of the Nuxt loading screen, full screen on black |
 | 2026-12-11 | Speakers page, talk proposal section, header navigation |
 | 2026-12-11 | Theme switch circle, card lean and shine, pages without trailing slash |
+| 2026-12-11 | Post-event materials, Luma checkout on upcoming events, hosts and community sections on the home |
+| 2026-12-11 | Hand-written markup replaced with Nuxt UI components; organizers section removed |
 
 The full trail is in `CHANGELOG.md`.
 

@@ -1,8 +1,8 @@
 # XPUG Trento
 
-The community site of XPUG Trento (eXtreme Programming User Group Trento), live at <https://xpugtn.github.io>. It lists every meetup since January 2024 (talks and coding dojos), the speakers, and a form to propose a talk. The site is in Italian only, dark by default.
+The community site of XPUG Trento (eXtreme Programming User Group Trento), live at <https://xpugtn.github.io>. It lists every meetup since January 2024 (talks and coding dojos), the speakers, the venues that hosted them, and a form to propose a talk. The site is in Italian only, dark by default.
 
-It is fully static: events and speakers are Markdown and YAML files in `content/`, rendered by Nuxt Content, prerendered with `nuxt generate` and published on **GitHub Pages** from GitHub Actions. There is no server code and no admin area: editing the site means editing files in this repository.
+It is fully static: events, speakers and hosts are Markdown and YAML files in `content/`, rendered by Nuxt Content, prerendered with `nuxt generate` and published on **GitHub Pages** from GitHub Actions. There is no server code and no admin area: editing the site means editing files in this repository.
 
 | Where | Link |
 |---|---|
@@ -17,7 +17,7 @@ It is fully static: events and speakers are Markdown and YAML files in `content/
 |---|---|
 | Framework | [Nuxt 4](https://nuxt.com) with the `app/` source root, TypeScript 6 |
 | UI | [Nuxt UI 4](https://ui.nuxt.com) and Tailwind CSS 4; Lucide and Simple Icons sets, plus a custom `brand` collection (the Luma star) |
-| Content | [Nuxt Content 3](https://content.nuxt.com): `events` and `speakers` collections validated with Valibot |
+| Content | [Nuxt Content 3](https://content.nuxt.com): `events`, `speakers` and `hosts` collections validated with Valibot |
 | Dates | `date-fns` and `@date-fns/tz` (Europe/Rome) |
 | i18n | [`@nuxtjs/i18n`](https://i18n.nuxtjs.org): one locale (`it`), no URL prefix |
 | SEO | [Nuxt SEO](https://nuxtseo.com): sitemap, robots, canonical links, schema.org |
@@ -80,6 +80,7 @@ The description, in Markdown.
 | `speakers` | yes | File names of `content/speakers/` without extension. Use `[]` when unknown |
 | `location.name`, `location.address` | no | Both optional. The address builds the Google Maps link and the calendar location |
 | `luma.url`, `luma.eventId` | no | The Luma page (shown as the register button) and its `evt-...` id. Absent before autumn 2025 |
+| `recap.slides`, `recap.recording`, `recap.photos` | no | Links to the materials, added after the event |
 | `cover` | no | A path under `public/`, such as `/images/events/<file name>.webp`. Absent: the logo is shown |
 
 The Markdown body is the description shown on the event page.
@@ -106,7 +107,27 @@ Only `name` is required. `photo` is a path under `public/images/speakers/`; with
 
 ### After an event
 
-An event page can carry only what the schema has: the description, the cover and the Luma link. Slides, photos and the recording have no field yet (see `docs/BACKLOG.md`). Until then, add links in the Markdown body of the event.
+Add the links to the slides, the recording and the photos to the event file. Each one is optional, and the event page shows a button for those present.
+
+```yaml
+recap:
+  slides: https://...
+  recording: https://...
+  photos: https://...
+```
+
+### A host
+
+The home lists the venues of the events (`location.name`). To give one a logo and a link, create `content/hosts/name.yml`:
+
+```yaml
+name: Afliant
+logo: /images/hosts/afliant.svg
+lightThemeLogo: /images/hosts/afliant-light-theme.svg
+url: https://afliant.com
+```
+
+`name` is required and must match the events' `location.name`. `logo` is shown in the dark theme, and in the light one too unless there is a `lightThemeLogo`. All the fields are in [`docs/architecture/content.md`](./docs/architecture/content.md).
 
 ## Project structure
 
@@ -120,24 +141,25 @@ app/
 │   └── icons/luma.svg   custom icon collection "brand"
 ├── layouts/default.vue  header (navigation, Telegram, color mode), proposal section, footer
 ├── pages/
-│   ├── index.vue        landing: hero and latest events
+│   ├── index.vue        landing: hero, latest events, hosts, community
 │   ├── eventi/index.vue archive, grouped by year, with search and format filter
 │   ├── eventi/[slug].vue event page
 │   └── speaker.vue      all speakers on one page
 ├── components/
-│   ├── landing/         hero, latest events, mountains canvas, GLSL shaders and renderer
-│   ├── event/           card, meta, calendar menu, filters, format badge, speakers
+│   ├── landing/         hero, latest events, hosts, community, mountains canvas and shaders
+│   ├── event/           card, meta, calendar, filters, badge, speakers, materials, registration
 │   ├── speaker/         speaker card
 │   └── ...              footer, color mode switch, version badge, talk proposal form
 ├── composables/         usePointerLean, useThemeTransition
-└── utils/               pure helpers: dates, covers, filters, calendar, icons, talk proposal
+└── utils/               pure helpers: dates, covers, filters, calendar, hosts, icons, talk proposal
 content/
 ├── events/              one .md per event
-└── speakers/            one .yml per speaker
+├── speakers/            one .yml per speaker
+└── hosts/               one .yml per venue with a logo or a link
 content.config.ts        collections and schemas
 i18n/locales/it.json     every UI string
-public/images/           events/ covers, speakers/ photos
-shared/                  talkProposal schema, timeSince
+public/images/           events/ covers, hosts/ logos, speakers/ photos
+shared/                  talkProposal schema, event formats, timeSince
 scripts/                 check-i18n-keys.mjs, shared-status.mjs
 test/unit/               Vitest unit tests
 docs/                    project documentation (see below)
@@ -212,7 +234,7 @@ feat!: 💥 rename the content collections
 
 ## Testing
 
-Unit tests live in `test/unit/*.test.ts` and run in a plain Node environment. There is no Nuxt runtime and no auto-imports, so a tested file imports what it uses. The `~`, `~~` and `#shared` aliases resolve through `vitest.config.ts`. They cover the pure helpers (dates, covers, filters, calendar links, talk proposal, speakers, color parsing, icons). Details in [`docs/architecture/testing.md`](./docs/architecture/testing.md).
+Unit tests live in `test/unit/*.test.ts` and run in a plain Node environment. There is no Nuxt runtime and no auto-imports, so a tested file imports what it uses. The `~`, `~~` and `#shared` aliases resolve through `vitest.config.ts`. They cover the pure helpers (dates, covers, filters, calendar links, materials, hosts, talk proposal, speakers, color parsing, icons). Details in [`docs/architecture/testing.md`](./docs/architecture/testing.md).
 
 Component tests and Playwright are not set up: add them when a real mount or a browser flow is worth it.
 
@@ -278,8 +300,7 @@ App code shared the same way carries a machine-readable first line (after a proj
 - **Generated OG images are off** (`ogImage: false`). Nuxt OG Image needs `@nuxt/fonts` 1.0, while Nuxt UI 4.13 still brings 0.14. Pages can set `og:image` by hand until then.
 - **No speaker photos yet.** Cards show initials. 13 of 21 speakers also have no bio.
 - **Three events have no cover** and show the logo; one of them ("From Code to Cloud") has an inferred date and no speaker.
-- **No post-event material.** Slides, photos and recordings have no field in the schema.
-- **Pages have no trailing slash** (`eventi.html` instead of `eventi/index.html`). This is untested on the live site, see `docs/TODO.md`.
+- **No trailing slash.** Pages are `eventi.html`, so `/eventi/` with the slash is a 404.
 - **WebGL2 required for the mountains.** Without it, or on a software renderer, the hero shows only the text.
 
 ## License
