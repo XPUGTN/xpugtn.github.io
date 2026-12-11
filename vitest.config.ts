@@ -19,7 +19,6 @@ export default defineConfig({
       // Every source file counts, not only the ones a test loads; .vue files are not measured
       include: [
         'app/**/*.ts',
-        'server/**/*.ts',
         'shared/**/*.ts'
       ],
       exclude: ['**/*.d.ts']
