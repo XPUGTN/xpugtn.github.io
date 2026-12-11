@@ -298,7 +298,7 @@ App code shared the same way carries a machine-readable first line (after a proj
 - **Static only.** GitHub Pages serves files: there is no server route. Talk proposals open the visitor's mail client instead of posting to a server.
 - **The proposal address is an example** (`proposte@example.com` in `app/utils/talkProposal.ts`) until the group picks a real one.
 - **Generated OG images are off** (`ogImage: false`). Nuxt OG Image needs `@nuxt/fonts` 1.0, while Nuxt UI 4.13 still brings 0.14. Pages can set `og:image` by hand until then.
-- **No speaker photos yet.** Cards show initials. 13 of 21 speakers also have no bio.
+- **13 of 21 speakers have no bio**, and one has no photo (the card shows the initials).
 - **Three events have no cover** and show the logo; one of them ("From Code to Cloud") has an inferred date and no speaker.
 - **No trailing slash.** Pages are `eventi.html`, so `/eventi/` with the slash is a 404.
 - **WebGL2 required for the mountains.** Without it, or on a software renderer, the hero shows only the text.
