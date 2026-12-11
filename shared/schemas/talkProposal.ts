@@ -1,6 +1,7 @@
 import * as v from 'valibot'
+import { EVENT_FORMAT_VALUES } from '#shared/constants/eventFormats'
 
-export const TALK_PROPOSAL_FORMATS = ['talk', 'coding-dojo'] as const
+export const TALK_PROPOSAL_FORMATS = EVENT_FORMAT_VALUES
 
 export const ABSTRACT_MINIMUM_LENGTH = 50
 

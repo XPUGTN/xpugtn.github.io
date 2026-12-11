@@ -1,7 +1,9 @@
+// Relative: the Nuxt aliases are not resolved when Nuxt Content loads this file
 import {
   defineCollection,
   defineContentConfig
 } from '@nuxt/content'
+import { EVENT_FORMAT_VALUES } from './shared/constants/eventFormats'
 import {
   array,
   isoTimestamp,
@@ -27,7 +29,7 @@ export default defineContentConfig({
         /** Start, as an ISO timestamp in UTC */
         date: pipe(string(), isoTimestamp()),
         endDate: optional(pipe(string(), isoTimestamp())),
-        format: picklist(['talk', 'coding-dojo']),
+        format: picklist(EVENT_FORMAT_VALUES),
         /** File names of the speakers collection, without extension */
         speakers: array(string()),
         /** Absent when no source names the venue */
