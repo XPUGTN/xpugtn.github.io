@@ -18,8 +18,7 @@
     "allEvents": "Tutti gli eventi",
     "hosts": {
       "title": "Chi ci ospita",
-      "description": "Aziende e spazi che hanno aperto le loro porte agli eventi di XPUG Trento.",
-      "eventCount": "{count} evento | {count} eventi"
+      "description": "Aziende e spazi che hanno aperto le loro porte agli eventi di XPUG Trento."
     },
     "community": {
       "title": "Unisciti alla community",

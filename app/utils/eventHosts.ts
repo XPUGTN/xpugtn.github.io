@@ -41,3 +41,34 @@ export function groupEventHosts(events: HostedEvent[]): EventHost[] {
     return second.latestDate.localeCompare(first.latestDate)
   })
 }
+
+interface HostDetails {
+  name: string
+  logo?: string | null
+  url?: string | null
+  label?: string | null
+}
+
+export interface HostWithDetails {
+  name: string
+  /** The caption under the logo: the YAML `label`, else the name */
+  label: string
+  logo?: string
+  url?: string
+}
+
+/** Adds the logo and link of the hosts collection, matched by name, keeping the order */
+export function joinHostDetails(
+  hosts: EventHost[],
+  details: HostDetails[]
+): HostWithDetails[] {
+  return hosts.map((host) => {
+    const match = details.find(entry => entry.name.trim() === host.name)
+    return {
+      name: host.name,
+      label: match?.label?.trim() || host.name,
+      logo: match?.logo || undefined,
+      url: match?.url || undefined
+    }
+  })
+}
