@@ -13,9 +13,11 @@ if (!event.value) {
   })
 }
 
+const site = useSiteConfig()
 useSeoMeta({
   title: () => event.value?.title,
-  description: () => event.value?.description
+  description: () => event.value?.description,
+  ogImage: () => shareImageUrl(event.value?.cover, site.url)
 })
 </script>
 
