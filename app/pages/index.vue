@@ -17,7 +17,7 @@ const { data: events } = await useAsyncData('latest-events', () => {
   <div>
     <!-- Always dark: the mountains need a dark ground, in light mode too -->
     <UPageHero
-      class="dark bg-default text-default"
+      class="dark bg-hero text-default"
       :ui="{
         // text-muted on the dark ground stays under the 4.5:1 AA contrast
         description: 'text-toned'
