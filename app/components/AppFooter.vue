@@ -10,11 +10,11 @@ const currentYear = new Date().getFullYear()
       root: 'bg-footer text-footer-text',
       // UFooter always renders an empty container that would add extra height
       container: 'hidden lg:hidden',
-      top: 'pt-9 pb-6 lg:pt-16 lg:pb-7'
+      top: 'pt-6 pb-6 lg:pt-8 lg:pb-7'
     }"
   >
     <template #top>
-      <UContainer class="flex flex-col gap-6 lg:gap-12">
+      <UContainer class="flex flex-col gap-6 lg:gap-8">
         <div class="grid gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
           <div class="flex flex-col gap-3.5">
             <img

@@ -69,7 +69,7 @@ function clearFilters() {
         <section
           v-for="group in years"
           :key="group.year"
-          class="flex flex-col gap-6"
+          class="flex flex-col gap-4"
         >
           <h2 class="text-2xl font-semibold">
             {{ group.year }}

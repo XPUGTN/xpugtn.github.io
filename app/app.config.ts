@@ -5,6 +5,25 @@ export default defineAppConfig({
       secondary: 'sunset',
       neutral: 'abyss'
     },
+    // A compact rhythm: Nuxt UI's page spacing is made for long marketing pages
+    pageHero: {
+      slots: {
+        container: 'pt-16 sm:pt-20 lg:pt-24 pb-10 sm:pb-12 lg:pb-16 gap-10 sm:gap-y-12'
+      }
+    },
+    pageSection: {
+      slots: {
+        container: 'py-10 sm:py-12 lg:py-16 gap-6 sm:gap-10'
+      }
+    },
+    pageHeader: {
+      slots: {
+        root: 'py-6'
+      }
+    },
+    pageBody: {
+      base: 'mt-6 pb-16 space-y-8'
+    },
     // The event cards: teal on the white page, a tighter body for four per row
     blogPost: {
       variants: {
