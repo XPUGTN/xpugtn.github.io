@@ -7,4 +7,4 @@ Loose observations and open questions.
 - Speaker photos: the organizers have them; add each as `public/images/speakers/<slug>.jpg` and set `photo` in the speaker's YAML.
 - 13 speakers have no bio.
 - The three events without a cover (Trunk Based Development, Artifacts evolution, From Code to Cloud) show the logo.
-- Footer links are now `UButton variant="link"`: check in the browser that they look as before (size, color, hover underline).
+- The format tabs are named through a `role="group"` container, because UTabs does not forward attributes to the `tablist`: check it on the live site after the next deploy.
