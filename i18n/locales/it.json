@@ -86,7 +86,7 @@
     "validation": {
       "required": "Campo obbligatorio",
       "email": "Inserisci un indirizzo email valido",
-      "abstractTooShort": "Racconta un po' di più: servono almeno 50 caratteri"
+      "abstractTooShort": "Racconta un po' di più: servono almeno {count} caratteri"
     },
     "submit": "Scrivi l'email della proposta",
     "opened": {
