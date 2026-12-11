@@ -28,6 +28,7 @@ The footer is a dark band in both color modes, ported from RisuoLab: it uses the
 - **Content schema first.** A new event or speaker field goes in `content.config.ts` (Valibot), then in the UI. Fields stay optional unless every event has them.
 - **Speaker slug** is the file name in `content/speakers/` without extension. Events reference it in `speakers`; use `speakerSlug` from `app/utils/speakers.ts`.
 - **Pure logic in `app/utils/`**, imported explicitly (`import { ICONS } from '~/utils/icons'`) so Vitest can load it without auto-imports. Unit-test it.
+- **Contrast 4.5:1 (Lighthouse).** `main.css` overrides `--ui-text-muted` and, in light mode, `--ui-primary` and `--ui-secondary`, because Nuxt UI's defaults fall short on this palette. Use those semantic colors, not a raw `text-teal-500`, and check a new text color in both modes.
 - **The hero is always dark** (`dark` class on `UPageHero`, ground `--color-hero`). Do not make it follow the color mode.
 - **Theme switch and view transitions.** `useThemeTransition` sets `data-theme-transition` on `<html>` while the circle runs; `main.css` scopes its rules to that attribute so card-to-page cover transitions keep working. Do not drop the attribute.
 - **Static output.** No server routes, no `useFetch` to own endpoints, no secrets. Anything needing a server is a decision for `PROGRESS.md`.
