@@ -48,10 +48,42 @@
       "linkedin": "LinkedIn",
       "github": "GitHub",
       "website": "Sito web"
+    }
+  },
+  "talkProposal": {
+    "title": "Proponi un talk",
+    "description": "Hai un'esperienza da raccontare o un argomento da far provare agli altri? Proponi un talk o un coding dojo.",
+    "points": {
+      "idea": "Basta un'idea: il titolo e un abstract di poche righe",
+      "firstTime": "Va benissimo anche se non hai mai parlato in pubblico",
+      "help": "Ti aiutiamo noi a preparare il talk e a sceglierne la data"
     },
-    "callToAction": {
-      "title": "Vuoi parlare anche tu?",
-      "description": "Hai un'esperienza da raccontare o un argomento da proporre? Scrivici sul gruppo Telegram."
+    "telegramPrompt": "Preferisci parlarne prima?",
+    "telegramButton": "Scrivici su Telegram",
+    "fields": {
+      "name": "Nome e cognome",
+      "email": "Email",
+      "title": "Titolo",
+      "format": "Formato",
+      "abstract": "Abstract",
+      "bio": "Breve bio",
+      "notes": "Note"
+    },
+    "hints": {
+      "abstract": "Almeno {count} caratteri",
+      "optional": "Facoltativo"
+    },
+    "validation": {
+      "required": "Campo obbligatorio",
+      "email": "Inserisci un indirizzo email valido",
+      "abstractTooShort": "Racconta un po' di più: servono almeno 50 caratteri"
+    },
+    "submit": "Scrivi l'email della proposta",
+    "opened": {
+      "title": "Controlla la tua email",
+      "description": "Abbiamo aperto il tuo programma di posta con la proposta già scritta: rileggila e inviala.",
+      "reopen": "Riapri l'email",
+      "edit": "Modifica la proposta"
     }
   },
   "footer": {
