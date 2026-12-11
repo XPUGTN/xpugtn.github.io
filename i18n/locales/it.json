@@ -50,6 +50,10 @@
       "website": "Sito web"
     }
   },
+  "colorMode": {
+    "switchToLight": "Passa al tema chiaro",
+    "switchToDark": "Passa al tema scuro"
+  },
   "talkProposal": {
     "title": "Proponi un talk",
     "description": "Hai un'esperienza da raccontare o un argomento da far provare agli altri? Proponi un talk o un coding dojo.",
