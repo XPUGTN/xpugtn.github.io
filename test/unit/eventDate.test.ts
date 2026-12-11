@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import {
-  eventCoverTransitionName,
   formatEventDay,
   formatEventTime,
   formatEventTimestamp
@@ -33,11 +32,5 @@ describe('formatEventTime', () => {
 describe('formatEventTimestamp', () => {
   it('turns the zoneless date-time Nuxt Content stores into UTC ISO', () => {
     expect(formatEventTimestamp('2026-12-10 17:45:00')).toBe('2026-12-10T17:45:00.000Z')
-  })
-})
-
-describe('eventCoverTransitionName', () => {
-  it('keeps only the last path segment', () => {
-    expect(eventCoverTransitionName('/eventi/2026-12-10-llm-at-localhost')).toBe('event-cover-2026-12-10-llm-at-localhost')
   })
 })

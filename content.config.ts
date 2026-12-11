@@ -30,16 +30,18 @@ export default defineContentConfig({
         format: picklist(['talk', 'coding-dojo']),
         /** File names of the speakers collection, without extension */
         speakers: array(string()),
-        location: object({
+        /** Absent when no source names the venue */
+        location: optional(object({
           name: optional(string()),
-          address: string()
-        }),
-        luma: object({
+          address: optional(string())
+        })),
+        /** Absent before autumn 2025, when events were not on Luma yet */
+        luma: optional(object({
           url: pipe(string(), url()),
           eventId: string()
-        }),
-        /** Path under public/ */
-        cover: string()
+        })),
+        /** Path under public/; absent when no graphic was made */
+        cover: optional(string())
       })
     }),
     speakers: defineCollection({

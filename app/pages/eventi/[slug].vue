@@ -54,20 +54,26 @@ useSeoMeta({
               />
               {{ formatEventDay(event.date) }}, {{ formatEventTime(event.date) }}
             </li>
-            <li class="flex items-center gap-2">
+            <li
+              v-if="event.location"
+              class="flex items-center gap-2"
+            >
               <UIcon
                 :name="ICONS.location"
                 aria-hidden="true"
               />
               <span>
                 <strong v-if="event.location.name">{{ event.location.name }}</strong>
-                {{ event.location.address }}
+                <template v-if="event.location.address">{{ event.location.address }}</template>
               </span>
             </li>
           </ul>
         </template>
 
-        <template #links>
+        <template
+          v-if="event.luma"
+          #links
+        >
           <UButton
             :to="event.luma.url"
             target="_blank"
@@ -86,10 +92,13 @@ useSeoMeta({
 
           <aside class="flex flex-col gap-6">
             <img
-              :src="event.cover"
+              :src="eventCover(event.cover)"
               :alt="event.title"
               :style="{ viewTransitionName: eventCoverTransitionName(event.path) }"
-              class="aspect-square w-full rounded-lg object-cover [view-transition-class:event-cover]"
+              :class="[
+                'aspect-square w-full rounded-lg object-cover [view-transition-class:event-cover]',
+                hasFallbackCover(event.cover) && FALLBACK_COVER_CLASS
+              ]"
             >
 
             <section
