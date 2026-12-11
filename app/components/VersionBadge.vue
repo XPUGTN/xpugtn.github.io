@@ -19,16 +19,15 @@ const now = useNow({ interval: 60_000 })
 
 const updatedLabel = computed(() => {
   if (!gitCommitDate || !isMounted.value) return ''
-  const since = timeSince(gitCommitDate, now.value)
-  if (!since) return ''
-  if (since.unit === 'now') return t('versionBadge.updatedNow')
-  return t('versionBadge.updated', { time: formatRelativeUpdate(since, locale.value) })
+  const elapsed = formatElapsed(gitCommitDate, now.value, locale.value)
+  if (!elapsed) return ''
+  if (elapsed.isNow) return t('versionBadge.updatedNow')
+  return t('versionBadge.updated', { time: elapsed.text })
 })
 
 const updatedAtText = computed(() => {
   if (!gitCommitDate) return ''
-  return new Intl.DateTimeFormat(locale.value, { dateStyle: 'long', timeStyle: 'short' })
-    .format(new Date(gitCommitDate))
+  return formatUpdatedAt(gitCommitDate, locale.value)
 })
 </script>
 
