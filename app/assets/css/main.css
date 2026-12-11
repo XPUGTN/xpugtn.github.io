@@ -48,6 +48,13 @@
   --color-peak-red: #800000;
   --color-peak-coral: #E06845;
   --color-peak-snow: #FFF8EB;
+
+  /* The footer is deeper than the dark page and stays dark in light mode */
+  --color-footer: var(--color-abyss-950);
+  --color-footer-heading: var(--color-abyss-50);
+  --color-footer-text: var(--color-abyss-100);
+  --color-footer-muted: var(--color-abyss-300);
+  --color-footer-line: color-mix(in srgb, var(--color-abyss-100) 25%, transparent);
 }
 
 /* An event cover grows from its card into the detail page */
