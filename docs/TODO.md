@@ -30,3 +30,10 @@ Low severity:
 - `app/utils/cssColor.ts:22,29` needs `as unknown as` to build the tuple: return a real tuple.
 - `vitest.config.ts:18-25` lists the nonexistent `server/` in coverage: drop it.
 - `eslint.config.mjs` drifts from the `personal/nuxt-template` copy (trailing comma, position of the project block): align it at the next sync.
+
+### Unused code (same audit)
+
+- `app/utils/icons.ts:10,11,14,35`: `externalLink`, `chevronDown`, `menu` and `googleMaps` are never referenced (no dynamic `ICONS[...]` access); remove them. Nuxt Icon still bundles them because the literal name is in the file (45 icons, ~11 KB).
+- `package.json:35`: `@valibot/to-json-schema` is never imported (`content.config.ts` passes the Valibot schema directly): remove it and verify with a `generate`.
+- `vitest.config.ts:18-25`: the coverage glob includes the nonexistent `server/**/*.ts` (already listed above).
+- Left alone on purpose: the `formatElapsed`/`formatUpdatedAt`/`formatUpdatedDate` exports of `shared/utils/timeSince.ts` (shared with `nuxt-template`, and the duplication item above should consume them instead), `public/favicon.ico` (Nuxt SEO links it in the generated HTML), and the 27 `@theme` tokens fallow reports as unused (Nuxt UI reads them at runtime through `--ui-color-*`).
