@@ -1,0 +1,117 @@
+<script setup lang="ts">
+import {
+  createRenderer, isWinter
+} from '~/components/landing/mountains/renderer'
+import type {
+  Palette, Renderer
+} from '~/components/landing/mountains/renderer'
+import {
+  parseCssColor
+} from '~/utils/cssColor'
+import type {
+  ColorChannels
+} from '~/utils/cssColor'
+
+const {
+  logo
+} = defineProps<{
+  /** The element the mountains are traced behind (the hero logo) */
+  logo: HTMLElement | null
+}>()
+
+const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
+
+const isAvailable = ref(true)
+const isPainted = ref(false)
+
+let renderer: Renderer | undefined
+
+// Computed styles can be in a colour space the parser skips: let the browser convert them
+function convertWithCanvas(value: string): ColorChannels {
+  const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  if (!context) {
+    return [0, 0, 0]
+  }
+  context.fillStyle = value
+  context.fillRect(0, 0, 1, 1)
+  const pixel = context.getImageData(0, 0, 1, 1).data
+  return [pixel[0]! / 255, pixel[1]! / 255, pixel[2]! / 255]
+}
+
+// Read on the hero, which is always dark: its Nuxt UI variables are the dark ones in both modes
+function readColor(hero: HTMLElement, name: string): ColorChannels {
+  const value = getComputedStyle(hero).getPropertyValue(name)
+  return parseCssColor(value) ?? convertWithCanvas(value)
+}
+
+function readPalette(hero: HTMLElement): Palette {
+  return {
+    ground: readColor(hero, '--ui-bg'),
+    mint: readColor(hero, '--color-teal-400'),
+    mintPale: readColor(hero, '--color-teal-200'),
+    snow: readColor(hero, '--color-peak-snow'),
+    glint: readColor(hero, '--color-peak-orange'),
+    ink: readColor(hero, '--color-teal-700')
+  }
+}
+
+function stop() {
+  renderer?.dispose()
+  renderer = undefined
+}
+
+function start(element: HTMLCanvasElement, logoElement: HTMLElement) {
+  const hero = element.parentElement
+  if (renderer || !hero || !window.WebGL2RenderingContext) {
+    isAvailable.value = !!window.WebGL2RenderingContext
+    return
+  }
+  renderer = createRenderer(
+    element,
+    logoElement,
+    logoElement,
+    hero,
+    readPalette(hero),
+    // The hero is dark in both color modes
+    false
+  )
+  renderer.setWinter(isWinter())
+  renderer.onFirstFrame = () => {
+    isPainted.value = true
+  }
+  renderer.onLost = () => {
+    isAvailable.value = false
+  }
+  // No WebGL2 or a software rasteriser: render nothing, the hero still works
+  renderer.ready.catch(() => {
+    isAvailable.value = false
+  })
+}
+
+watch(
+  [canvas, () => logo],
+  ([element, logoElement]) => {
+    if (element && logoElement) {
+      start(element, logoElement)
+    }
+  },
+  { immediate: true, flush: 'post' }
+)
+
+useIntersectionObserver(canvas, ([entry]) => {
+  renderer?.setPaused(!entry?.isIntersecting)
+})
+
+onBeforeUnmount(stop)
+</script>
+
+<template>
+  <canvas
+    v-if="isAvailable"
+    ref="canvas"
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 -z-10 size-full transition-opacity duration-500
+      mask-b-from-40% mask-b-to-60%"
+    :class="isPainted ? 'opacity-100' : 'opacity-0'"
+  />
+</template>
