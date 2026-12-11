@@ -15,12 +15,16 @@ const { data: events } = await useAsyncData('latest-events', () => {
 
 <template>
   <div>
-    <!-- Always dark: the mountains need a dark ground, in light mode too -->
+    <!-- Always dark, the mountains need a dark ground; as tall as the screen, like the Nuxt
+      loading screen they come from -->
     <UPageHero
-      class="dark bg-hero text-default"
+      class="dark flex min-h-[calc(100svh-var(--ui-header-height))] flex-col justify-center bg-hero
+        text-default"
       :ui="{
+        // The shadow keeps the text readable over the particles
+        title: 'text-shadow-lg text-shadow-hero',
         // text-muted on the dark ground stays under the 4.5:1 AA contrast
-        description: 'text-toned'
+        description: 'text-toned text-shadow-lg text-shadow-hero'
       }"
       :title="t('home.title')"
       :description="t('home.description')"

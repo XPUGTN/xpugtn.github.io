@@ -106,12 +106,14 @@ onBeforeUnmount(stop)
 </script>
 
 <template>
+  <!-- The hero is as tall as the screen, so the canvas keeps the screen's proportions: the shader
+    sizes the peaks as a fraction of the canvas height -->
   <canvas
     v-if="isAvailable"
     ref="canvas"
     aria-hidden="true"
     class="pointer-events-none absolute inset-0 -z-10 size-full transition-opacity duration-500
-      mask-b-from-40% mask-b-to-60%"
+      mask-b-from-80%"
     :class="isPainted ? 'opacity-100' : 'opacity-0'"
   />
 </template>
