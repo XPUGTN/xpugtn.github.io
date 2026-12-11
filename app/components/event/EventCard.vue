@@ -26,7 +26,7 @@ const isUpcoming = computed(() => isMounted.value && isUpcomingEvent(event.date,
     :date="formatEventTimestamp(event.date)"
     :image="{
       src: eventCover(event.cover),
-      alt: event.title,
+      alt: '',
       style: { viewTransitionName: eventCoverTransitionName(event.path) },
       class: '[view-transition-class:event-cover]'
     }"

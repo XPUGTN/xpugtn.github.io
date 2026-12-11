@@ -81,6 +81,7 @@ function onSubmit(event: FormSubmitEvent<TalkProposal>) {
         v-model="state.format"
         :items="formatItems"
         :content="false"
+        :aria-label="t('talkProposal.fields.format')"
         size="sm"
       />
     </UFormField>
