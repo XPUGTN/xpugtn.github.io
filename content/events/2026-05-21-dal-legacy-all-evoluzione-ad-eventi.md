@@ -1,5 +1,5 @@
 ---
-title: Dal legacy all'Evoluzione ad Eventi - Il Fico Strangolatore, la Teoria del Tardigrado e l'AI
+title: Dal legacy all'Evoluzione ad Eventi - Il Fico Strangolatore, la Teoria del Tardigrado e l'IA
 date: 2026-05-21T16:45:00.000Z
 endDate: 2026-05-21T19:00:00.000Z
 format: talk

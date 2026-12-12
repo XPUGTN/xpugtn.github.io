@@ -1,5 +1,5 @@
 ---
-title: Rethink UX - Come cambia il design nell’era dell’IA
+title: Rethinking UX - Come cambia il design nell’era dell’IA
 date: 2026-07-16T16:45:00.000Z
 endDate: 2026-07-16T19:15:00.000Z
 format: talk

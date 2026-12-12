@@ -25,6 +25,7 @@ The footer is a dark band in both color modes, ported from RisuoLab: it uses the
 - **Every string through `t()`.** The site is Italian only, but copy lives in `i18n/locales/it.json`, with `const { t } = useI18n()` in the component. Run `pnpm check:i18n`. Event and speaker text is content, not UI copy.
 - **Icons through `ICONS`** (`app/utils/icons.ts`), never a raw `i-lucide-...` string in a component. The Luma star is the custom `brand` collection (`ICONS.luma`).
 - **Colors only as tokens** in the `@theme` block of `app/assets/css/main.css`. Hex appears only in token definitions.
+- **The event graphic wins.** When an event's title, venue or speaker role differs between its graphic and the content, follow the graphic. File names, and so URLs, stay as they are.
 - **Content schema first.** A new event or speaker field goes in `content.config.ts` (Valibot), then in the UI. Fields stay optional unless every event has them.
 - **Speaker slug** is the file name in `content/speakers/` without extension. Events reference it in `speakers`; use `speakerSlug` from `app/utils/speakers.ts`.
 - **Pure logic in `app/utils/`**, imported explicitly (`import { ICONS } from '~/utils/icons'`) so Vitest can load it without auto-imports. Unit-test it.
