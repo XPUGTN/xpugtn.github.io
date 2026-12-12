@@ -11,7 +11,7 @@ location:
 luma:
   url: https://luma.com/jbu6eyt8
   eventId: evt-vZJUaiVFTqvtQlk
-cover: /images/events/2026-04-17-riflessioni-di-un-dev-sulla-teoria-del-carico-cognitivo.png
+cover: /images/events/2026-04-17-riflessioni-di-un-dev-sulla-teoria-del-carico-cognitivo.webp
 ---
 
 Nel mondo dello sviluppo software, imparare continuamente è una necessità. Ogni giorno siamo immersi in nuovi linguaggi, framework, metodologie e strumenti. Ma questa crescita costante ha un prezzo: il carico cognitivo.

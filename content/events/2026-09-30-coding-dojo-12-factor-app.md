@@ -10,7 +10,7 @@ location:
 luma:
   url: https://luma.com/mng6wf99
   eventId: evt-uiV8qAvjd2XxsBF
-cover: /images/events/2026-09-30-coding-dojo-12-factor-app.png
+cover: /images/events/2026-09-30-coding-dojo-12-factor-app.webp
 ---
 
 Dopo la pausa estiva, si riparte nel modo che ci piace di più: **mani sulle tastiere e codice da scrivere!** 🚀

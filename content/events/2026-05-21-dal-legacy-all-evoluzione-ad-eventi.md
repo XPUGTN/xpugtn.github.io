@@ -11,7 +11,7 @@ location:
 luma:
   url: https://luma.com/km5urflp
   eventId: evt-hvo9T1lAalv6p67
-cover: /images/events/2026-05-21-dal-legacy-all-evoluzione-ad-eventi.png
+cover: /images/events/2026-05-21-dal-legacy-all-evoluzione-ad-eventi.webp
 ---
 
 Esiste un monolite che ha più di 20 anni e un cliente che vuole che sopravviva con una sola regola ferrea: non si ferma nulla.
