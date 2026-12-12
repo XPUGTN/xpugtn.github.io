@@ -20,6 +20,11 @@ The full trail is in `CHANGELOG.md`.
 
 ## Decisions
 
+### One venue name: Spazio Contentissimo (2026-12-13)
+
+- **Decision:** Spazio Giovani and Spazio Contentissimo are the same host; the site uses only "Spazio Contentissimo". Event addresses are unchanged.
+- **Why:** two names listed one host twice. This overrides "the event graphic wins": the covers of 2026-09-30 and 2026-10-21 still say "Spazio Giovani".
+
 ### Started from `project-template` (2026-12-11)
 
 Lint, commit hook, CI, i18n check and docs layout come from the template. Bilingual routing, the language switch, Circle Flags and the Cloudflare deploy were removed.
