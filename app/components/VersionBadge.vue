@@ -37,7 +37,7 @@ const updatedAtText = computed(() => {
     class="font-mono"
   >
     <template v-if="gitCommitCount">
-      <span>v{{ gitCommitCount }}</span>
+      <span>build {{ gitCommitCount }}</span>
       <span> • </span>
     </template>
     <VersionBadgeUpdate
