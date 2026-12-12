@@ -27,6 +27,7 @@ const hosts = computed(() => {
 <template>
   <UPageSection
     v-if="hosts.length"
+    class="bg-band"
     :title="t('home.hosts.title')"
     :description="t('home.hosts.description')"
   >

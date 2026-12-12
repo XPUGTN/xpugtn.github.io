@@ -5,6 +5,7 @@ const { t } = useI18n()
 <template>
   <!-- Placeholder data until the January 2027 talk is announced -->
   <UPageSection
+    class="bg-band"
     orientation="horizontal"
     :headline="t('home.nextTalk.headline')"
     :title="t('home.nextTalk.title')"

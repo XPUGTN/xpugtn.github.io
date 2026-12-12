@@ -47,3 +47,7 @@ A radial gradient (`.hero-halo`) of `--color-hero` over the text area dims the p
 - Drawing is capped at 30 fps and paused when the canvas leaves the viewport.
 - Without WebGL2, on a software rasteriser, or after a lost context, the canvas is removed and the hero shows only its text.
 - Clicking the logo sends shockwaves through the particles; the pointer stirs them.
+
+## Section grounds
+
+Every other section below the hero sits on `bg-band` (`--color-band` in `main.css`, a token per color mode): next talk and hosts. Latest events stays on the page ground, so its teal cards stand out.
