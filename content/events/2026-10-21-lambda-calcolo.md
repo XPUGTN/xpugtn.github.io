@@ -6,7 +6,7 @@ format: talk
 speakers:
   - emanuele-del-bono
 location:
-  name: Spazio Giovani
+  name: Spazio Contentissimo
   address: Via Piave, 7, 38122 Trento TN
 luma:
   url: https://luma.com/g7vbmn9p

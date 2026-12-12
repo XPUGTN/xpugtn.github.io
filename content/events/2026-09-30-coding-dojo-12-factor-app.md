@@ -5,7 +5,7 @@ endDate: 2026-09-30T19:00:00.000Z
 format: coding-dojo
 speakers: []
 location:
-  name: Spazio Giovani
+  name: Spazio Contentissimo
   address: Via Santa Croce, 67, 38122 Trento TN
 luma:
   url: https://luma.com/mng6wf99
