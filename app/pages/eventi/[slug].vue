@@ -67,9 +67,9 @@ if (structuredData) {
               :alt="event.title"
               :style="{ viewTransitionName: eventCoverTransitionName(event.path) }"
               :class="[
-                'aspect-video w-full max-w-sm rounded-lg lg:max-w-none object-cover',
+                'aspect-video w-full max-w-sm rounded-lg lg:max-w-none',
                 '[view-transition-class:event-cover]',
-                hasFallbackCover(event.cover) && FALLBACK_COVER_CLASS
+                hasFallbackCover(event.cover) ? FALLBACK_COVER_CLASS : 'object-cover'
               ]"
             >
 
