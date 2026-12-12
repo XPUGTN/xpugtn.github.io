@@ -9,6 +9,7 @@ useSeoMeta({ title: () => t('meta.homeTitle') })
 <template>
   <div>
     <LandingHero />
+    <LandingNextTalk />
     <LandingLatestEvents />
     <LandingHosts />
     <LandingCommunity />

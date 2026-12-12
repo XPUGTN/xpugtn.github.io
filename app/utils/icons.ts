@@ -15,6 +15,7 @@ export const ICONS = {
   lightMode: 'i-lucide-sun',
   darkMode: 'i-lucide-moon',
   calendar: 'i-lucide-calendar',
+  image: 'i-lucide-image',
   location: 'i-lucide-map-pin',
   speakers: 'i-lucide-mic-vocal',
   website: 'i-lucide-globe',

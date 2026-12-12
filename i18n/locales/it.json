@@ -14,6 +14,16 @@
   "home": {
     "title": "eXtreme Programming User Group Trento",
     "description": "Un appuntamento fisso dedicato allo sviluppo software, alle metodologie agili e alle pratiche tecniche di eXtreme Programming: testing, code review, TDD, clean code e molto altro, attraverso talk, confronti e coding dojo.",
+    "nextTalk": {
+      "headline": "Prossimo talk",
+      "title": "Titolo da annunciare",
+      "date": "Gennaio 2027",
+      "location": "Sede da annunciare",
+      "description": "Stiamo preparando il programma: a breve tutti i dettagli.",
+      "speaker": "Speaker da annunciare",
+      "speakerRole": "Ruolo e azienda",
+      "poster": "Locandina in arrivo"
+    },
     "latestEvents": "Ultimi eventi",
     "latestEventsDescription": "Talk e coding dojo per imparare insieme, che tu scriva codice da dieci anni o da ieri.",
     "allEvents": "Tutti gli eventi",
