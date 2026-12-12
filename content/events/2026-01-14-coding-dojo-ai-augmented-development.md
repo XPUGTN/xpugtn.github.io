@@ -10,7 +10,7 @@ location:
 luma:
   url: https://luma.com/ltasj2q9
   eventId: evt-eD3JRKPKpNSUmyR
-cover: /images/events/2026-01-14-coding-dojo-ai-augmented-development.png
+cover: /images/events/2026-01-14-coding-dojo-ai-augmented-development.webp
 ---
 
 Iniziamo il nuovo anno con le mani sulle tastiere: un coding dojo.

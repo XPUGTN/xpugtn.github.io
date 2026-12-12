@@ -11,7 +11,7 @@ location:
 luma:
   url: https://luma.com/g7vbmn9p
   eventId: evt-Fpbhb3KEe8CbHAN
-cover: /images/events/2026-10-21-lambda-calcolo.png
+cover: /images/events/2026-10-21-lambda-calcolo.webp
 ---
 
 I nostri linguaggi di programmazione sono farciti di costrutti, keyword, operatori e syntactic sugar. Siamo sicuri che siano indispensabili? Se iniziamo a togliere ciò che non è strettamente necessario possiamo comunque ottenere un linguaggio completo?

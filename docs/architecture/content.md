@@ -43,7 +43,7 @@ Nuxt Content stores a date-time in UTC without a zone (`2026-12-10 17:45:00`). `
 
 ## Covers
 
-`eventCover` returns the cover or `/logo.svg`. Nuxt Content stores a missing optional field as `null`, so the function takes `string | null | undefined`. The logo fallback is shown whole (`object-contain p-4`, `FALLBACK_COVER_CLASS`). `eventCoverTransitionName` builds the view transition name shared by the card and the detail page. Covers are square (`aspect-square`, `object-cover`).
+`eventCover` returns the cover or `/logo.svg`. Nuxt Content stores a missing optional field as `null`, so the function takes `string | null | undefined`. The logo fallback is shown whole (`object-contain p-4`, `FALLBACK_COVER_CLASS`). `eventCoverTransitionName` builds the view transition name shared by the card and the detail page. Covers are 16:9 (`aspect-video`, `object-cover`).
 
 ## Calendar and maps
 

@@ -11,7 +11,7 @@ location:
 luma:
   url: https://luma.com/z5u9xjt0
   eventId: evt-4ST17JcUYTyBaen
-cover: /images/events/2026-07-16-rethink-ux.png
+cover: /images/events/2026-07-16-rethink-ux.webp
 ---
 
 Nell’era in cui si costruisce sempre di più e sempre più velocemente, come facciamo a costruire cose che servono davvero alle persone?
