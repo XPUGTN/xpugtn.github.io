@@ -5,12 +5,24 @@ import {
 } from 'vitest'
 import {
   groupEventsBySpeaker,
+  sortSpeakersBySlugs,
   speakerSlug
 } from '~/utils/speakers'
 
 describe('speakerSlug', () => {
   it('drops the speakers folder', () => {
     expect(speakerSlug('speakers/gianni-bombelli')).toBe('gianni-bombelli')
+  })
+})
+
+describe('sortSpeakersBySlugs', () => {
+  it('follows the order of the slugs', () => {
+    const speakers = [
+      { stem: 'speakers/ada' },
+      { stem: 'speakers/bob' }
+    ]
+    const sorted = sortSpeakersBySlugs(speakers, ['bob', 'ada'])
+    expect(sorted.map(speaker => speaker.stem)).toEqual(['speakers/bob', 'speakers/ada'])
   })
 })
 

@@ -13,18 +13,20 @@ const { data: speakers } = await useAsyncData(`${event.path}-speakers`, () => {
     ? queryCollection('speakers').where('stem', 'IN', stems).all()
     : Promise.resolve([])
 })
+
+const sortedSpeakers = computed(() => sortSpeakersBySlugs(speakers.value ?? [], event.speakers))
 </script>
 
 <template>
   <section
-    v-if="speakers?.length"
+    v-if="sortedSpeakers.length"
     class="flex flex-col gap-4"
   >
     <h2 class="text-lg font-semibold">
       {{ t('event.speakers') }}
     </h2>
     <div
-      v-for="speaker in speakers"
+      v-for="speaker in sortedSpeakers"
       :key="speaker.stem"
       class="flex flex-col gap-2"
     >

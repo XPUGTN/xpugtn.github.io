@@ -77,7 +77,7 @@ The description, in Markdown.
 | `date` | yes | Start, ISO timestamp **in UTC** (`Z` at the end). 18:45 in Trento in winter is `17:45Z` |
 | `endDate` | no | Same format. Without it, calendars get a two-hour event |
 | `format` | yes | `talk` or `coding-dojo` |
-| `speakers` | yes | File names of `content/speakers/` without extension. Use `[]` when unknown |
+| `speakers` | yes | File names of `content/speakers/` without extension, one or more, shown in this order. Use `[]` when unknown |
 | `location.name`, `location.address` | no | Both optional. The address builds the Google Maps link and the calendar location |
 | `luma.url`, `luma.eventId` | no | The Luma page (shown as the register button) and its `evt-...` id. Absent before autumn 2025 |
 | `recap.slides`, `recap.recording`, `recap.photos` | no | Links to the materials, added after the event |

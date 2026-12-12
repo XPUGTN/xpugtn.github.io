@@ -35,7 +35,7 @@ The three Nuxt Content collections, their fields, and the rules around dates, co
 
 ## Speaker slug
 
-The slug is the speaker file name without extension. `stem` is `speakers/<slug>`; `speakerSlug` (`app/utils/speakers.ts`) strips the folder. Events list slugs in `speakers`, `EventSpeakers` queries `stem IN speakers/<slug>`, and the speaker card has `id="<slug>"` so `/speaker#<slug>` scrolls to it. `groupEventsBySpeaker` returns each speaker's events, oldest first.
+The slug is the speaker file name without extension. `stem` is `speakers/<slug>`; `speakerSlug` (`app/utils/speakers.ts`) strips the folder. Events list slugs in `speakers`, `EventSpeakers` queries `stem IN speakers/<slug>` and shows them in the frontmatter order (`sortSpeakersBySlugs`), and the speaker card has `id="<slug>"` so `/speaker#<slug>` scrolls to it. `groupEventsBySpeaker` returns each speaker's events, oldest first.
 
 ## Dates
 
