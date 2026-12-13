@@ -1,4 +1,3 @@
-// @shared timeSince v1 (keep the copies identical: change it in the template first, bump the number)
 export type TimeSinceUnit = 'now' | 'minutes' | 'hours' | 'days' | 'months' | 'years'
 
 export interface TimeSince {

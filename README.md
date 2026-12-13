@@ -160,7 +160,7 @@ content.config.ts        collections and schemas
 i18n/locales/it.json     every UI string
 public/images/           events/ covers, hosts/ logos, speakers/ photos
 shared/                  talkProposal schema, event formats, timeSince
-scripts/                 check-i18n-keys.mjs, shared-status.mjs
+scripts/                 check-i18n-keys.mjs
 test/unit/               Vitest unit tests
 docs/                    project documentation (see below)
 .githooks/commit-msg     commit message format
@@ -181,7 +181,6 @@ docs/                    project documentation (see below)
 | `pnpm test` / `pnpm test:watch` | Vitest, once or in watch mode |
 | `pnpm test:coverage` | Vitest with v8 coverage over `app/`, `server/` and `shared/` |
 | `pnpm check:i18n` | Translation keys used in code exist in `it.json` |
-| `pnpm shared:status` | Compares the `@shared` files of every project under `Coding/` with the copies here |
 | `pnpm fallow:dead-code` | Unused files, exports and dependencies |
 | `pnpm fallow:dupes` | Duplicated code |
 | `pnpm fallow:health` | Complexity score, hotspots and refactoring targets |
@@ -266,32 +265,10 @@ A repository admin sets *Settings, Pages, Build and deployment, Source* to **Git
 | `CHANGELOG.md` | Raw commit trail, newest first |
 | `BACKLOG.md` | Committed, ranked work (P1-P3, effort) |
 | `TODO.md` | Loose observations and open questions |
-| `architecture/` | One doc per concern: content, landing, routes, talk proposals, deploy, testing, shared files |
+| `architecture/` | One doc per concern: content, landing, routes, talk proposals, deploy, testing |
 | `audits/` | Dated reports, named `YYYY-MM-DD-name.md` |
 
 `CLAUDE.md` at the root points agents to `docs/AGENTS.md`.
-
-## Shared files across projects
-
-Three files carry a version number in their header and are meant to stay identical across every project started from the same template:
-
-- `eslint.config.mjs` (the part above `// Project-specific blocks go below this line`)
-- `.githooks/commit-msg`
-- `scripts/check-i18n-keys.mjs`
-
-To change one: edit it in the template first, bump its version, record what changed in `docs/architecture/shared-files.md`, then copy it into each project. Projects only add their own blocks (generated-file ignores, project CSS classes, per-file overrides) below the marker line.
-
-App code shared the same way carries a machine-readable first line (after a project's own path comment, where it has one):
-
-```ts
-// @shared timeSince v1 (keep the copies identical: change it in the template first, bump the number)
-```
-
-| Piece | Files |
-|---|---|
-| `timeSince` | `shared/utils/timeSince.ts`, `test/unit/shared/timeSince.test.ts` (the test may sit elsewhere in a project, its content stays the same) |
-
-`pnpm shared:status` lists every marked file in the projects under `Coding/` as up to date, outdated or changed locally. `node scripts/shared-status.mjs --write <name> <project folder>` copies the canonical version over a project's marked copy, keeping its path comment; it refuses a locally changed copy unless `--force` is added. The first copy into a project is by hand. This is a stopgap before a Nuxt layer.
 
 ## Known limitations
 

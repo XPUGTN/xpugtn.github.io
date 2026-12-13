@@ -15,7 +15,6 @@ Where to find what in the XPUG Trento site docs, and what to read for each task.
 | `architecture/talk-proposals.md` | Proposal schema and the `mailto:` flow |
 | `architecture/deploy.md` | CI jobs and GitHub Pages |
 | `architecture/testing.md` | The unit tests and how they run |
-| `architecture/shared-files.md` | Versioned files shared with other projects |
 | `audits/` | Dated point-in-time reports (`YYYY-MM-DD-name.md`), none yet |
 
 ## Reading order
@@ -34,5 +33,4 @@ Where to find what in the XPUG Trento site docs, and what to read for each task.
 | Change the talk proposal form | `architecture/talk-proposals.md` |
 | Fix a failing deploy | `architecture/deploy.md` |
 | Add a test | `architecture/testing.md` |
-| Change a shared file | `architecture/shared-files.md` |
 | Pick the next piece of work | `BACKLOG.md`, then `TODO.md` |
