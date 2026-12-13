@@ -10,7 +10,7 @@ The home page and its hero, a full-screen dark band with particle mountains behi
 | `LandingLatestEvents.vue` | The four latest events, from the `events` collection |
 | `LandingHosts.vue` | The logos of the venues, see `content.md` |
 | `LandingCommunity.vue` | Cards linking to Telegram, Luma and the repository |
-| `MountainsBackground.client.vue` | Client-only canvas; reads the palette, starts and stops the renderer |
+| `LandingMountainsBackground.client.vue` | Client-only canvas; reads the palette, starts and stops the renderer |
 | `mountains/renderer.ts` | WebGL2 setup, frame loop, pointer and click effects, `isWinter()` |
 | `mountains/mountains.vert.glsl`, `mountains.frag.glsl` | The shaders |
 

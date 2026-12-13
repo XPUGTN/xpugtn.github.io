@@ -20,6 +20,7 @@ The footer is a dark band in both color modes: it uses the `--color-footer*` tok
 
 ## Project rules
 
+- **Component names** come from Nuxt's folders, with no project prefix. The file name is the whole component name, folder included (`event/EventCard.vue` is `<EventCard>`), so a search for the tag finds the file.
 - The repository is public: docs, comments and commit messages do not name other private projects, not even as the source of ported code.
 - **Content dates are UTC.** Nuxt Content stores a date-time as `2026-12-10 17:45:00`, in UTC without a zone. Never `new Date(event.date)`: use `parseEventTimestamp` and the other helpers in `app/utils/eventDate.ts`, which show the time in Europe/Rome. Frontmatter is written in UTC (`...T17:45:00.000Z`).
 - **A missing optional field is `null`.** Nuxt Content stores it as `null`, not `undefined`. Handle both, as `app/utils/eventCover.ts` does.
