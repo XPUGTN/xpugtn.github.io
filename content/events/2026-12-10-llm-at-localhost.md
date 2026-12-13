@@ -11,7 +11,7 @@ location:
 luma:
   url: https://luma.com/gn2crip4
   eventId: evt-3XR9LzvCcdIWztq
-cover: /images/events/2026-12-10-llm-at-localhost.png
+cover: /images/events/2026-12-10-llm-at-localhost.webp
 ---
 
 **Oltre i token al secondo: cosa serve per far lavorare davvero un LLM sul proprio laptop**
