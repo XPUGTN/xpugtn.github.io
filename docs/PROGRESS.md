@@ -20,6 +20,12 @@ The full trail is in `CHANGELOG.md`.
 
 ## Decisions
 
+### Hosts ordered by how often they hosted (2026-12-13)
+
+- **Decision:** "Chi ci ospita" lists the hosts by number of events hosted, ties broken by the most recent one (`groupEventHosts`, covered by `eventHosts.test.ts`). The order is computed from the events, never set by hand, and the count is not shown. On wide screens they sit five per row, the last row centred.
+- **Why:** whoever hosted the group most comes first, and a new event reorders the list with nothing to maintain.
+- **Rejected:** a single row with every logo (too narrow for the captions).
+
 ### One venue name: Spazio Contentissimo (2026-12-13)
 
 - **Decision:** Spazio Giovani and Spazio Contentissimo are the same host; the site uses only "Spazio Contentissimo". Event addresses are unchanged.
