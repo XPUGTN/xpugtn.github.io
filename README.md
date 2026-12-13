@@ -63,7 +63,7 @@ location:
 luma:
   url: https://luma.com/gn2crip4
   eventId: evt-3XR9LzvCcdIWztq
-cover: /images/events/2026-12-10-llm-at-localhost.png
+cover: /images/events/2026-12-10-llm-at-localhost.webp
 ---
 
 **Subtitle in bold**
@@ -85,7 +85,7 @@ The description, in Markdown.
 
 The Markdown body is the description shown on the event page.
 
-The cover goes in `public/images/events/`, named like the event file. It is shown square (`aspect-square`, cropped), so use a square image.
+The cover goes in `public/images/events/`, named like the event file. It is shown 16:9 (`aspect-video`, cropped), so use a 16:9 image, such as the event graphic.
 
 ### A speaker
 
