@@ -7,7 +7,7 @@ speakers:
 location:
   name: Zupit
   address: Via Torre Verde, 27, 38122 Trento TN
-cover: /images/events/2024-09-12-embrace-change-is-more-pervasive-than-you-think.png
+cover: /images/events/2024-09-12-embrace-change-is-more-pervasive-than-you-think.webp
 ---
 
 Adattarsi al cambiamento è un concetto ben radicato nelle metodologie Agile: iterazioni brevi, feedback loop stretto, pianificazione e raffinamento del backlog sono tutte pratiche che supportano questo approccio. Tuttavia, queste pratiche sono focalizzate a livello di progetto o di team, limitando involontariamente il concetto di “Embrace change” ai dipartimenti ICT.

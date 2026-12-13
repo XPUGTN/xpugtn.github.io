@@ -16,6 +16,7 @@ The footer is a dark band in both color modes: it uses the `--color-footer*` tok
 
 ## Project rules
 
+- **Images are WebP or SVG**, resized to what the page shows before the first commit: a replaced file stays in every clone. `og-default.png` is the exception, since not every link preview reads WebP.
 - **Component names** come from Nuxt's folders, with no project prefix. The file name is the whole component name, folder included (`event/EventCard.vue` is `<EventCard>`), so a search for the tag finds the file.
 - The repository is public: docs, comments and commit messages do not name other private projects, not even as the source of ported code.
 - **Content dates are UTC.** Nuxt Content stores a date-time as `2026-12-10 17:45:00`, in UTC without a zone. Never `new Date(event.date)`: use `parseEventTimestamp` and the other helpers in `app/utils/eventDate.ts`, which show the time in Europe/Rome. Frontmatter is written in UTC (`...T17:45:00.000Z`).

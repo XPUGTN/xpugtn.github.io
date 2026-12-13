@@ -6,7 +6,7 @@ speakers: []
 location:
   name: Zupit
   address: Via Torre Verde, 27, 38122 Trento TN
-cover: /images/events/2024-07-11-coding-dojo-game-of-life.png
+cover: /images/events/2024-07-11-coding-dojo-game-of-life.webp
 ---
 
 Kata: [Game of Life](https://codingdojo.org/kata/GameOfLife/)

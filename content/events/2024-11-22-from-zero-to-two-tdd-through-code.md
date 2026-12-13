@@ -7,7 +7,7 @@ speakers:
 location:
   name: SpazioDati
   address: Viale Olivetti, 13, Trento TN
-cover: /images/events/2024-11-22-from-zero-to-two-tdd-through-code.png
+cover: /images/events/2024-11-22-from-zero-to-two-tdd-through-code.webp
 ---
 
 Il TDD: tecnica fondamentale ed estremamente utile spiegata nella metodologia di eXtreme Programming.
