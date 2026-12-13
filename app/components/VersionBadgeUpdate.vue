@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// Copied from another project (app/components/VersionBadgeUpdate.vue)
 const {
   shortSha,
   updatedLabel,

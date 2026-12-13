@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { FooterColumn } from '@nuxt/ui'
 
-// Adapted from another project (app/components/AppFooter.vue); dark surface from another project (app/components/site/footer/the component)
 const { t } = useI18n()
 // Build year first so SSR and hydration match, the visitor's year after mount
 const currentYear = ref(new Date().getFullYear())

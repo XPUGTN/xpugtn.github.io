@@ -256,7 +256,7 @@ A repository admin sets *Settings, Pages, Build and deployment, Source* to **Git
 
 ## Documentation layout
 
-`docs/` follows the same taxonomy in every project:
+`docs/` follows the a fixed taxonomy:
 
 | File | Purpose |
 |---|---|
@@ -273,13 +273,13 @@ A repository admin sets *Settings, Pages, Build and deployment, Source* to **Git
 
 ## Shared files across projects
 
-Three files carry a version number in their header and are meant to stay identical across every project started from `project-template`:
+Three files carry a version number in their header and are meant to stay identical across every project started from the same template:
 
 - `eslint.config.mjs` (the part above `// Project-specific blocks go below this line`)
 - `.githooks/commit-msg`
 - `scripts/check-i18n-keys.mjs`
 
-To change one: edit it in `project-template` first, bump its version, record what changed in `docs/architecture/shared-files.md`, then copy it into each project. Projects only add their own blocks (generated-file ignores, project CSS classes, per-file overrides) below the marker line.
+To change one: edit it in the template first, bump its version, record what changed in `docs/architecture/shared-files.md`, then copy it into each project. Projects only add their own blocks (generated-file ignores, project CSS classes, per-file overrides) below the marker line.
 
 App code shared the same way carries a machine-readable first line (after a project's own path comment, where it has one):
 
@@ -305,4 +305,4 @@ App code shared the same way carries a machine-readable first line (after a proj
 
 ## License
 
-[MIT](./LICENSE). The app skeleton started from the official [Nuxt UI starter template](https://github.com/nuxt-ui-templates/starter), through `project-template`. The particle mountains are ported from the Nuxt loading screen (MIT, see `docs/architecture/landing.md`).
+[MIT](./LICENSE). The app skeleton started from the official [Nuxt UI starter template](https://github.com/nuxt-ui-templates/starter), through a project template. The particle mountains are ported from the Nuxt loading screen (MIT, see `docs/architecture/landing.md`).

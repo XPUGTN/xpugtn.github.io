@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
 
-// The phone menu, ported from another project's the component (as in another project): it does not
-// navigate by itself, it says where to go and the header closes it first. Plain anchors, so the
-// router has no click handler of its own that could go first.
+// The phone menu does not navigate by itself, it says where to go and the header closes it first.
+// Plain anchors, so the router has no click handler of its own that could go first.
 defineProps<{
   links: {
     label: string

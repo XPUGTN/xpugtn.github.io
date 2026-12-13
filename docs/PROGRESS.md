@@ -6,7 +6,7 @@ Curated history and architecture decisions of the XPUG Trento site.
 
 | Date | Milestone |
 |---|---|
-| 2026-12-11 | Started from `project-template` at 08e5d82; adapted to Italian only, GitHub Pages, latest packages |
+| 2026-12-11 | Started from a project template; adapted to Italian only, GitHub Pages, latest packages |
 | 2026-12-11 | Teal theme from the logo, dark by default; home, event pages, footer with version badge |
 | 2026-12-11 | Every event since January 2024 imported from Luma and the old posts (30 events, 21 speakers) |
 | 2026-12-11 | Archive grouped by year with search and format filter; add-to-calendar menu and Google Maps link |
@@ -31,7 +31,7 @@ The full trail is in `CHANGELOG.md`.
 - **Decision:** Spazio Giovani and Spazio Contentissimo are the same host; the site uses only "Spazio Contentissimo". Event addresses are unchanged.
 - **Why:** two names listed one host twice. This overrides "the event graphic wins": the covers of 2026-09-30 and 2026-10-21 still say "Spazio Giovani".
 
-### Started from `project-template` (2026-12-11)
+### Started from a project template (2026-12-11)
 
 Lint, commit hook, CI, i18n check and docs layout come from the template. Bilingual routing, the language switch, Circle Flags and the Cloudflare deploy were removed.
 
@@ -95,10 +95,10 @@ Lint, commit hook, CI, i18n check and docs layout come from the template. Biling
 - **Why:** URLs without a trailing slash, as the site links them.
 - **Verified:** on 2026-12-11 GitHub Pages serves `name.html` even with the `name/` folder of the payload next to it; `/eventi/` with the slash is a 404.
 
-### Card effects and theme switch ported from other projects
+### Card effects and theme switch
 
-- **Decision:** the cards lean and shine like the another project achievements (`usePointerLean`); the theme switch opens a circle from the click, as in another project (`useThemeTransition`). The circle is scoped with `data-theme-transition` on `<html>`, so the card-to-page cover transitions keep working.
-- **Why:** both are settled and proven; the data attribute avoids the two view transitions fighting.
+- **Decision:** the cards lean and shine (`usePointerLean`); the theme switch opens a circle from the click (`useThemeTransition`). The circle is scoped with `data-theme-transition` on `<html>`, so the card-to-page cover transitions keep working.
+- **Why:** both are proven solutions, reused as they were; the data attribute avoids the two view transitions fighting.
 
 ### TypeScript 6, latest packages
 

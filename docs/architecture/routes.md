@@ -22,7 +22,7 @@ The layout (`app/layouts/default.vue`) wraps every page: header, the talk propos
 | Speaker | `/speaker` |
 | Proponi un talk | `#proponi-un-talk`, on the current page; never shown as active |
 
-The logo links to `/`. On the right: a Telegram button and the color mode switch (`ColorModeSwitch`, with the circle of `useThemeTransition`). On small screens the same items go in `AppHeaderMobileMenu`, large rows in a slideover from the top (ported from another project); the menu closes before it navigates.
+The logo links to `/`. On the right: a Telegram button and the color mode switch (`ColorModeSwitch`, with the circle of `useThemeTransition`). On small screens the same items go in `AppHeaderMobileMenu`, large rows in a slideover from the top; the menu closes before it navigates.
 
 ## View transitions
 

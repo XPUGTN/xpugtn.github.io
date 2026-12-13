@@ -1,6 +1,6 @@
 import { execSync } from 'node:child_process'
 
-// Copied from another project (nuxt.config.ts): commit hash and date come from git at build time, "" without git
+// Commit hash and date come from git at build time, "" without git
 function gitLog(format: string): string {
   try {
     return execSync(`git log -1 --format=${format}`).toString().trim()

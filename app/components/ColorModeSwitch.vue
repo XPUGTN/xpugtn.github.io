@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The light and dark switch, with the circle of useThemeTransition (as in another project)
+// The light and dark switch, with the circle of useThemeTransition
 const { t } = useI18n()
 const {
   isDark,

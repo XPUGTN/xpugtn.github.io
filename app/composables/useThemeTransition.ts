@@ -1,4 +1,3 @@
-// Ported from another project (app/composables/admin/useThemeTransition.ts); the data attribute is ours
 // Light and dark mode with a circle that opens from the click, where the browser can animate it
 export function useThemeTransition() {
   const colorMode = useColorMode()

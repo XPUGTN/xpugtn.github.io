@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Copied from another project (app/components/VersionBadge.vue); inherits the muted footer color like another project's the component
+// Inherits the muted footer color
 const { t, locale } = useI18n()
 
 const {

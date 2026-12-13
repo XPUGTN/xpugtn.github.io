@@ -12,14 +12,15 @@ Before a commit: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm check:i18n`, 
 
 ## Shared files
 
-`eslint.config.mjs`, `.githooks/commit-msg` and `scripts/check-i18n-keys.mjs` carry a version number and are shared with the other projects started from `project-template`: change them there first, bump the version, add a line to `architecture/shared-files.md`, then copy.
+`eslint.config.mjs`, `.githooks/commit-msg` and `scripts/check-i18n-keys.mjs` carry a version number and are shared with the project template: change them there first, bump the version, add a line to `architecture/shared-files.md`, then copy.
 
 ## Footer
 
-The footer is a dark band in both color modes, ported from another project: it uses the `--color-footer*` tokens in `main.css` (abyss 950 surface, so deeper than the dark page). Use those tokens, not `text-muted` or `border-default`, for anything inside it.
+The footer is a dark band in both color modes: it uses the `--color-footer*` tokens in `main.css` (abyss 950 surface, so deeper than the dark page). Use those tokens, not `text-muted` or `border-default`, for anything inside it.
 
 ## Project rules
 
+- The repository is public: docs, comments and commit messages do not name other private projects, not even as the source of ported code.
 - **Content dates are UTC.** Nuxt Content stores a date-time as `2026-12-10 17:45:00`, in UTC without a zone. Never `new Date(event.date)`: use `parseEventTimestamp` and the other helpers in `app/utils/eventDate.ts`, which show the time in Europe/Rome. Frontmatter is written in UTC (`...T17:45:00.000Z`).
 - **A missing optional field is `null`.** Nuxt Content stores it as `null`, not `undefined`. Handle both, as `app/utils/eventCover.ts` does.
 - **Every string through `t()`.** The site is Italian only, but copy lives in `i18n/locales/it.json`, with `const { t } = useI18n()` in the component. Run `pnpm check:i18n`. Event and speaker text is content, not UI copy.

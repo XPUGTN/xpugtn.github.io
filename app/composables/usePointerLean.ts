@@ -1,4 +1,3 @@
-// Ported from another project (app/composables/site/usePointerLean.ts); the angles moved to a pure util
 import type { Ref } from 'vue'
 import { pointerLeanAngles } from '~/utils/pointerLean'
 

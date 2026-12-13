@@ -49,7 +49,7 @@
   --color-peak-coral: #E06845;
   --color-peak-snow: #FFF8EB;
 
-  /* The light band that sweeps across a card (from another project's achievements) */
+  /* The light band that sweeps across a card */
   --color-shine: color-mix(in srgb, var(--color-peak-snow) 45%, transparent);
 
   /* The hero's ground: the black of the Nuxt loading screen the mountains come from */

@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import type { EventsCollectionItem } from '@nuxt/content'
 
-// Leans towards the pointer and shines like the achievements of another project
-// (the achievement component): the next event shines on its own, the others
-// when hovered
+// Leans towards the pointer and shines: the next event shines on its own, the others when hovered
 
 const { event } = defineProps<{
   event: EventsCollectionItem

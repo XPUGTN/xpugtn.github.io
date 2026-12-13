@@ -57,7 +57,7 @@ The raw commit trail from `git log`, newest first, grouped by date.
 - `e78d5ab` docs(readme): 📝 drop the Cloudflare and Wrangler deploy, describe GitHub Pages instead
 - `affb0cf` feat(layout): ✨ add Eventi, Speaker and Proponi un talk links to the centre of the header
 - `46c377d` feat(theme): ✨ show the unselected tabs in the main text colour instead of the muted grey
-- `66a70e3` feat(layout): ✨ switch the theme with the circle that opens from the click, as in the other projects
+- `66a70e3` feat(layout): ✨ switch the theme with the circle that opens from the click
 - `2eea04f` fix(home): 🐛 make the hero subtitle readable over the mountains
 - `3fab4c6` refactor(pages): ♻️ split the home and the event page into components
 - `5181215` feat(talks): ✨ add a talk proposal section above the footer, sent through the visitor's mail client
@@ -71,11 +71,11 @@ The raw commit trail from `git log`, newest first, grouped by date.
 - `c895f02` feat(events): ✨ filter the archive by a search over titles, topics and speakers, and by format
 - `851458c` feat(events): ✨ add the event to a calendar from its date and open the venue in Google Maps
 - `5b9d305` feat(events): ✨ show four events per row, with the latest four on the home
-- `f153e70` feat(events): ✨ make the event cards lean and shine like the another project achievements
+- `f153e70` feat(events): ✨ make the event cards lean and shine
 - `9288f93` fix(layout): 🐛 align the footer with the page container and tidy the spacing of the event pages
 - `fc3cba8` feat(home): ✨ set the hero on the black of the Nuxt loading screen
 - `6f0ed4d` feat(home): ✨ port the Nuxt loading screen's particle mountains into an always-dark hero
-- `1f39e97` feat(footer): ✨ make the footer a dark band in both color modes, as in another project
+- `1f39e97` feat(footer): ✨ make the footer a dark band in both color modes
 - `9771bca` feat(events): ✨ add the archive page with every event, grouped by year
 - `1fad745` feat(content): ✨ import every event since January 2024
 - `bbfc716` feat(events): ✨ add a format badge with a color and an icon per activity
@@ -84,4 +84,4 @@ The raw commit trail from `git log`, newest first, grouped by date.
 - `3fae8ea` feat(events): ✨ add the home and event pages from Nuxt Content, with the latest three events
 - `02c5ad4` feat(theme): ✨ add the teal theme from the logo, dark by default, with the logo and Telegram in the header
 - `4286c98` chore(setup): 🔧 adapt the template: Italian only, GitHub Pages deploy, latest packages
-- `6f85625` chore: 🎉 start from project-template at 08e5d82
+- `6f85625` chore: 🎉 start from a project template
