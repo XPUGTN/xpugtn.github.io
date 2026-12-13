@@ -70,6 +70,7 @@ const columns = computed<FooterColumn[]>(() => [
       <UContainer class="flex flex-col gap-6 lg:gap-8">
         <!-- `contents` puts each column in the same grid as the logo -->
         <UFooterColumns
+          :aria-label="t('footer.navigationLabel')"
           :columns="columns"
           :as="{ label: 'h2' }"
           :ui="{

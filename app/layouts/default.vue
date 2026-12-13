@@ -57,7 +57,10 @@ async function goFromMenu(to: RouteLocationRaw) {
         <span>{{ t('site.name') }}</span>
       </template>
 
-      <UNavigationMenu :items="navigationItems" />
+      <UNavigationMenu
+        :items="navigationItems"
+        :aria-label="t('navigation.menu')"
+      />
 
       <template #right>
         <UTooltip :text="t('community.telegram')">

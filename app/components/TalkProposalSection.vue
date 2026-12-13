@@ -11,6 +11,7 @@ const points = computed(() => [
 <template>
   <section
     id="proponi-un-talk"
+    aria-labelledby="proponi-un-talk-title"
     class="scroll-mt-24 pb-12 lg:pb-16"
   >
     <UContainer>
@@ -22,7 +23,10 @@ const points = computed(() => [
         }"
       >
         <div class="flex flex-col gap-4">
-          <h2 class="text-3xl font-bold text-highlighted">
+          <h2
+            id="proponi-un-talk-title"
+            class="text-3xl font-bold text-highlighted"
+          >
             {{ t('talkProposal.title') }}
           </h2>
           <p class="text-toned">
