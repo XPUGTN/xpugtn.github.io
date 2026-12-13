@@ -4,84 +4,84 @@ The raw commit trail from `git log`, newest first, grouped by date.
 
 ## 2026-12-11
 
-- `36fb985` refactor(home): 🔥 remove the organizers section and its data
-- `6aa98ae` refactor(proposals): ♻️ use UPageCard for the proposal panel
-- `9923d37` refactor(home): ♻️ use UColorModeImage for the themed host logos
-- `b1b7215` refactor(speakers): ♻️ use UUser for the speaker card heading
-- `3b1fe4f` feat(events): ✨ show the speakers of an event with their avatar
-- `f7e3a51` refactor(footer): ♻️ use UFooterColumns for the link columns
-- `ce4ad05` refactor(proposals): 🔥 drop the proposal formats alias
-- `33a6a58` refactor(events): ♻️ rename the format styles util apart from the shared formats
-- `5c7d08f` feat(home): ✨ add light host logos for the dark theme
-- `75ca596` feat(home): ✨ show the organizers with large avatars
-- `7d0bab5` feat(home): ✨ use dark host logos in the light theme
-- `440d159` feat(home): ✨ show the hosts as logos with a caption
-- `3d776d2` docs(backlog): 📝 drop the materials, checkout, hosts and community items
-- `2910912` feat(home): ✨ list the organizers in the community section
-- `56e10f9` feat(home): ✨ add the community section
-- `70d48e6` feat(home): ✨ add the hosts section
-- `03bb545` feat(events): ✨ open the Luma checkout on upcoming events
-- `105066a` feat(events): ✨ add slides, recording and photos after the event
-- `c1af3e5` docs(todo): 📝 drop the verified tab label check
-- `ffe6765` docs(todo): 📝 replace the footer check with the tab label check
-- `63a93b1` fix(a11y): 🐛 give the format tab containers a group role for their label
-- `c9d353a` docs(todo): 📝 close the code quality audit
-- `28e5556` chore(test): 🔧 drop the missing server folder from coverage
-- `f02f406` refactor(icons): 🔥 drop the four unused icons
-- `4dd5e32` refactor(theme): ♻️ build the color tuple without a cast
-- `cb7c259` fix(events): 🐛 skip the card lean on a box with no size
-- `a61a542` refactor(footer): ♻️ use UButton for the footer links
-- `3a10b50` fix(footer): 🐛 compute the copyright year after mount
-- `22c476a` fix(speakers): 🐛 hide the talks heading when a speaker has none
-- `5526353` fix(proposals): 🐛 read the abstract minimum from its constant
-- `79b55fa` fix(a11y): 🐛 name the format tablists and make the card cover decorative
-- `e179a69` fix(calendar): 🐛 fold ICS lines at 75 octets
-- `7f2e2a6` fix(events): 🐛 accept null optional fields in the calendar and filters
-- `ab8f98a` refactor(events): ♻️ declare the event formats once
-- `7bf7093` refactor(version-badge): ♻️ use the shared time formatters
-- `61debaf` docs(todo): 📝 add the unused-code observations
-- `7706595` docs(ci): 📝 record the main-only workflow
-- `2914e27` docs(todo): 📝 drop the fixed pointer cursor item
-- `76db700` fix(theme): 🐛 add the pointer cursor to tab triggers and menu items
-- `ad1da1e` docs(todo): 📝 record the code quality audit findings
-- `cc6a74c` fix(icon): 🐛 change icon to mic-vocal for speakers
-- `9a06a0f` docs: 📝 record the trailing-slash check on the live site
-- `16979ca` docs(backlog): 📝 drop the venue doubt: Spazio Giovani and Spazio Contentissimo are two places
-- `7f96086` docs(backlog): 📝 take the speaker photos from the organizers, not LinkedIn
-- `b77debe` chore(setup): 🔧 drop the workerd build permission left from the Cloudflare deploy
-- `5062265` docs: 📝 describe XPUG Trento instead of the template, with the decisions, the backlog and one doc per concern
-- `e79890e` feat(seo): ✨ serve the pages without a trailing slash on GitHub Pages
-- `d403cc8` feat(theme): ✨ show the inactive header links in the main text colour instead of the dimmed grey
-- `86524a1` feat(events): ✨ round all four corners of the card covers
-- `a993d1c` fix(layout): 🐛 keep the event covers in the page while the theme changes
-- `e78d5ab` docs(readme): 📝 drop the Cloudflare and Wrangler deploy, describe GitHub Pages instead
-- `affb0cf` feat(layout): ✨ add Eventi, Speaker and Proponi un talk links to the centre of the header
-- `46c377d` feat(theme): ✨ show the unselected tabs in the main text colour instead of the muted grey
-- `66a70e3` feat(layout): ✨ switch the theme with the circle that opens from the click
-- `2eea04f` fix(home): 🐛 make the hero subtitle readable over the mountains
-- `3fab4c6` refactor(pages): ♻️ split the home and the event page into components
-- `5181215` feat(talks): ✨ add a talk proposal section above the footer, sent through the visitor's mail client
-- `f639516` fix(home): 🐛 use Luma's star on the hero's Luma button
-- `ac2cc23` fix(home): 🐛 give the mountains the screen's proportions with a full-height hero, as in the Nuxt loading screen
-- `cd4e9cc` feat(speakers): ✨ add a speakers page with a card per speaker and their talks
-- `1276d75` feat(events): ✨ set the cards apart from the dark page with a darker ground
-- `810b2e1` feat(layout): ✨ compact the vertical spacing of the hero, the sections, the page headers and the footer
-- `6d09861` feat(events): ✨ make the cards teal on the white page, with a tighter body and row gap
-- `0657289` feat(events): ✨ drop the weekday from the event dates
-- `c895f02` feat(events): ✨ filter the archive by a search over titles, topics and speakers, and by format
-- `851458c` feat(events): ✨ add the event to a calendar from its date and open the venue in Google Maps
-- `5b9d305` feat(events): ✨ show four events per row, with the latest four on the home
-- `f153e70` feat(events): ✨ make the event cards lean and shine
-- `9288f93` fix(layout): 🐛 align the footer with the page container and tidy the spacing of the event pages
-- `fc3cba8` feat(home): ✨ set the hero on the black of the Nuxt loading screen
-- `6f0ed4d` feat(home): ✨ port the Nuxt loading screen's particle mountains into an always-dark hero
-- `1f39e97` feat(footer): ✨ make the footer a dark band in both color modes
-- `9771bca` feat(events): ✨ add the archive page with every event, grouped by year
-- `1fad745` feat(content): ✨ import every event since January 2024
-- `bbfc716` feat(events): ✨ add a format badge with a color and an icon per activity
-- `df57bc7` feat(icons): ✨ use Luma's own star for the Luma links
-- `971498d` feat(footer): ✨ port the landing footer with its version badge
-- `3fae8ea` feat(events): ✨ add the home and event pages from Nuxt Content, with the latest three events
-- `02c5ad4` feat(theme): ✨ add the teal theme from the logo, dark by default, with the logo and Telegram in the header
-- `4286c98` chore(setup): 🔧 adapt the template: Italian only, GitHub Pages deploy, latest packages
-- `6f85625` chore: 🎉 start from a project template
+- `79375de` refactor(home): 🔥 remove the organizers section and its data
+- `3f830c4` refactor(proposals): ♻️ use UPageCard for the proposal panel
+- `f59d444` refactor(home): ♻️ use UColorModeImage for the themed host logos
+- `7d6f49f` refactor(speakers): ♻️ use UUser for the speaker card heading
+- `e1bb262` feat(events): ✨ show the speakers of an event with their avatar
+- `0e0f1c8` refactor(footer): ♻️ use UFooterColumns for the link columns
+- `af25023` refactor(proposals): 🔥 drop the proposal formats alias
+- `fc39733` refactor(events): ♻️ rename the format styles util apart from the shared formats
+- `7e1aa74` feat(home): ✨ add light host logos for the dark theme
+- `32ae05a` feat(home): ✨ show the organizers with large avatars
+- `0107461` feat(home): ✨ use dark host logos in the light theme
+- `177fc7a` feat(home): ✨ show the hosts as logos with a caption
+- `0080acd` docs(backlog): 📝 drop the materials, checkout, hosts and community items
+- `07f98a5` feat(home): ✨ list the organizers in the community section
+- `f838c5a` feat(home): ✨ add the community section
+- `12e3e40` feat(home): ✨ add the hosts section
+- `fd7e6a4` feat(events): ✨ open the Luma checkout on upcoming events
+- `e9ab94c` feat(events): ✨ add slides, recording and photos after the event
+- `9296f9a` docs(todo): 📝 drop the verified tab label check
+- `cef2095` docs(todo): 📝 replace the footer check with the tab label check
+- `f787b58` fix(a11y): 🐛 give the format tab containers a group role for their label
+- `f17653d` docs(todo): 📝 close the code quality audit
+- `5d45a13` chore(test): 🔧 drop the missing server folder from coverage
+- `6221f7f` refactor(icons): 🔥 drop the four unused icons
+- `ad5c264` refactor(theme): ♻️ build the color tuple without a cast
+- `408a98f` fix(events): 🐛 skip the card lean on a box with no size
+- `436d920` refactor(footer): ♻️ use UButton for the footer links
+- `3f56715` fix(footer): 🐛 compute the copyright year after mount
+- `67b690e` fix(speakers): 🐛 hide the talks heading when a speaker has none
+- `32ef509` fix(proposals): 🐛 read the abstract minimum from its constant
+- `ad8d936` fix(a11y): 🐛 name the format tablists and make the card cover decorative
+- `bd9f7d6` fix(calendar): 🐛 fold ICS lines at 75 octets
+- `f476779` fix(events): 🐛 accept null optional fields in the calendar and filters
+- `b849700` refactor(events): ♻️ declare the event formats once
+- `3e11437` refactor(version-badge): ♻️ use the shared time formatters
+- `abec048` docs(todo): 📝 add the unused-code observations
+- `326da63` docs(ci): 📝 record the main-only workflow
+- `f9aaf43` docs(todo): 📝 drop the fixed pointer cursor item
+- `4a3d314` fix(theme): 🐛 add the pointer cursor to tab triggers and menu items
+- `6bbc517` docs(todo): 📝 record the code quality audit findings
+- `e955b1b` fix(icon): 🐛 change icon to mic-vocal for speakers
+- `ff6bf1c` docs: 📝 record the trailing-slash check on the live site
+- `046ea64` docs(backlog): 📝 drop the venue doubt: Spazio Giovani and Spazio Contentissimo are two places
+- `bdbdba8` docs(backlog): 📝 take the speaker photos from the organizers, not LinkedIn
+- `3520bea` chore(setup): 🔧 drop the workerd build permission left from the Cloudflare deploy
+- `2fc994b` docs: 📝 describe XPUG Trento instead of the template, with the decisions, the backlog and one doc per concern
+- `9ac4de6` feat(seo): ✨ serve the pages without a trailing slash on GitHub Pages
+- `709129e` feat(theme): ✨ show the inactive header links in the main text colour instead of the dimmed grey
+- `4c8298c` feat(events): ✨ round all four corners of the card covers
+- `4f7e7a1` fix(layout): 🐛 keep the event covers in the page while the theme changes
+- `619d1b1` docs(readme): 📝 drop the Cloudflare and Wrangler deploy, describe GitHub Pages instead
+- `09865e4` feat(layout): ✨ add Eventi, Speaker and Proponi un talk links to the centre of the header
+- `d1be764` feat(theme): ✨ show the unselected tabs in the main text colour instead of the muted grey
+- `a5a88de` feat(layout): ✨ switch the theme with the circle that opens from the click
+- `6ac3da2` fix(home): 🐛 make the hero subtitle readable over the mountains
+- `5512064` refactor(pages): ♻️ split the home and the event page into components
+- `a3d07b8` feat(talks): ✨ add a talk proposal section above the footer, sent through the visitor's mail client
+- `6148f61` fix(home): 🐛 use Luma's star on the hero's Luma button
+- `7129242` fix(home): 🐛 give the mountains the screen's proportions with a full-height hero, as in the Nuxt loading screen
+- `57779d1` feat(speakers): ✨ add a speakers page with a card per speaker and their talks
+- `e186578` feat(events): ✨ set the cards apart from the dark page with a darker ground
+- `de7999c` feat(layout): ✨ compact the vertical spacing of the hero, the sections, the page headers and the footer
+- `45d75f9` feat(events): ✨ make the cards teal on the white page, with a tighter body and row gap
+- `31692ae` feat(events): ✨ drop the weekday from the event dates
+- `88bb673` feat(events): ✨ filter the archive by a search over titles, topics and speakers, and by format
+- `71634fa` feat(events): ✨ add the event to a calendar from its date and open the venue in Google Maps
+- `0633986` feat(events): ✨ show four events per row, with the latest four on the home
+- `7246753` feat(events): ✨ make the event cards lean and shine
+- `66d8086` fix(layout): 🐛 align the footer with the page container and tidy the spacing of the event pages
+- `9c741dc` feat(home): ✨ set the hero on the black of the Nuxt loading screen
+- `ce30ca8` feat(home): ✨ port the Nuxt loading screen's particle mountains into an always-dark hero
+- `83103bd` feat(footer): ✨ make the footer a dark band in both color modes
+- `6820a03` feat(events): ✨ add the archive page with every event, grouped by year
+- `b9ef38e` feat(content): ✨ import every event since January 2024
+- `6d0bbd3` feat(events): ✨ add a format badge with a color and an icon per activity
+- `a8f1648` feat(icons): ✨ use Luma's own star for the Luma links
+- `692185c` feat(footer): ✨ port the landing footer with its version badge
+- `e0e397a` feat(events): ✨ add the home and event pages from Nuxt Content, with the latest three events
+- `580d04f` feat(theme): ✨ add the teal theme from the logo, dark by default, with the logo and Telegram in the header
+- `ec9b42f` chore(setup): 🔧 adapt the template: Italian only, GitHub Pages deploy, latest packages
+- `1f1a1c7` chore: 🎉 start from a project template
