@@ -91,7 +91,8 @@
   "navigation": {
     "events": "Eventi",
     "speakers": "Speaker",
-    "proposeTalk": "Proponi un talk"
+    "proposeTalk": "Proponi un talk",
+    "menu": "Menu"
   },
   "colorMode": {
     "switchToLight": "Passa al tema chiaro",
