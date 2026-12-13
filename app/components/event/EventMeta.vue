@@ -36,10 +36,14 @@ const mapsUrl = computed(() => googleMapsUrl(event.location))
           :to="mapsUrl"
           target="_blank"
           :icon="ICONS.location"
+          :trailing-icon="ICONS.external"
           color="neutral"
           variant="link"
           class="items-start px-0 text-left text-muted"
-          :ui="{ leadingIcon: 'mt-0.5' }"
+          :ui="{
+            leadingIcon: 'mt-0.5',
+            trailingIcon: 'ms-0 mt-0.5 size-4'
+          }"
         >
           <span class="flex flex-wrap gap-x-1.5">
             <strong v-if="event.location.name">{{ event.location.name }}</strong>

@@ -42,10 +42,12 @@ const items = computed<DropdownMenuItem[]>(() => [
     <UTooltip :text="t('event.addToCalendar')">
       <UButton
         :icon="ICONS.calendarAdd"
+        :trailing-icon="ICONS.external"
         :label="`${formatEventDay(event.date)}, ${formatEventTime(event.date)}`"
         color="neutral"
         variant="link"
         class="px-0 text-muted"
+        :ui="{ trailingIcon: 'size-4' }"
       />
     </UTooltip>
   </UDropdownMenu>

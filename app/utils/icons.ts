@@ -7,6 +7,8 @@
 export const ICONS = {
   arrowLeft: 'i-lucide-arrow-left',
   arrowRight: 'i-lucide-arrow-right',
+  /** Marks a control that leads to another site, as Nuxt UI's own external links */
+  external: 'i-lucide-arrow-up-right',
   check: 'i-lucide-check',
   close: 'i-lucide-x',
   search: 'i-lucide-search',
