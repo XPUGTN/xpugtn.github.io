@@ -39,6 +39,14 @@ export function isUpcomingEvent(timestamp: string, now: Date): boolean {
   return parseEventTimestamp(timestamp).getTime() > now.getTime()
 }
 
+/** Whether the event has ended by the given moment; without an end, whether it has started */
+export function hasEventEnded(
+  event: { date: string, endDate?: string | null },
+  now: Date
+): boolean {
+  return !isUpcomingEvent(event.endDate ?? event.date, now)
+}
+
 /** "2026", the year in Trento */
 export function formatEventYear(timestamp: string): string {
   return format(parseEventTimestamp(timestamp), 'yyyy', { in: TRENTO })

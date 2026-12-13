@@ -13,6 +13,15 @@ if (!event.value) {
   })
 }
 
+// The static page goes by the moment it was built until the visitor's clock takes over
+const buildTime = useState('build-time', () => Date.now())
+const isMounted = useMounted()
+const isRegistrationOpen = computed(() => {
+  if (!event.value?.luma) return false
+  const now = new Date(isMounted.value ? Date.now() : buildTime.value)
+  return !hasEventEnded(event.value, now)
+})
+
 const site = useSiteConfig()
 useSeoMeta({
   title: () => event.value?.title,
@@ -46,7 +55,7 @@ if (structuredData) {
         </template>
 
         <template
-          v-if="event.luma"
+          v-if="isRegistrationOpen"
           #links
         >
           <EventRegisterButton :event />

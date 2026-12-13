@@ -5,7 +5,8 @@ import {
   formatEventTimestamp,
   formatEventYear,
   groupEventsByYear,
-  isUpcomingEvent
+  isUpcomingEvent,
+  hasEventEnded
 } from '~/utils/eventDate'
 
 describe('formatEventDay', () => {
@@ -35,6 +36,26 @@ describe('formatEventTime', () => {
 describe('formatEventTimestamp', () => {
   it('turns the zoneless date-time Nuxt Content stores into UTC ISO', () => {
     expect(formatEventTimestamp('2026-12-10 17:45:00')).toBe('2026-12-10T17:45:00.000Z')
+  })
+})
+
+describe('hasEventEnded', () => {
+  const event = {
+    date: '2026-12-10 17:45:00',
+    endDate: '2026-12-10 20:00:00'
+  }
+
+  it('is still open while the event runs', () => {
+    expect(hasEventEnded(event, new Date('2026-12-10T19:00:00Z'))).toBe(false)
+  })
+
+  it('has ended after the end', () => {
+    expect(hasEventEnded(event, new Date('2026-12-10T20:00:01Z'))).toBe(true)
+  })
+
+  it('goes by the start without an end', () => {
+    const started = { date: event.date, endDate: null }
+    expect(hasEventEnded(started, new Date('2026-12-10T19:00:00Z'))).toBe(true)
   })
 })
 

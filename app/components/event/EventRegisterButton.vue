@@ -2,7 +2,7 @@
 import type { EventsCollectionItem } from '@nuxt/content'
 
 // Luma embed checkout button: https://help.luma.com/p/embed-luma-on-your-website
-// and https://github.com/luma-team/examples. Past events keep the plain link.
+// and https://github.com/luma-team/examples. The page leaves the button out once the event ends.
 
 const { event } = defineProps<{
   event: EventsCollectionItem
@@ -11,9 +11,7 @@ const { event } = defineProps<{
 const { t } = useI18n()
 
 const isMounted = useMounted()
-const isCheckout = computed(() => {
-  return isMounted.value && !!event.luma && isUpcomingEvent(event.date, new Date())
-})
+const isCheckout = computed(() => isMounted.value && !!event.luma)
 
 function initCheckout() {
   window.luma?.initCheckout()
