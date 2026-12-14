@@ -13,6 +13,6 @@ const { t } = useI18n()
     :label="t(`event.format.${format}`)"
     :icon="EVENT_FORMAT_STYLES[format].icon"
     :color="EVENT_FORMAT_STYLES[format].color"
-    variant="subtle"
+    variant="solid"
   />
 </template>

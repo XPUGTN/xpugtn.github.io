@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { peakAccent } from '~/utils/peakAccents'
+
 const { t } = useI18n()
 
 useSeoMeta({
@@ -25,14 +27,19 @@ const eventsBySpeaker = computed(() => groupEventsBySpeaker(events.value ?? []))
       <UPageHeader
         :title="t('speakers.title')"
         :description="t('speakers.description')"
-      />
+      >
+        <template #headline>
+          <LogoPeaks />
+        </template>
+      </UPageHeader>
 
       <UPageBody>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <SpeakerCard
-            v-for="speaker in speakers"
+            v-for="(speaker, index) in speakers"
             :key="speaker.stem"
             :speaker
+            :class="peakAccent(index)"
             :events="eventsBySpeaker.get(speakerSlug(speaker.stem)) ?? []"
           />
         </div>

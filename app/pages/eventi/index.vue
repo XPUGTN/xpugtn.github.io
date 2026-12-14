@@ -44,7 +44,11 @@ function clearFilters() {
       <UPageHeader
         :title="t('events.title')"
         :description="t('events.description')"
-      />
+      >
+        <template #headline>
+          <LogoPeaks />
+        </template>
+      </UPageHeader>
 
       <UPageBody>
         <EventFilters
@@ -71,8 +75,13 @@ function clearFilters() {
           :key="group.year"
           class="flex flex-col gap-4"
         >
-          <h2 class="text-2xl font-semibold">
+          <h2 class="flex items-center gap-3 text-2xl font-semibold">
             {{ group.year }}
+            <span
+              aria-hidden="true"
+              class="h-1 flex-1 rounded-full bg-linear-to-r from-peak-orange via-peak-coral
+                to-transparent"
+            />
           </h2>
           <UBlogPosts>
             <EventCard

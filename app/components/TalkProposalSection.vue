@@ -18,11 +18,12 @@ const points = computed(() => [
       <!-- A panel of its own, like the cards, so the fields read on the dark page -->
       <UPageCard
         :ui="{
-          root: 'rounded-xl',
+          root: 'rounded-xl border-t-4 border-t-peak-orange',
           container: 'gap-8 p-6 sm:p-6 lg:grid-cols-[2fr_3fr] lg:gap-12 lg:p-10'
         }"
       >
         <div class="flex flex-col gap-4">
+          <LogoPeaks class="self-start" />
           <h2
             id="proponi-un-talk-title"
             class="text-3xl font-bold text-highlighted"
@@ -40,7 +41,7 @@ const points = computed(() => [
             >
               <UIcon
                 :name="ICONS.check"
-                class="mt-0.5 shrink-0 text-primary"
+                class="mt-0.5 shrink-0 text-secondary"
                 aria-hidden="true"
               />
               {{ point }}

@@ -21,6 +21,7 @@ How unit tests run here and what they cover.
 | `eventHosts.test.ts` | Hosts grouped from the events and joined with their details |
 | `eventMaterials.test.ts` | The post-event materials present, in a fixed order |
 | `icons.test.ts` | Every `ICONS` name uses the dash form |
+| `peakAccents.test.ts` | The logo colors cycling over a list of cards |
 | `pointerLean.test.ts` | Card lean angles |
 | `speakers.test.ts` | Speaker slug and events grouped by speaker |
 | `talkProposal.test.ts` | Schema validation and the `mailto:` message |
