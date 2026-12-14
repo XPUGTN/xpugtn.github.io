@@ -99,8 +99,8 @@
     "switchToDark": "Passa al tema scuro"
   },
   "talkProposal": {
-    "title": "Proponi un talk",
-    "description": "Hai un'esperienza da raccontare o un argomento da far provare agli altri? Proponi un talk o un coding dojo.",
+    "title": "Hai qualcosa da raccontare?",
+    "description": "Un'esperienza vissuta o un argomento da far provare agli altri: proponi un talk o un coding dojo.",
     "points": {
       "idea": "Basta un'idea: il titolo e un abstract di poche righe",
       "firstTime": "Va benissimo anche se non hai mai parlato in pubblico",
