@@ -9,7 +9,6 @@ The home page and its hero, a full-screen dark band with particle mountains behi
 | `LandingHero.vue` | `UPageHero` with the logo, title, Luma and Telegram links, the canvas and the halo |
 | `LandingLatestEvents.vue` | The four latest events, from the `events` collection |
 | `LandingHosts.vue` | The logos of the venues, see `content.md` |
-| `LandingPeaks.vue` | The logo's peaks, above each section title |
 | `LandingCommunity.vue` | Cards linking to Telegram, Luma and the repository |
 | `LandingMountainsBackground.client.vue` | Client-only canvas; reads the palette, starts and stops the renderer |
 | `mountains/renderer.ts` | WebGL2 setup, frame loop, pointer and click effects |
@@ -54,4 +53,6 @@ A radial gradient (`.hero-halo`) of `--color-hero` over the text area dims the p
 
 ## Section grounds
 
-Every other section below the hero sits on `bg-band` (`--color-band` in `main.css`, a token per color mode): next talk and hosts. Latest events stays on the page ground, so its teal cards stand out.
+Every other section below the hero sits on `bg-band` (`--color-band` in `main.css`, a token per color mode): next talk and hosts, warm like the logo's snow and orange. Latest events stays on the page ground.
+
+Each section title has the logo's peaks above it (`app/components/LogoPeaks.vue`, also on the page headers).

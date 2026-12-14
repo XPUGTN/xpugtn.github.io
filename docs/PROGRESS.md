@@ -63,6 +63,8 @@ Lint, commit hook, CI, i18n check and docs layout come from the template. Biling
 - **Decision:** `colorMode.preference: 'dark'`. The palette is built around the logo: teal as primary, `abyss` (dark teal) as neutral, `sunset` (the orange peak) as secondary. The hero is always dark, on the black of the Nuxt loading screen (`--color-hero`).
 - **Why:** the mountains are light particles that need a dark ground; the logo gives the colors.
 - **Rejected:** a hero that follows the color mode (the shader has a light mode, but the ink version was not worth tuning).
+- **All the logo colors (2026-12):** the site read as monochrome, the neutral scale being teal too. White cards, warm section grounds, card borders cycling through the logo colors and a four-color stripe on the footer.
+- **Rejected:** a solid orange and coral block for the talk proposal (too strong).
 
 ### Particle mountains ported from the Nuxt loading screen
 

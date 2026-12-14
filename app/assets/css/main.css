@@ -55,8 +55,8 @@
   /* The hero's ground: the black of the Nuxt loading screen the mountains come from */
   --color-hero: #000000;
 
-  /* The ground of every other home section */
-  --color-band: var(--color-teal-50);
+  /* The ground of every other home section: the warm white of the logo's snow */
+  --color-band: var(--color-peak-snow);
 
   /* The footer is deeper than the dark page and stays dark in light mode */
   --color-footer: var(--color-abyss-950);
@@ -76,7 +76,7 @@
 }
 
 .dark {
-  --color-band: color-mix(in srgb, var(--color-abyss-950) 60%, var(--color-abyss-900));
+  --color-band: color-mix(in srgb, var(--color-sunset-950) 45%, var(--color-abyss-950));
   --ui-text-muted: color-mix(in srgb, var(--color-abyss-400), var(--color-abyss-300) 65%);
 }
 

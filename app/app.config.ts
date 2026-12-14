@@ -29,7 +29,7 @@ export default defineAppConfig({
     pageBody: {
       base: 'mt-6 pb-16 space-y-8'
     },
-    // The event cards: teal on the white page, darker than the dark one, a tighter body for four per row
+    // The event cards: white on the light page, darker than the dark one, a tighter body for four per row
     blogPost: {
       slots: {
         // The cover keeps its rounded corners, as in the card-to-page transition; on the frame,
@@ -44,7 +44,7 @@ export default defineAppConfig({
         },
         variant: {
           outline: {
-            root: 'bg-teal-100 ring-teal-200 dark:bg-abyss-950 dark:ring-abyss-800'
+            root: 'bg-default ring-default shadow-sm dark:bg-abyss-950 dark:ring-abyss-800'
           }
         }
       },
@@ -53,7 +53,7 @@ export default defineAppConfig({
           variant: 'outline',
           to: true,
           class: {
-            root: 'hover:bg-teal-200/60 dark:hover:bg-abyss-950/70'
+            root: 'hover:bg-sunset-50 dark:hover:bg-abyss-950/70'
           }
         }
       ]
@@ -63,7 +63,7 @@ export default defineAppConfig({
       variants: {
         variant: {
           outline: {
-            root: 'bg-teal-100 ring-teal-200 dark:bg-abyss-950 dark:ring-abyss-800'
+            root: 'bg-default ring-default shadow-sm dark:bg-abyss-950 dark:ring-abyss-800'
           }
         }
       }
