@@ -59,13 +59,24 @@ const columns = computed<FooterColumn[]>(() => [
 <template>
   <UFooter
     :ui="{
-      root: 'bg-footer text-footer-text',
+      root: 'relative bg-footer text-footer-text',
       // UFooter always renders an empty container that would add extra height
       container: 'hidden lg:hidden',
       top: 'py-6  lg:pt-8 lg:pb-7'
     }"
   >
     <template #top>
+      <!-- The logo's four colors, edge to edge -->
+      <div
+        aria-hidden="true"
+        class="absolute inset-x-0 top-0 grid h-1.5 grid-cols-4"
+      >
+        <span class="bg-teal-400" />
+        <span class="bg-peak-orange" />
+        <span class="bg-peak-coral" />
+        <span class="bg-peak-red" />
+      </div>
+
       <UContainer class="flex flex-col gap-6 lg:gap-8">
         <!-- `contents` puts each column in the same grid as the logo -->
         <UFooterColumns
