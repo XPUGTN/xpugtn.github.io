@@ -14,6 +14,10 @@ const { data: events } = await useAsyncData('latest-events', () => {
     :title="t('home.latestEvents')"
     :description="t('home.latestEventsDescription')"
   >
+    <template #leading>
+      <LandingPeaks />
+    </template>
+
     <UBlogPosts>
       <EventCard
         v-for="event in events"

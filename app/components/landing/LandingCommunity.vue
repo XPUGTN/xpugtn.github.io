@@ -25,6 +25,10 @@ const links = computed(() => [
     :title="t('home.community.title')"
     :description="t('home.community.description')"
   >
+    <template #leading>
+      <LandingPeaks />
+    </template>
+
     <UPageGrid class="lg:grid-cols-3">
       <UPageCard
         v-for="link in links"

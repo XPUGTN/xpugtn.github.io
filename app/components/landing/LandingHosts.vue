@@ -31,6 +31,10 @@ const hosts = computed(() => {
     :title="t('home.hosts.title')"
     :description="t('home.hosts.description')"
   >
+    <template #leading>
+      <LandingPeaks />
+    </template>
+
     <!--
       The link basis fixes the hosts per row (2, 3, then 5) whatever the caption width,
       and a shorter last row stays centred. The vertical padding leaves room for the raised logo.

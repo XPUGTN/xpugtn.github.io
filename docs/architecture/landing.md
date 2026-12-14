@@ -9,6 +9,7 @@ The home page and its hero, a full-screen dark band with particle mountains behi
 | `LandingHero.vue` | `UPageHero` with the logo, title, Luma and Telegram links, the canvas and the halo |
 | `LandingLatestEvents.vue` | The four latest events, from the `events` collection |
 | `LandingHosts.vue` | The logos of the venues, see `content.md` |
+| `LandingPeaks.vue` | The logo's peaks, above each section title |
 | `LandingCommunity.vue` | Cards linking to Telegram, Luma and the repository |
 | `LandingMountainsBackground.client.vue` | Client-only canvas; reads the palette, starts and stops the renderer |
 | `mountains/renderer.ts` | WebGL2 setup, frame loop, pointer and click effects |

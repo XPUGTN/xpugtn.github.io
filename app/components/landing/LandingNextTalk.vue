@@ -18,6 +18,10 @@ const { t } = useI18n()
       }
     ]"
   >
+    <template #leading>
+      <LandingPeaks />
+    </template>
+
     <template #body>
       <div class="flex flex-col items-start gap-4">
         <ul class="flex flex-col gap-2 text-muted">
