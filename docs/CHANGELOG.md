@@ -2,6 +2,10 @@
 
 The raw commit trail from `git log`, newest first, grouped by date.
 
+## 2026-12-14
+
+- `fdf27f6` fix(landing): 🐛 honor the winter parameter on the prerendered home
+
 ## 2026-12-11
 
 - `59d8d32` refactor(home): 🔥 remove the organizers section and its data
