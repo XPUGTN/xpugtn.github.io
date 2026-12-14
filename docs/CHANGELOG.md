@@ -4,6 +4,7 @@ The raw commit trail from `git log`, newest first, grouped by date.
 
 ## 2026-12-14
 
+- `b9a2f71` feat(proposals): ✨ ask a question in the proposal heading
 - `fc77683` fix(theme): 🐛 restore the card hover ground
 - `d745647` feat(footer): ✨ add a stripe with the logo colors
 - `5993bd2` feat(theme): ✨ accent cards and headings with the logo colors
