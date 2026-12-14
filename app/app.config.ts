@@ -53,7 +53,7 @@ export default defineAppConfig({
           variant: 'outline',
           to: true,
           class: {
-            root: 'hover:bg-sunset-50 dark:hover:bg-abyss-950/70'
+            root: 'hover:bg-teal-200/60 dark:hover:bg-abyss-950/70'
           }
         }
       ]
