@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { peakAccent } from '~/utils/peakAccents'
+
 const { t } = useI18n()
 
 const links = computed(() => [
@@ -26,19 +28,20 @@ const links = computed(() => [
     :description="t('home.community.description')"
   >
     <template #leading>
-      <LandingPeaks />
+      <LogoPeaks />
     </template>
 
     <UPageGrid class="lg:grid-cols-3">
       <UPageCard
-        v-for="link in links"
+        v-for="(link, index) in links"
         :key="link.key"
         :to="link.to"
         target="_blank"
         :icon="link.icon"
         :title="t(`home.community.${link.key}.title`)"
         :description="t(`home.community.${link.key}.description`)"
-        variant="subtle"
+        variant="outline"
+        :class="peakAccent(index)"
       />
     </UPageGrid>
   </UPageSection>

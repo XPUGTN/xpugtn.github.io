@@ -15,7 +15,7 @@ const { data: events } = await useAsyncData('latest-events', () => {
     :description="t('home.latestEventsDescription')"
   >
     <template #leading>
-      <LandingPeaks />
+      <LogoPeaks />
     </template>
 
     <UBlogPosts>

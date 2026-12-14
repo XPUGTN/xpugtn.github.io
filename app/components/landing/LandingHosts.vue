@@ -32,7 +32,7 @@ const hosts = computed(() => {
     :description="t('home.hosts.description')"
   >
     <template #leading>
-      <LandingPeaks />
+      <LogoPeaks />
     </template>
 
     <!--

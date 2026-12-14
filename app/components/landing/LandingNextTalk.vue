@@ -19,7 +19,7 @@ const { t } = useI18n()
     ]"
   >
     <template #leading>
-      <LandingPeaks />
+      <LogoPeaks />
     </template>
 
     <template #body>
