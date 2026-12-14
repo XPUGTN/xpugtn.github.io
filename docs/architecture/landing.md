@@ -53,6 +53,6 @@ A radial gradient (`.hero-halo`) of `--color-hero` over the text area dims the p
 
 ## Section grounds
 
-Every other section below the hero sits on `bg-band` (`--color-band` in `main.css`, a token per color mode): next talk and hosts, warm like the logo's snow and orange. Latest events stays on the page ground.
+Every other section below the hero sits on `bg-band` (`--color-band` in `main.css`, a token per color mode): next talk and hosts, light orange in the light theme, a warm dark in the dark one. Latest events stays on the page ground.
 
 Each section title has the logo's peaks above it (`app/components/LogoPeaks.vue`, also on the page headers).

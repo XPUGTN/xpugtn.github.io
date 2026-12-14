@@ -55,8 +55,8 @@
   /* The hero's ground: the black of the Nuxt loading screen the mountains come from */
   --color-hero: #000000;
 
-  /* The ground of every other home section: the warm white of the logo's snow */
-  --color-band: var(--color-peak-snow);
+  /* The ground of every other home section: a light orange in the light theme */
+  --color-band: var(--color-sunset-200);
 
   /* The footer is deeper than the dark page and stays dark in light mode */
   --color-footer: var(--color-abyss-950);
