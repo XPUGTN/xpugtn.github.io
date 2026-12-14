@@ -4,6 +4,9 @@ The raw commit trail from `git log`, newest first, grouped by date.
 
 ## 2026-12-14
 
+- `7aeca9a` feat(landing): ✨ mark the sections with the logo peaks
+- `250d447` feat(landing): ✨ use the logo orange for the calendar button
+- `98c8037` feat(landing): ✨ color the mountains with an alpenglow
 - `fdf27f6` fix(landing): 🐛 honor the winter parameter on the prerendered home
 
 ## 2026-12-11
