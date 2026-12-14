@@ -24,6 +24,7 @@ How unit tests run here and what they cover.
 | `pointerLean.test.ts` | Card lean angles |
 | `speakers.test.ts` | Speaker slug and events grouped by speaker |
 | `talkProposal.test.ts` | Schema validation and the `mailto:` message |
+| `winter.test.ts` | Season by hemisphere and the `?winter` override |
 | `shared/timeSince.test.ts` | The shared `timeSince` helper |
 
 Not covered: the Vue components, the mountains renderer (WebGL) and the content schemas, which Nuxt Content checks at build time.

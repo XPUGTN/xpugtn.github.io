@@ -11,7 +11,7 @@ The home page and its hero, a full-screen dark band with particle mountains behi
 | `LandingHosts.vue` | The logos of the venues, see `content.md` |
 | `LandingCommunity.vue` | Cards linking to Telegram, Luma and the repository |
 | `LandingMountainsBackground.client.vue` | Client-only canvas; reads the palette, starts and stops the renderer |
-| `mountains/renderer.ts` | WebGL2 setup, frame loop, pointer and click effects, `isWinter()` |
+| `mountains/renderer.ts` | WebGL2 setup, frame loop, pointer and click effects |
 | `mountains/mountains.vert.glsl`, `mountains.frag.glsl` | The shaders |
 
 ## Source
@@ -43,7 +43,7 @@ A radial gradient (`.hero-halo`) of `--color-hero` over the text area dims the p
 
 ## Behaviour
 
-- Winter (November to January in the northern hemisphere, from the timezone offsets) adds snow caps and falling flakes. `?winter` and `?winter=0` force it.
+- Winter (November to January in the northern hemisphere, from the timezone offsets) adds snow caps and falling flakes. `?winter` and `?winter=0` force it. The season is decided by `app/utils/winter.ts`, with the parameter read from `useRoute()`: `window.location` has no query while a prerendered page hydrates.
 - Drawing is capped at 30 fps and paused when the canvas leaves the viewport.
 - Without WebGL2, on a software rasteriser, or after a lost context, the canvas is removed and the hero shows only its text.
 - Clicking the logo sends shockwaves through the particles; the pointer stirs them.

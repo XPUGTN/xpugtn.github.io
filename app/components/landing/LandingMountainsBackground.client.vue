@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  createRenderer, isWinter
+  createRenderer
 } from '~/components/landing/mountains/renderer'
 import type {
   Palette, Renderer
@@ -11,6 +11,9 @@ import {
 import type {
   ColorChannels
 } from '~/utils/cssColor'
+import {
+  isWinter
+} from '~/utils/winter'
 
 const {
   logo
@@ -19,6 +22,7 @@ const {
   logo: HTMLElement | null
 }>()
 
+const route = useRoute()
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 
 const isAvailable = ref(true)
@@ -75,7 +79,7 @@ function start(element: HTMLCanvasElement, logoElement: HTMLElement) {
     // The hero is dark in both color modes
     false
   )
-  renderer.setWinter(isWinter())
+  renderer.setWinter(isWinter(route.query.winter))
   renderer.onFirstFrame = () => {
     isPainted.value = true
   }
@@ -96,6 +100,14 @@ watch(
     }
   },
   { immediate: true, flush: 'post' }
+)
+
+// A prerendered page hydrates without its query, which Nuxt restores only afterwards
+watch(
+  () => route.query.winter,
+  (winter) => {
+    renderer?.setWinter(isWinter(winter))
+  }
 )
 
 useIntersectionObserver(canvas, ([entry]) => {

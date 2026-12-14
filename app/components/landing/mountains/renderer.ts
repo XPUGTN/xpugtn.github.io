@@ -70,31 +70,6 @@ function follow(current: Point, target: Point, dt: number, seconds: number): Poi
   ]
 }
 
-/**
- * Winter runs Nov-Jan in the northern hemisphere and May-Jul in the southern
- * one, worked out from the timezone offsets, as the previous snow easter egg
- * did. `?winter` / `?winter=0` forces it either way for testing.
- */
-export function isWinter(): boolean {
-  try {
-    const forced = new URLSearchParams(window.location.search).get('winter')
-    if (forced !== null) {
-      return forced !== '0' && forced !== 'false'
-    }
-  } catch {
-    // URL unavailable
-  }
-  const now = new Date()
-  const year = now.getFullYear()
-  const january = -new Date(year, 0, 1).getTimezoneOffset()
-  const july = -new Date(year, 6, 1).getTimezoneOffset()
-  if (january === july) {
-    return false
-  }
-  const months = january - july > 0 ? [4, 5, 6] : [10, 11, 0]
-  return months.includes(now.getMonth())
-}
-
 export function createRenderer(
   canvas: HTMLCanvasElement,
   slot: HTMLElement,
@@ -137,7 +112,7 @@ export function createRenderer(
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const palette = initialPalette
   const light = initialLight ? 1 : 0
-  let winter = isWinter() ? 1 : 0
+  let winter = 0
 
   type Uniforms = Record<'uLogoCentre' | 'uLogoScale' | 'uResolution' | 'uPointer' | 'uWave' | 'uHoverWave' | 'uMisc' | 'uSeason' | 'uLight' | 'uMint' | 'uMintPale' | 'uSnow' | 'uGlint' | 'uInk', WebGLUniformLocation | null>
   let uniforms: Uniforms | undefined
