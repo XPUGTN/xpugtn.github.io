@@ -4,6 +4,10 @@ The raw commit trail from `git log`, newest first, grouped by date.
 
 ## 2026-12-14
 
+- `d745647` feat(footer): ✨ add a stripe with the logo colors
+- `5993bd2` feat(theme): ✨ accent cards and headings with the logo colors
+- `1647433` feat(theme): ✨ use white cards and warm section grounds
+- `f26a13d` refactor(components): ♻️ rename the logo peaks for use outside the home
 - `7aeca9a` feat(landing): ✨ mark the sections with the logo peaks
 - `250d447` feat(landing): ✨ use the logo orange for the calendar button
 - `98c8037` feat(landing): ✨ color the mountains with an alpenglow
