@@ -14,6 +14,14 @@ export default defineAppConfig({
     pageSection: {
       slots: {
         container: 'py-10 sm:py-12 lg:py-16 gap-6 sm:gap-10'
+      },
+      variants: {
+        title: {
+          // The subtitle close to its title
+          true: {
+            description: 'mt-2'
+          }
+        }
       }
     },
     pageCTA: {
