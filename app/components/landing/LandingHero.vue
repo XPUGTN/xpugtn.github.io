@@ -23,7 +23,9 @@ const logo = useTemplateRef<HTMLElement>('logo')
         label: t('community.luma'),
         to: COMMUNITY_LINKS.luma,
         target: '_blank',
-        icon: ICONS.luma
+        icon: ICONS.luma,
+        // The logo's orange, the one warm spot over the dark ground
+        color: 'secondary'
       },
       {
         label: t('community.telegram'),
