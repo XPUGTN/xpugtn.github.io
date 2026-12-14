@@ -56,7 +56,7 @@
   --color-hero: #000000;
 
   /* The ground of every other home section: a light orange in the light theme */
-  --color-band: var(--color-sunset-200);
+  --color-band: var(--color-sunset-100);
 
   /* The footer is deeper than the dark page and stays dark in light mode */
   --color-footer: var(--color-abyss-950);
