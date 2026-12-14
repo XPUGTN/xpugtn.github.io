@@ -41,6 +41,8 @@ uniform vec3 uMintPale;
 uniform vec3 uSnow;
 /** the glint accent */
 uniform vec3 uGlint;
+/** the logo's coral peak, the lower edge of the alpenglow */
+uniform vec3 uCoral;
 /** the ink colour of light mode */
 uniform vec3 uInk;
 
@@ -267,8 +269,11 @@ void main () {
   float waveB = noise2(vec2(xw * 0.55 + t * 0.09, z * 0.55 - t * 0.14)) - 0.5;
   float wave = 1.0 + waveA * 0.24 + waveB * 0.16;
 
+  // only the very tips stay white in winter, so the snow does not cover the alpenglow
+  float tip = winter * smoothstep(2.1, 2.8, h);
+
   // snow throws light back, so the caps read brighter as well as whiter
-  float lit = diffuse * 0.18 + crest * (0.34 + diffuse * 0.45) + snow * (0.06 + winter * 0.30);
+  float lit = diffuse * 0.18 + crest * (0.34 + diffuse * 0.45) + snow * 0.06 + tip * 0.30;
   // The fitted range packs the same dust into a smaller area, so overlapping
   // particles add up faster: the base is dimmed and the highlights calmed, or
   // pulses and shockwaves blow out to white.
@@ -278,7 +283,10 @@ void main () {
     * (1.0 + (ripple * 0.75 + shock * 3.0) * fit)
     * sqrt(fit);
   vec3 tint = mix(uMint * 0.75, uMintPale, clamp(crest + snow * 0.5, 0.0, 1.0));
-  tint = mix(tint, uSnow, winter * snow) * brightness;
+  // alpenglow, not in the original: coral slopes turning orange towards the summits
+  vec3 glow = mix(uCoral, uGlint, smoothstep(1.6, 2.5, h));
+  tint = mix(tint, glow, smoothstep(1.0, 1.9, h));
+  tint = mix(tint, uSnow, tip) * brightness;
 
   // faded with the near ground too, or stray glints read as falling snow
   float glint = step(0.993, rnd) * diffuse * (0.5 + 0.5 * sin(t * 2.0 + rnd * 47.0)) * nearFade;

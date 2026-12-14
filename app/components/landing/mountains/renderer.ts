@@ -56,6 +56,7 @@ export type Palette = {
   mintPale: Rgb
   snow: Rgb
   glint: Rgb
+  coral: Rgb
   /** light mode: the ink laid on the page */
   ink: Rgb
 }
@@ -114,7 +115,7 @@ export function createRenderer(
   const light = initialLight ? 1 : 0
   let winter = 0
 
-  type Uniforms = Record<'uLogoCentre' | 'uLogoScale' | 'uResolution' | 'uPointer' | 'uWave' | 'uHoverWave' | 'uMisc' | 'uSeason' | 'uLight' | 'uMint' | 'uMintPale' | 'uSnow' | 'uGlint' | 'uInk', WebGLUniformLocation | null>
+  type Uniforms = Record<'uLogoCentre' | 'uLogoScale' | 'uResolution' | 'uPointer' | 'uWave' | 'uHoverWave' | 'uMisc' | 'uSeason' | 'uLight' | 'uMint' | 'uMintPale' | 'uSnow' | 'uGlint' | 'uCoral' | 'uInk', WebGLUniformLocation | null>
   let uniforms: Uniforms | undefined
 
   /**
@@ -312,6 +313,7 @@ export function createRenderer(
     gl.uniform3fv(uniforms.uMintPale, palette.mintPale)
     gl.uniform3fv(uniforms.uSnow, palette.snow)
     gl.uniform3fv(uniforms.uGlint, palette.glint)
+    gl.uniform3fv(uniforms.uCoral, palette.coral)
     gl.uniform3fv(uniforms.uInk, palette.ink)
 
     gl.clearColor(palette.ground[0], palette.ground[1], palette.ground[2], 1)
@@ -428,6 +430,7 @@ export function createRenderer(
       uMintPale: at('uMintPale'),
       uSnow: at('uSnow'),
       uGlint: at('uGlint'),
+      uCoral: at('uCoral'),
       uInk: at('uInk')
     }
 

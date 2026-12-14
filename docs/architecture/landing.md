@@ -34,8 +34,11 @@ The renderer and shaders are ported from nuxt/nuxt `packages/ui-templates/templa
 | `mint` | `--color-teal-400` |
 | `mintPale` | `--color-teal-200` |
 | `snow` | `--color-peak-snow` |
-| `glint` | `--color-peak-orange` |
+| `glint` | `--color-peak-orange` (also the top of the alpenglow) |
+| `coral` | `--color-peak-coral` |
 | `ink` | `--color-teal-700` (light mode only; unused, the hero is always dark) |
+
+The alpenglow is our own change to the ported shader: the slopes turn from teal to coral and orange with height, and in winter only the tips are white.
 
 ## Halo
 

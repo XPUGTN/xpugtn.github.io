@@ -55,6 +55,7 @@ function readPalette(hero: HTMLElement): Palette {
     mintPale: readColor(hero, '--color-teal-200'),
     snow: readColor(hero, '--color-peak-snow'),
     glint: readColor(hero, '--color-peak-orange'),
+    coral: readColor(hero, '--color-peak-coral'),
     ink: readColor(hero, '--color-teal-700')
   }
 }
