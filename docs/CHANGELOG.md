@@ -2,6 +2,10 @@
 
 The raw commit trail from `git log`, newest first, grouped by date.
 
+## 2026-12-16
+
+- `060cc03` feat(favicon): ✨ use the Nuxt mark in the theme's coral
+
 ## 2026-12-14
 
 - `1ebc9e9` feat(theme): ✨ soften the orange of the light section grounds
