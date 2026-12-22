@@ -1,4 +1,4 @@
-// Script version: 6 (shared by the projects: keep the copies identical and bump this number on every change)
+// Script version: 7 (shared by the projects: keep the copies identical and bump this number on every change)
 // Checks the i18n/locales/*.json files of the project (another folder with `--locales-directory <path>`,
 // e.g. a Nuxt layer's):
 //   1. no key is written twice in the same object of a locale file: JSON.parse keeps only the last
@@ -70,6 +70,50 @@ function flattenKeys(object, prefix = '', keys = new Set()) {
   return keys
 }
 
+/** Reads the JSON string whose opening quote is at `start`: its value and the index after it */
+function readString(text, start) {
+  let end = start + 1
+  while (text[end] !== '"') end += text[end] === '\\' ? 2 : 1
+  return { value: JSON.parse(text.slice(start, end + 1)), next: end + 1 }
+}
+
+/** Whether a colon follows the position, which makes the string before it an object key */
+function isFollowedByColon(text, position) {
+  let index = position
+  while (/\s/.test(text[index])) index += 1
+  return text[index] === ':'
+}
+
+/** Adds a key to the object it belongs to; returns the duplicate it makes, if any */
+function registerKey(stack, key, line) {
+  const keys = stack.at(-1).keys
+  if (!keys.has(key)) {
+    keys.set(key, line)
+    return undefined
+  }
+  const path = [...stack.map(entry => entry.name).filter(Boolean), key].join('.')
+  return { path, firstLine: keys.get(key), secondLine: line }
+}
+
+/** Scans the string at `start`: where it ends, and its name when it is a key of an object */
+function scanString(text, start, stack, line, duplicates) {
+  const string = readString(text, start)
+  if (!stack.at(-1)?.keys || !isFollowedByColon(text, string.next)) return { next: string.next }
+  const duplicate = registerKey(stack, string.value, line)
+  if (duplicate) duplicates.push(duplicate)
+  return { next: string.next, key: string.value }
+}
+
+/** Opens or closes an object or array on the stack; returns the key still waiting for its value */
+function applyStructure(stack, character, pendingKey) {
+  if (character === '{' || character === '[') {
+    stack.push({ name: pendingKey, keys: character === '{' ? new Map() : undefined })
+    return undefined
+  }
+  if (character === '}' || character === ']') stack.pop()
+  return character === ',' ? undefined : pendingKey
+}
+
 /**
  * Lists the keys written twice in the same object, with their lines. A small scanner over the
  * JSON text, since JSON.parse drops the duplicates before anything can see them
@@ -83,34 +127,14 @@ function findDuplicateKeys(text) {
   let index = 0
   while (index < text.length) {
     const character = text[index]
-    if (character === '\n') line += 1
     if (character === '"') {
-      let end = index + 1
-      while (text[end] !== '"') end += text[end] === '\\' ? 2 : 1
-      const value = JSON.parse(text.slice(index, end + 1))
-      let next = end + 1
-      while (/\s/.test(text[next])) next += 1
-      const scope = stack.at(-1)
-      if (text[next] === ':' && scope?.keys) {
-        if (scope.keys.has(value)) {
-          const path = [...stack.map(entry => entry.name).filter(Boolean), value].join('.')
-          duplicates.push({ path, firstLine: scope.keys.get(value), secondLine: line })
-        } else {
-          scope.keys.set(value, line)
-        }
-        pendingKey = value
-      }
-      index = end + 1
+      const scanned = scanString(text, index, stack, line, duplicates)
+      if (scanned.key !== undefined) pendingKey = scanned.key
+      index = scanned.next
       continue
     }
-    if (character === '{' || character === '[') {
-      stack.push({ name: pendingKey, keys: character === '{' ? new Map() : undefined })
-      pendingKey = undefined
-    } else if (character === '}' || character === ']') {
-      stack.pop()
-    } else if (character === ',') {
-      pendingKey = undefined
-    }
+    if (character === '\n') line += 1
+    pendingKey = applyStructure(stack, character, pendingKey)
     index += 1
   }
   return duplicates
